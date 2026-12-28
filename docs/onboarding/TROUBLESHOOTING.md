@@ -13,3 +13,7 @@
 | Old project instructions | Check configuration revision and active target. | Reopen Workspace. Old journal evidence remains dated. Recheck any custom requirements before uploading firmware. |
 
 Use `adb -s emulator-5562 logcat -s Kitsue:I` for event names. Correlate API JSON records using X-Request-ID. Reproduce with synthetic data, include platform, route, expected and actual outcome. Never attach a personal notebook or raw camera frames to a public issue.
+
+## Glass and navigation
+
+If software graphics stutter, close only the Kitsue AVD and start it again with hardware graphics selected in Device Manager. On Android open You → Preferences to reduce glass effects or motion. Under Workspace open Project tools to find Journal, Showcase and Revise plan. Open Build to reach Code Studio and Troubleshoot. For a browser deep link or reduced motion session the full intro is intentionally skipped.

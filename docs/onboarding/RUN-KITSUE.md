@@ -1,4 +1,4 @@
-# Run Kitsue on Windows
+# Run Kitsue K01-R on Windows
 
 Use PowerShell from the cloned Kitsue folder. The website, service and app are independent. The website is a browser demonstration. The backend is an HTTP process. Android runs an installed APK inside a virtual or real phone.
 
@@ -74,7 +74,7 @@ npm --prefix apps/web run typecheck
 npm --prefix apps/web test
 npm --prefix apps/web audit --omit=dev
 .\apps\android\gradlew.bat -p apps/android assembleDebug testDebugUnitTest lintDebug
-# Use one isolated test emulator. The test package is studio.kitsue.qa
+# Use one isolated test emulator. The test package is studio.kitsue.qa.r
 .\apps\android\gradlew.bat -p apps/android -PisolatedTest connectedDebugAndroidTest
 ```
 

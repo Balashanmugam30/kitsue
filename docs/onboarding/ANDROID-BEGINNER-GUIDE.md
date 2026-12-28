@@ -1,4 +1,6 @@
-# Your first Android run
+# Your first Android run with K01-R
+
+On an existing installation, update with the same signing key and adb install -r. If the key differs, Android refuses the update. Uninstalling removes local projects, inventory and journal history. Preserve the existing install and restore the original debug keystore or use a separate emulator. Copying a portfolio only saves text.
 
 1. Android Studio is the editor. Click Open and pick **apps/android**, which contains settings.gradle. Let Gradle sync. The wrapper downloads the pinned build tool if the system cache is empty. Choose JDK 21 in Settings → Build Tools → Gradle.
 2. In Tools → Device Manager create a phone, choose a Pixel 6 and the Android 14 API 34 Google APIs x86_64 image. Call it Kitsue_K01 or select the existing one. The app compiles against API 36 and can run from API 26. Only API 34 was exercised here.

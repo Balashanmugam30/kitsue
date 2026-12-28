@@ -36,15 +36,21 @@ test("cold, warm, responsive and accessible", async ({ page }, info) => {
   if (mobile)
     expect(
       await page
-        .locator(".rover")
+        .locator(".portal")
         .evaluate((el) => getComputedStyle(el).animationName),
     ).toBe("none");
   await page.waitForTimeout(850);
   await page.screenshot({
-    path: "../../reports/K01/evidence/" + info.project.name + ".png",
+    path: "../../reports/K01-R/evidence/" + info.project.name + ".png",
   });
   for (const [width, height] of [
     [320, 700],
+    [360, 800],
+    [390, 844],
+    [430, 932],
+    [1024, 768],
+    [1440, 900],
+    [1920, 1080],
     [768, 1024],
     [900, 440],
     [1280, 840],
@@ -88,7 +94,7 @@ test("explore and keyboard preview", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator(".sample")).toBeFocused();
   await page.goto("/reference");
-  await expect(page.locator(".reference>div a")).toHaveCount(36);
+  await expect(page.locator(".reference>div a")).toHaveCount(42);
   expect(
     (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
   ).toEqual([]);
@@ -122,4 +128,27 @@ test("budget, variants, offline recovery", async ({ page }) => {
   await page.unroute("**/v1/discover");
   await verify.click();
   await expect(page.getByText(/API confirms/)).toBeVisible();
+});
+test("portal continuity, regrouping, history and mobile menu", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  const portal = page.locator(".window");
+  const before = await portal.boundingBox();
+  await page.mouse.wheel(0, 560);
+  await page.waitForTimeout(380);
+  if (info.project.name === "desktop")
+    expect((await portal.boundingBox())!.width).toBeGreaterThan(before!.width);
+  else {
+    await page.getByRole("button", { name: "Menu" }).tap();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#routes")).toBeHidden();
+  }
+  await page.getByText("Group parts", { exact: true }).click();
+  await expect(page.locator(".sorter")).toHaveAttribute("data-sorted", "true");
+  await page.locator(".sample").first().click();
+  await page.goBack();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.goto("/missing");
+  await expect(page.getByText(/404/)).toBeVisible();
 });

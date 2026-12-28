@@ -1,4 +1,7 @@
+import { fileURLToPath } from "node:url";
 const config = {
+  turbopack: { root: fileURLToPath(new URL("../../", import.meta.url)) },
+  agentRules: false,
   poweredByHeader: false,
   devIndicators: false,
   images: { unoptimized: true },

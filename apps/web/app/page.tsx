@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { Icon, Brand } from "./art";
+import { Portal, Navigation } from "./portal";
 import catalog from "../../../packages/project-knowledge/catalog.json";
-
 type Plan = (typeof catalog.plans)[number];
 type Part = keyof typeof catalog.parts;
 const [uno, esp] = catalog.plans;
@@ -15,31 +16,49 @@ const tags = [
   ],
   ["Drive system", "Geared wheels turn motor output into motion."],
 ];
-const journey = [
-  "Discover",
-  "Understand",
-  "Plan",
-  "Gather",
-  "Build",
-  "Validate",
-  "Present",
-];
-const descriptions = [
-  "Filter by time, difficulty and subject. Begin with a project pattern or write down your own idea.",
-  "Trace the path from input to output. Check skills, risks and limits before you choose a design.",
-  "Choose a starting pattern and turn its dependencies into ordered milestones.",
-  "Check exact models against My Kit. Price only the missing quantities and flag unknown costs.",
-  "Work through one step at a time with wiring references and editable starter code.",
-  "Compare real measurements with your completion criteria. Keep test results tied to the revision you tested.",
-  "Copy your project summary and recorded observations from Showcase. Planning suggestions stay separate from your evidence.",
+
+const media: Record<string, string> = {
+  uno: "board",
+  esp: "esp",
+  adder: "pulse",
+  rain: "rain",
+  bridge: "bridge",
+  log: "code",
+  iris: "grow",
+  spectrum: "optic",
+};
+const picture = (p: Plan) => "/" + media[p.id] + ".webp";
+const repo =
+  "https://github.com/Balashanmugam30/kitsue/blob/k01-r/visual-experience/";
+function summary(p: Plan, owned: boolean) {
+  let total = 0;
+  for (const [id, count] of Object.entries(p.bom))
+    if (!(id === "uno" && owned))
+      total += (catalog.parts[id as Part].price ?? 0) * count;
+  return (
+    ["", "Starter", "Builder", "Advanced", "Capstone", "Research"][p.level] +
+    " · " +
+    p.hours +
+    " h · " +
+    currency(total)
+  );
+}
+const flow = [
+  ["Idea", "Count button presses with a pocket counter."],
+  ["Requirements", "Record each press once and display the tally over USB."],
+  ["Parts", "Match the board, cable, leads and toolchain before buying."],
+  ["Build", uno.path],
+  [
+    "Test",
+    "Make ten deliberate presses. Compare the serial count with your own tally.",
+  ],
 ];
 function currency(x: number) {
   return "₹" + (x / 100).toLocaleString("en-IN");
 }
 export default function Home() {
-  const [tag, setTag] = useState(-1),
-    [menu, setMenu] = useState(false),
-    [step, setStep] = useState(0);
+  const [node, setNode] = useState(0),
+    [owned, setOwned] = useState(true);
   const [search, setSearch] = useState(""),
     [kind, setKind] = useState("All");
   const [plan, setPlan] = useState<Plan | null>(null),
@@ -49,11 +68,109 @@ export default function Home() {
     [manual, setManual] = useState(false),
     [pattern, setPattern] = useState("");
   const modal = useRef<HTMLDialogElement>(null);
-  function show(p: Plan | null) {
-    setPlan(p);
-    setManual(false);
-    modal.current?.showModal();
+
+  const finger = useRef(0);
+  const origin = useRef<HTMLElement | null>(null);
+  function dismiss() {
+    if (history.state?.kitsuePreview) history.back();
+    else modal.current?.close();
   }
+  function show(p: Plan | null, source?: HTMLElement) {
+    origin.current =
+      source?.closest("button") ?? (document.activeElement as HTMLElement);
+    const rect = source?.getBoundingClientRect();
+    flushSync(() => {
+      setPlan(p);
+      setManual(false);
+    });
+    const dialog = modal.current!;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    history.pushState(
+      { ...history.state, kitsuePreview: true },
+      "",
+      location.href,
+    );
+    const hero = dialog.querySelector(".expanded-media");
+    if (
+      hero &&
+      rect &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const end = hero.getBoundingClientRect();
+      hero.animate(
+        [
+          {
+            transformOrigin: "0 0",
+            transform:
+              "translate(" +
+              (rect.x - end.x) +
+              "px," +
+              (rect.y - end.y) +
+              "px) scale(" +
+              rect.width / end.width +
+              "," +
+              rect.height / end.height +
+              ")",
+          },
+          { transformOrigin: "0 0", transform: "none" },
+        ],
+        { duration: 410, easing: "cubic-bezier(.18,.74,.2,1)" },
+      );
+    }
+  }
+  useEffect(() => {
+    const back = () => {
+      if (history.state?.kitsuePreview) modal.current?.showModal();
+      else if (modal.current?.open) {
+        modal.current.close();
+        requestAnimationFrame(() =>
+          origin.current?.focus({ preventScroll: true }),
+        );
+      }
+    };
+    const online = () =>
+      document
+        .getElementById("network")
+        ?.toggleAttribute("hidden", navigator.onLine);
+    online();
+    window.addEventListener("offline", online);
+    window.addEventListener("online", online);
+    window.addEventListener("popstate", back);
+    const areas = document.querySelectorAll<HTMLElement>("[data-scene]");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      for (const area of areas) {
+        const r = area.getBoundingClientRect();
+        if (r.top > innerHeight + 200 || r.bottom < -200) continue;
+        const t = reduce.matches
+          ? 1
+          : Math.min(
+              1,
+              Math.max(0, (innerHeight - r.top) / (innerHeight * 0.78)),
+            );
+        area.style.setProperty("--travel", String(1 - t));
+      }
+    };
+    const tick = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    draw();
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", tick);
+    reduce.addEventListener("change", tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", tick);
+      window.removeEventListener("resize", tick);
+      window.removeEventListener("popstate", back);
+      window.removeEventListener("online", online);
+      window.removeEventListener("offline", online);
+      reduce.removeEventListener("change", tick);
+    };
+  }, [search, kind]);
   const filtered = catalog.plans.filter(
     (p) =>
       (kind === "All" || p.mode === kind || p.kind === kind) &&
@@ -63,256 +180,251 @@ export default function Home() {
         .includes(search.toLowerCase().trim()),
   );
   return (
-    <main id="top">
-      <a href="#ideas" className="skip">
-        Skip to projects
-      </a>
-      <div className="sky">
-        <header className="wrap">
-          <Brand />
-          <nav
-            aria-label="Main"
-            className={menu ? "expanded" : ""}
-            onClick={() => setMenu(false)}
-          >
-            <a href="#journey">How it works</a>
-            <a href="#ideas">Explore projects</a>
-            <a href="#kit">My Kit</a>
-            <a href="#lens">Lens</a>
-          </nav>
-          <a href="#kit" className="button solid small">
-            Try the demo <Icon name="arrow" />
-          </a>
+    <main>
+      <Navigation />
+      <div hidden id="network" role="status">
+        Offline · Use the built-in estimate.
+      </div>
+      <Portal />
+      <section className="wrap universe" id="ideas">
+        <div className="intro">
+          <h2>
+            Choose a build<em>.</em>
+          </h2>
+          <div className="toolbar">
+            <label className="search">
+              <Icon name="search" />
+              <input
+                aria-label="Search projects"
+                type="search"
+                placeholder="Find a skill or project"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </label>
+            <select
+              aria-label="Project type"
+              value={kind}
+              onChange={(e) => setKind(e.target.value)}
+            >
+              {[
+                "All",
+                "Hardware",
+                "Software",
+                "Experiment",
+                "Mini-project",
+                "Capstone",
+                "Research",
+              ].map((k) => (
+                <option key={k} value={k}>
+                  {k === "All" ? "All types" : k}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <p>
+          Estimated purchases with a computer and the listed software.{" "}
+          {owned ? "Uno included in My Kit." : ""}
+        </p>
+        {(search || kind !== "All") && (
           <button
-            aria-label="Menu"
-            aria-expanded={menu}
-            className="mobile"
-            onClick={() => setMenu(!menu)}
+            className="under"
+            onClick={() => {
+              setSearch("");
+              setKind("All");
+            }}
           >
-            <Icon name={menu ? "close" : "menu"} />
+            Reset search <Icon name="close" />
           </button>
-        </header>
-        <div className="wrap hero">
-          <div className="intro">
-            <div className="kicker">
-              <span /> ENGINEERING PROJECT COMPANION
-            </div>
-            <h1>
-              Your ideas.
-              <br />
-              <em>Made real.</em>
-            </h1>
+        )}
+        {!filtered.length && (
+          <p role="status">
+            No match. Try a different skill or clear the filters.
+          </p>
+        )}
+        <div className="gallery">
+          {filtered.map((p) => (
+            <button
+              key={p.id}
+              data-scene
+              className="sample"
+              onClick={(e) => show(p, e.currentTarget.querySelector("img")!)}
+            >
+              <span className="plate">
+                <Image src={picture(p)} alt="" width={600} height={480} />
+                <b className="round glass">
+                  <Icon name="arrow" />
+                </b>
+              </span>
+              <strong>{p.title}</strong>
+              <small>{summary(p, owned)}</small>
+            </button>
+          ))}
+        </div>
+        <small>
+          Editorial images and diagrams illustrate the subject. Verify the
+          hardware against its documentation.
+        </small>
+      </section>
+      <section id="studio" className="studio" data-scene>
+        <div className="wrap duo">
+          <div>
+            <h2>
+              Idea Studio<em>.</em>
+            </h2>
             <p>
-              Find a project, plan your parts and build it step by step with
-              Kitsue for Android.
+              Start from a project or write your own brief. Choose a pattern to
+              map the steps.
             </p>
-            <div className="ctas">
+            <div className="actions">
               <a className="button solid" href="#ideas">
-                <Icon name="explore" />
                 Find an idea
               </a>
-              <button className="button glass" onClick={() => show(null)}>
-                <Icon name="idea" />I have an idea
+              <button className="button" onClick={() => show(null)}>
+                I have an idea
               </button>
             </div>
           </div>
-          <figure className="stage">
-            <div className="grid" />
-            <picture className="rover">
-              <source media="(max-width: 760px)" srcSet="/rover-small.webp" />
-              <Image
-                src="/rover.webp"
-                alt="Exploded illustration of a wheeled rover with a frosted lid and exposed circuit board"
-                width={1254}
-                height={1249}
-                loading="eager"
-                fetchPriority="high"
-              />
-            </picture>
-            {tags.map(([label], i) => (
-              <button
-                className={"pin glass pin" + i}
-                key={label}
-                aria-expanded={tag === i}
-                onClick={() => setTag(tag === i ? -1 : i)}
-              >
-                <Icon name={tag === i ? "remove" : "add"} />
-                {label}
-              </button>
-            ))}
-            <figcaption aria-live="polite">
-              {tag < 0 ? (
-                <>
-                  <span>FIG. 01</span> Autonomous rover · Concept
-                </>
-              ) : (
-                tags[tag][1]
-              )}
-            </figcaption>
-          </figure>
-          <a className="scroll" href="#journey">
-            <Icon name="arrow" />
-            Scroll to discover
-          </a>
-        </div>
-      </div>
-      <section className="wrap journey" id="journey">
-        <div className="eyebrow">01 / HOW IT WORKS</div>
-        <h2>From a question to a working build.</h2>
-        <div className="steps">
-          {journey.map((s, i) => (
-            <button
-              key={s}
-              aria-pressed={step === i}
-              onClick={() => setStep(i)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        <div className="story" key={step} aria-live="polite">
-          <strong>0{step + 1}</strong>
-          <p>{descriptions[step]}</p>
-          <button
-            className="round"
-            aria-label="Next stage"
-            onClick={() => setStep((step + 1) % 7)}
-          >
-            <Icon name="arrow" />
-          </button>
+          <div className="plan">
+            <Image alt="" src="/sketch.webp" width={310} height={310} />
+            <div className="nodes">
+              {flow.map(([name], i) => (
+                <button
+                  aria-pressed={i === node}
+                  key={name}
+                  onClick={() => setNode(i)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <p key={node} aria-live="polite">
+              {flow[node][1]}
+            </p>
+          </div>
         </div>
       </section>
-      <section id="ideas" className="wrap">
-        <div className="eyebrow">02 / IDEA STUDIO</div>
-        <h2>What will you make?</h2>
-        <div className="toolbar">
-          <label className="search">
-            <Icon name="search" />
-            <input
-              type="search"
-              aria-label="Search projects"
-              placeholder="Search projects or skills"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+      <Kit owned={owned} setOwned={setOwned} />
+      <section className="lens" data-scene id="lens">
+        <div className="wrap duo">
+          <div>
+            <h2>
+              Through
+              <br />
+              the Lens<em>.</em>
+            </h2>
+            <p>
+              Inspect your workbench with the Android camera. You decide when to
+              start and stop.
+            </p>
+            <small>Concept preview · No detection or AR verification.</small>
+          </div>
+          <div className="phone">
+            <Image
+              src="/studio.webp"
+              fill
+              alt="Illustrated workbench inside the camera frame"
             />
-          </label>
-          <select
-            aria-label="Project type"
-            value={kind}
-            onChange={(e) => setKind(e.target.value)}
-          >
-            {[
-              "All",
-              "Hardware",
-              "Software",
-              "Experiment",
-              "Mini-project",
-              "Capstone",
-              "Research",
-            ].map((k) => (
-              <option key={k} value={k}>
-                {k === "All" ? "All types" : k}
-              </option>
-            ))}
-          </select>
-          <button className="button solid" onClick={() => show(null)}>
-            <Icon name="idea" />I have an idea
-          </button>
-        </div>
-        <div className="shelf">
-          {filtered.map((p) => (
-            <button className="sample" key={p.id} onClick={() => show(p)}>
-              <Image
-                loading="lazy"
-                width={480}
-                height={300}
-                src={"/" + p.image + ".webp"}
-                alt=""
-              />
-              <small>
-                {p.domain} / {catalog.levels[p.level]} · {p.hours} h
-              </small>
-              <strong>
-                {p.title}
-                <Icon name="arrow" />
-              </strong>
-            </button>
-          ))}
-        </div>
-        {!filtered.length && (
-          <p role="status">
-            No projects match.{" "}
-            <button
-              className="under"
-              onClick={() => {
-                setKind("All");
-                setSearch("");
-              }}
-            >
-              Reset search
-            </button>
-          </p>
-        )}
-      </section>
-      <Kit />
-      <section id="lens" className="wrap lens">
-        <div className="aperture">
-          <Icon name="lens" />
-        </div>
-        <div>
-          <div className="eyebrow">04 / LENS</div>
-          <h2>Look closer.</h2>
-          <p>
-            Open a local camera preview on Android. Part recognition and
-            anchored assembly guidance are planned. Lens cannot verify a
-            connection or certify safety.
-          </p>
-          <a href="#journey" className="under" onClick={() => setStep(6)}>
-            See how to document your work <Icon name="arrow" />
-          </a>
+            <i />
+            <i />
+            <i />
+            <i />
+            <span className="glass">
+              <Icon name="camera" /> Preview only
+            </span>
+          </div>
         </div>
       </section>
-      <footer className="wrap">
-        <Brand />
-        <a href="/reference">Icon library</a>
-        <a href="https://github.com/Balashanmugam30/kitsue">GitHub</a>
-        <a href="#top">Back to top ↑</a>
-        <small>
-          Rover concept illustration. Cropped photos from Wikimedia Commons ·{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg">
-            Arduino Uno by SparkFun Electronics
-          </a>{" "}
-          (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)
-          ·{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Steel_truss_arch_8095.jpg">
-            Truss by Chris Light
-          </a>{" "}
-          (crop under{" "}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-            CC BY-SA 4.0
+      <Journey />
+      <Demo />
+      <div className="curtain">
+        <section className="closeout" data-scene>
+          <Image src="/gears.webp" width={360} height={360} alt="" />
+          <Image src="/sketch.webp" width={360} height={360} alt="" />
+          <Brand />
+          <h2>
+            Your ideas.
+            <br />
+            Made real<em>.</em>
+          </h2>
+          <a className="button solid" href="#ideas">
+            Explore projects <Icon name="arrow" />
           </a>
-          ) ·{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Waterfalls_in_forest_-_Bidar.jpg">
-            Forest by Anonymous0006
-          </a>{" "}
-          and{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg">
-            Laptop by Negative Space
-          </a>{" "}
-          (CC0).
-        </small>
-      </footer>
-      <dialog ref={modal} aria-labelledby="dialogTitle">
-        <button
-          aria-label="Close"
-          className="round close"
-          onClick={() => modal.current?.close()}
-        >
+        </section>
+        <footer className="wrap">
+          <div className="actions">
+            <Brand />
+            <a href="#studio">Idea Studio</a>
+            <a href="#journey">How it works</a>
+            <a href="#demo">Demo</a>
+            <a href={repo + "docs/onboarding/ANDROID-BEGINNER-GUIDE.md"}>
+              Android guide
+            </a>
+            <a href="/privacy">Privacy</a>
+            <a href={repo + "README.md"}>Docs</a>
+          </div>
+          <details>
+            <summary>Image credits</summary>
+            <small>
+              Cropped photos from Wikimedia Commons ·{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg">
+                Arduino Uno by SparkFun Electronics
+              </a>{" "}
+              (
+              <a href="https://creativecommons.org/licenses/by/2.0/">
+                CC BY 2.0
+              </a>
+              ) ·{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Steel_truss_arch_8095.jpg">
+                Truss by Chris Light
+              </a>{" "}
+              (crop under{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                CC BY-SA 4.0
+              </a>
+              ) ·{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Waterfalls_in_forest_-_Bidar.jpg">
+                Forest by Anonymous0006
+              </a>{" "}
+              and{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg">
+                Laptop by Negative Space
+              </a>{" "}
+              (CC0).
+            </small>
+          </details>
+        </footer>
+      </div>
+      <dialog
+        ref={modal}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismiss();
+        }}
+        onTouchStart={(e) => {
+          finger.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (e.changedTouches[0].clientX - finger.current > 95) dismiss();
+        }}
+        aria-labelledby="dialogTitle"
+      >
+        <button aria-label="Close" className="round close" onClick={dismiss}>
           <Icon name="close" />
         </button>
         {plan || manual ? (
           <article>
-            <small>BLUEPRINT / PREVIEW</small>
+            {plan && (
+              <Image
+                alt=""
+                className="expanded-media"
+                src={picture(plan)}
+                width={700}
+                height={340}
+              />
+            )}
+            <small>Blueprint preview</small>
             <h2 id="dialogTitle">{plan?.title || "Manual plan"}</h2>
             {manual && (
               <>
@@ -363,7 +475,16 @@ export default function Home() {
               <a
                 className="button glass"
                 href="#kit"
-                onClick={() => modal.current?.close()}
+                onClick={(event) => {
+                  event.preventDefault();
+                  modal.current?.close();
+                  history.replaceState(
+                    { ...history.state, kitsuePreview: false },
+                    "",
+                    "#kit",
+                  );
+                  document.getElementById("kit")?.scrollIntoView();
+                }}
               >
                 Compare boards
               </a>
@@ -378,7 +499,7 @@ export default function Home() {
               setManual(true);
             }}
           >
-            <small>IDEA STUDIO</small>
+            <small>Idea Studio</small>
             <h2 id="dialogTitle">I have an idea</h2>
             <p>Private preview in this tab. Reloading clears your draft.</p>
             <label>
@@ -434,8 +555,14 @@ export default function Home() {
   );
 }
 
-function Kit() {
-  const [owned, setOwned] = useState(true),
+function Kit({
+  owned,
+  setOwned,
+}: {
+  owned: boolean;
+  setOwned: (v: boolean) => void;
+}) {
+  const [sorted, sort] = useState(false),
     [wifi, setWifi] = useState(false),
     [status, setStatus] = useState("");
   const board = wifi ? esp : uno;
@@ -453,6 +580,16 @@ function Kit() {
   });
   const due = lines.reduce((s, r) => (r.have ? s : s + (r.total ?? 0)), 0);
   const saved = lines.reduce((s, r) => (r.have ? s + (r.total ?? 0) : s), 0);
+  const alternative = wifi ? uno : esp;
+  const delta =
+    Object.entries(alternative.bom).reduce(
+      (sum, [id, n]) =>
+        sum +
+        (id === "uno" && owned
+          ? 0
+          : (catalog.parts[id as Part].price ?? 0) * n),
+      0,
+    ) - due;
   async function verify() {
     const request = {
       query: board.title,
@@ -481,15 +618,25 @@ function Kit() {
       );
     }
   }
+
+  const tokens = [
+    ...lines.map(({ model, have, part }) => ({
+      model,
+      name: part.name,
+      group: have ? 0 : 1,
+    })),
+    { model: "case", name: "Custom enclosure", group: 2 },
+  ];
   return (
-    <section className="workbench" id="kit">
-      <div className="wrap compare">
+    <section className="wrap workbench" id="kit">
+      <div className="duo">
         <div>
-          <div className="eyebrow">03 / OWN IT FIRST</div>
-          <h2>Start with what you own.</h2>
+          <h2>
+            My Kit<em>.</em>
+          </h2>
           <p>
-            Try a tally counter with a computer and Arduino IDE already in your
-            kit. Compare the parts for two builds.
+            Build a tally counter. Start with a computer and Arduino IDE, then
+            add the parts you have.
           </p>
           <label className="toggle">
             <input
@@ -499,35 +646,134 @@ function Kit() {
               onChange={() => {
                 setOwned(!owned);
                 setStatus("");
+                sort(true);
               }}
             />
             I own an Arduino Uno R3
           </label>
+          <button className="button solid" onClick={() => sort(!sorted)}>
+            <Icon name="parts" />
+            {sorted ? "Scatter parts" : "Group parts"}
+          </button>
+        </div>
+        <div>
+          <div className="sorter" data-sorted={sorted}>
+            {["Owned", "Required", "Optional"].map((n) => (
+              <b key={n}>{n}</b>
+            ))}
+            {tokens.map(({ model, name, group }, i) => {
+              const order = tokens
+                .slice(0, i)
+                .filter((t) => t.group === group).length;
+              return (
+                <span
+                  key={model}
+                  title={name}
+                  role="img"
+                  aria-label={name}
+                  style={{
+                    left:
+                      (sorted
+                        ? group * 33 + 10
+                        : [11, 33, 62, 80, 19, 49, 73, 38][i]) + "%",
+                    top:
+                      (sorted
+                        ? 18 + order * 16
+                        : [18, 30, 10, 33, 61, 53, 70, 80][i]) + "%",
+                    transform:
+                      "rotate(" + (sorted ? 0 : ((i % 3) - 1) * 21) + "deg)",
+                  }}
+                >
+                  {model === "uno" || model === "esp" ? (
+                    <Image alt="" src={picture(board)} width={90} height={58} />
+                  ) : (
+                    <>
+                      <Icon
+                        name={
+                          model === "pc"
+                            ? "sandbox"
+                            : model === "ide"
+                              ? "code"
+                              : model === "case"
+                                ? "kit"
+                                : model === "bread"
+                                  ? "parts"
+                                  : model === "button"
+                                    ? "today"
+                                    : "progress"
+                        }
+                      />
+                      {
+                        (
+                          {
+                            usb: "USB-B",
+                            micro: "Micro-B",
+                            pc: "PC",
+                            ide: "IDE",
+                            bread: "Board",
+                            jumper: "Jumpers",
+                            lead: "Leads",
+                            button: "Switch",
+                            case: "Case",
+                          } as Record<string, string>
+                        )[model]
+                      }
+                    </>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      <div className="duo swap">
+        <div>
+          <h3>Smart Swap</h3>
+          <p>
+            Compare two supported builds. These boards need different wiring and
+            code.
+          </p>
           <div className="switch">
-            {[false, true].map((v) => (
+            {[uno, esp].map((p, i) => (
               <button
-                key={String(v)}
+                key={p.id}
+                aria-pressed={p.id === board.id}
                 disabled={status === "Checking…"}
-                aria-pressed={wifi === v}
                 onClick={() => {
-                  setWifi(v);
+                  setWifi(!!i);
+                  sort(true);
                   setStatus("");
                 }}
               >
-                {v ? "ESP32 + Wi-Fi" : "Uno · local"}
+                <Image alt="" src={picture(p)} width={230} height={126} />
+                {i ? "ESP32 + Wi-Fi" : "Uno · local"}
               </button>
             ))}
           </div>
           <p>
-            {board.path}
+            <strong>{board.path}</strong>
             <br />
             {board.target}
           </p>
           <small>
-            Illustrative estimates in INR. Optional enclosure price unknown.
+            {wifi
+              ? "3.3 V · Micro-B · female–male leads · network scan only"
+              : "5 V · USB-B · male–male jumpers · no onboard Wi-Fi"}
           </small>
+          <button
+            className="under"
+            disabled={status === "Checking…"}
+            onClick={() => {
+              setWifi(!wifi);
+              sort(true);
+              setStatus("");
+            }}
+          >
+            Switch to {wifi ? "Uno" : "ESP32"} · {currency(Math.abs(delta))}{" "}
+            {delta < 0 ? "less" : "more"} <Icon name="swap" />
+          </button>
         </div>
-        <div className="receipt glass">
+        <div className="receipt">
           <div className="total" aria-live="polite" key={board.id + owned}>
             <span>
               To buy<strong>{currency(due)}</strong>
@@ -548,15 +794,140 @@ function Kit() {
               </b>
             </div>
           ))}
+          <small>INR estimates · Optional enclosure price unknown.</small>
           <button
             className="under"
             disabled={status === "Checking…"}
             onClick={verify}
           >
-            Check with local API <Icon name="arrow" />
+            Check with local API <Icon name="retry" />
           </button>
           <small role="status">{status}</small>
         </div>
+      </div>
+    </section>
+  );
+}
+const stages = [
+  ["Idea", "sketch", "How many times did I press the switch?"],
+  ["Plan", "board", uno.path],
+  [
+    "Gather",
+    "tray",
+    "Uno, momentary switch, breadboard, jumper pair and USB data cable.",
+  ],
+  [
+    "Assemble",
+    "pulse",
+    "With power off, connect the switch to D2 and ground. Check for shorts before using USB.",
+  ],
+  [
+    "Test",
+    "code",
+    "Read the serial monitor at 115200. Compare ten presses with the actual count.",
+  ],
+  [
+    "Present",
+    "studio",
+    "Share the observations and build notes from your counter.",
+  ],
+];
+function Journey() {
+  const [step, setStep] = useState(0);
+  return (
+    <section data-scene className="wrap journey" id="journey">
+      <div className="duo">
+        <div className="depth">
+          <Image
+            key={step}
+            alt=""
+            src={"/" + stages[step][1] + ".webp"}
+            width={630}
+            height={600}
+          />
+          <span className="glass">Pocket tally counter · {step + 1} / 6</span>
+        </div>
+        <div>
+          <h2>
+            Build journey<em>.</em>
+          </h2>
+          <div className="actions steps">
+            {stages.map(([name], i) => (
+              <button
+                key={name}
+                aria-pressed={step === i}
+                onClick={() => setStep(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" key={step}>
+            {stages[step][2]}
+          </p>
+          <button
+            className="button solid"
+            onClick={() => setStep((step + 1) % 6)}
+          >
+            Next stage <Icon name="arrow" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Demo() {
+  const [tag, setTag] = useState(-1),
+    [large, expand] = useState(false);
+  return (
+    <section className="demo" id="demo" data-scene>
+      <div className="wrap">
+        <h2>
+          Experience Kitsue<em>.</em>
+        </h2>
+        <p>
+          Browser demo · Inspect a concept rover. The Android app adds saved
+          projects, a journal and a live camera preview. Recognition is still in
+          development.
+        </p>
+        <figure className={large ? "big" : ""}>
+          <Image
+            alt="Exploded rover illustration"
+            src="/rover-small.webp"
+            width={600}
+            height={425}
+          />
+          <div>
+            <button
+              aria-expanded={large}
+              className="button glass"
+              onClick={() => expand(!large)}
+            >
+              {large ? "Collapse" : "Expand demo"}{" "}
+              <Icon name={large ? "remove" : "add"} />
+            </button>
+            {tags.map(([label], i) => (
+              <button
+                key={label}
+                className="button glass"
+                aria-pressed={tag === i}
+                onClick={() => {
+                  setTag(i === tag ? -1 : i);
+                  expand(true);
+                }}
+              >
+                <Icon name={tag === i ? "remove" : "add"} />
+                {label}
+              </button>
+            ))}
+          </div>
+          <figcaption aria-live="polite">
+            {tag < 0 ? "Choose a part to inspect it." : tags[tag][1]}
+          </figcaption>
+        </figure>
+        <a className="under" href="#kit">
+          Try the live cost check <Icon name="arrow" />
+        </a>
       </div>
     </section>
   );
