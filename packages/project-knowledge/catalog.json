@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "levels": [
+    "Explore",
+    "Starter",
+    "Builder",
+    "Advanced",
+    "Capstone",
+    "Research"
+  ],
+  "sources": {
+    "uno": "https://docs.arduino.cc/hardware/uno-rev3/",
+    "esp": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+    "button": "https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/",
+    "logic": "https://new.vlab.co.in/electronics-and-communications/digital-electronics-lab-i-96",
+    "stats": "https://docs.python.org/3/library/statistics.html",
+    "truss": "https://ocw.mit.edu/courses/3-91-mechanical-behavior-of-plastics-spring-2007/resources/05_trusses/",
+    "rain": "https://www.energy.gov/cmei/femp/articles/rainwater-harvesting-calculator",
+    "iris": "https://scikit-learn.org/dev/auto_examples/neighbors/plot_classification.html",
+    "lab": "https://ocw.mit.edu/courses/5-35-introduction-to-experimental-chemistry-fall-2012/3f54ecef6f159a0a11dd60251491e075_MIT5_35F12_Mod1_Background.pdf"
+  },
+  "parts": {
+    "uno": {
+      "name": "Arduino Uno R3",
+      "price": 65000,
+      "kind": "board",
+      "source": "uno",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "spec": "5 V logic • D2 • USB-B • AVR"
+    },
+    "esp": {
+      "name": "ESP32-DevKitC V4 (WROOM-32E)",
+      "price": 52000,
+      "kind": "board",
+      "source": "esp",
+      "caps": [
+        "gpio",
+        "serial",
+        "wifi"
+      ],
+      "spec": "3.3 V logic • IO18 • Micro-B • ESP32"
+    },
+    "button": {
+      "name": "Momentary switch (dry contact)",
+      "price": 1500,
+      "kind": "hardware",
+      "source": "button",
+      "caps": [
+        "contact"
+      ],
+      "spec": "Normally open, no external supply"
+    },
+    "jumper": {
+      "name": "Male–male jumper",
+      "price": 500,
+      "kind": "hardware",
+      "source": "button",
+      "caps": [],
+      "spec": "For Uno sockets and breadboard"
+    },
+    "lead": {
+      "name": "Female–male lead",
+      "price": 700,
+      "kind": "hardware",
+      "source": "esp",
+      "caps": [],
+      "spec": "For DevKitC headers and breadboard"
+    },
+    "bread": {
+      "name": "Solderless breadboard",
+      "price": 8500,
+      "kind": "tool",
+      "source": "button",
+      "caps": [],
+      "spec": "2.54 mm pitch"
+    },
+    "usb": {
+      "name": "USB-A to B data cable",
+      "price": 10000,
+      "kind": "tool",
+      "source": "uno",
+      "caps": [],
+      "spec": "USB 2.0 data and power"
+    },
+    "micro": {
+      "name": "USB-A to Micro-B data cable",
+      "price": 9000,
+      "kind": "tool",
+      "source": "esp",
+      "caps": [],
+      "spec": "USB 2.0 data and power"
+    },
+    "case": {
+      "name": "Custom enclosure",
+      "price": null,
+      "kind": "material",
+      "source": null,
+      "caps": [],
+      "spec": "Check dimensions after assembly"
+    },
+    "paper": {
+      "name": "Graph paper",
+      "price": 500,
+      "kind": "consumable",
+      "source": null,
+      "caps": [],
+      "spec": "One sheet"
+    },
+    "pc": {
+      "name": "Computer with USB-A",
+      "price": null,
+      "kind": "tool",
+      "source": null,
+      "caps": [],
+      "spec": "Local files and a USB port"
+    },
+    "python": {
+      "name": "Python 3",
+      "price": 0,
+      "kind": "software",
+      "source": "stats",
+      "caps": [],
+      "spec": "Interpreter"
+    },
+    "ide": {
+      "name": "Arduino IDE",
+      "price": 0,
+      "kind": "software",
+      "source": "uno",
+      "caps": [],
+      "spec": "Install matching board package"
+    }
+  },
+  "plans": [
+    {
+      "id": "uno",
+      "title": "Pocket tally counter",
+      "domain": "Electronics",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "board",
+      "goal": "Count button presses over USB.",
+      "skill": "Digital input",
+      "source": "uno",
+      "steps": [
+        "Identify Arduino Uno R3 and verify its pin labels. Disconnect all power.",
+        "On a breadboard place a normally open switch across separate rows. Connect D2 and GND to opposite contacts. No external voltage.",
+        "Check for shorts with a mentor. Use only the USB-B data cable. Upload the sketch and open Serial Monitor at 115200.",
+        "Press and release slowly ten times. Compare the serial count to your manual tally."
+      ],
+      "code": "const int key = 2;\nunsigned long tally = 0;\nbool down = false;\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(key, INPUT_PULLUP);\n}\nvoid loop() {\n  bool now = digitalRead(key) == LOW;\n  if (now != down) {\n    delay(30);\n    if ((digitalRead(key) == LOW) == now) {\n      down = now;\n      if (down) Serial.println(++tally);\n    }\n  }\n}",
+      "risk": "No onboard Wi-Fi. If counts repeat, check separate contacts and bounce. No load current or external supply permitted.",
+      "bom": {
+        "uno": 1,
+        "button": 1,
+        "bread": 1,
+        "jumper": 2,
+        "usb": 1,
+        "pc": 1,
+        "ide": 1
+      },
+      "optional": {
+        "case": 1
+      },
+      "path": "GND → switch → D2 (pull-up) → USB serial",
+      "target": "Arduino AVR Boards • Uno",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "stage": "Foundation",
+      "mode": "Hardware"
+    },
+    {
+      "id": "esp",
+      "title": "Wi-Fi tally counter",
+      "domain": "Electronics",
+      "level": 2,
+      "hours": 4,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "board",
+      "goal": "Count button presses over USB and report nearby network count at startup.",
+      "skill": "Digital input",
+      "source": "esp",
+      "steps": [
+        "Identify ESP32-DevKitC V4 (WROOM-32E) and verify its pin labels. Disconnect all power.",
+        "On a breadboard place a normally open switch across separate rows. Connect IO18 and GND to opposite contacts. No external voltage.",
+        "Check for shorts with a mentor. Use only the Micro-B data cable. Upload the sketch and open Serial Monitor at 115200.",
+        "Confirm the scan returns a count or diagnose the radio. Press and release slowly ten times. Compare the serial count to your manual tally."
+      ],
+      "code": "#include <WiFi.h>\nconst int key = 18;\nunsigned long tally = 0;\nbool down = false;\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(key, INPUT_PULLUP);\n  WiFi.mode(WIFI_STA);\n  Serial.println(WiFi.scanNetworks());\n  WiFi.scanDelete();\n}\nvoid loop() {\n  bool now = digitalRead(key) == LOW;\n  if (now != down) {\n    delay(30);\n    if ((digitalRead(key) == LOW) == now) {\n      down = now;\n      if (down) Serial.println(++tally);\n    }\n  }\n}",
+      "risk": "Never apply 5 V to GPIO. A negative scan means failure. If counts repeat, check separate contacts and bounce. No load current or external supply permitted.",
+      "bom": {
+        "esp": 1,
+        "button": 1,
+        "bread": 1,
+        "lead": 2,
+        "micro": 1,
+        "pc": 1,
+        "ide": 1
+      },
+      "optional": {
+        "case": 1
+      },
+      "path": "GND → switch → IO18 (pull-up) → USB serial + Wi-Fi scan",
+      "target": "ESP32 Arduino core • ESP32 Dev Module",
+      "caps": [
+        "gpio",
+        "serial",
+        "wifi"
+      ],
+      "stage": "Undergraduate",
+      "mode": "Hardware"
+    },
+    {
+      "id": "adder",
+      "title": "One-bit adder",
+      "domain": "Digital logic",
+      "level": 0,
+      "hours": 1,
+      "team": 1,
+      "kind": "Experiment",
+      "image": "code",
+      "goal": "Verify sum and carry for two binary inputs.",
+      "skill": "Boolean logic",
+      "source": "logic",
+      "steps": [
+        "Draw XOR and AND paths for A and B.",
+        "Predict all four input pairs on paper.",
+        "Run the loop and compare both outputs for each pair. Record mismatches."
+      ],
+      "code": "for a in (0, 1):\n    for b in (0, 1):\n        print(a, b, a ^ b, a & b)",
+      "risk": "Check bit order before comparing outputs.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {
+        "paper": 1
+      },
+      "path": "A, B → XOR / AND → sum, carry",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software"
+    },
+    {
+      "id": "rain",
+      "title": "Rooftop rain ledger",
+      "domain": "Sustainability",
+      "level": 2,
+      "hours": 6,
+      "team": 2,
+      "kind": "Mini-project",
+      "image": "forest",
+      "goal": "Estimate collectible water using local monthly rainfall.",
+      "skill": "Spreadsheets",
+      "source": "rain",
+      "steps": [
+        "Choose an area in m² from a plan. Cite a rainfall series in mm.",
+        "Pick an explicit loss factor and tabulate monthly litres.",
+        "Check zero rainfall and compare two loss assumptions."
+      ],
+      "code": "def litres(mm, area, efficiency):\n    assert mm >= 0 and area > 0 and 0 <= efficiency <= 1\n    return mm * area * efficiency",
+      "risk": "Estimate only. Keep water quality and roof access outside scope.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Rainfall × area × efficiency → litres",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Undergraduate",
+      "mode": "Software"
+    },
+    {
+      "id": "bridge",
+      "title": "Truss sketchbook",
+      "domain": "Civil design",
+      "level": 3,
+      "hours": 12,
+      "team": 2,
+      "kind": "Mini-project",
+      "image": "bridge",
+      "goal": "Compare two planar bridge geometries in simulation.",
+      "skill": "Statics",
+      "source": "truss",
+      "steps": [
+        "Sketch a triangular span with labelled supports.",
+        "Calculate reactions and solve two joint balances.",
+        "Change the height and compare member forces and residuals."
+      ],
+      "code": "def residual(forces):\n    return [sum(axis) for axis in zip(*forces)]",
+      "risk": "A zero residual alone cannot certify a structure. Use simulation only.",
+      "bom": {
+        "paper": 2,
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Supports → reactions → joint balance",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Undergraduate",
+      "mode": "Software"
+    },
+    {
+      "id": "log",
+      "title": "Sensor log audit",
+      "domain": "Software",
+      "level": 1,
+      "hours": 3,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Find missing records and outliers in a timestamped CSV.",
+      "skill": "Python",
+      "source": "stats",
+      "steps": [
+        "Choose a non-private file and identify units.",
+        "Parse timestamps and flag gaps. Summarise the numeric column.",
+        "Test empty files, duplicates and an outlier against hand calculations."
+      ],
+      "code": "from statistics import median\ndef centre(values):\n    return median(values) if values else None",
+      "risk": "A missing value is different from zero.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "CSV → validation → median",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software"
+    },
+    {
+      "id": "iris",
+      "title": "Classifier field notes",
+      "domain": "Machine learning",
+      "level": 5,
+      "hours": 24,
+      "team": 2,
+      "kind": "Research",
+      "image": "forest",
+      "goal": "Compare nearest-neighbour decisions across feature scales.",
+      "skill": "Statistics",
+      "source": "iris",
+      "steps": [
+        "Record a hypothesis, features and split seed on the Iris dataset.",
+        "Use a training-only scaler in a pipeline. Compare k values in validation.",
+        "Evaluate once on held-out data and explain a misclassification."
+      ],
+      "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = make_pipeline(StandardScaler(), KNeighborsClassifier(5))",
+      "risk": "Install scikit-learn. Fitting the scaler before splitting leaks information.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Features → scaling → kNN → held-out score",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Final year",
+      "mode": "Software"
+    },
+    {
+      "id": "spectrum",
+      "title": "Absorbance study",
+      "domain": "Applied science",
+      "level": 4,
+      "hours": 18,
+      "team": 3,
+      "kind": "Capstone",
+      "image": "code",
+      "goal": "Assess linearity from instructor-supplied spectroscopy data.",
+      "skill": "Regression",
+      "source": "lab",
+      "steps": [
+        "Document the source, units and calibration range. Work only with approved data.",
+        "Fit a line and plot residuals by concentration.",
+        "Report uncertainty and identify where linearity breaks down."
+      ],
+      "code": "from statistics import linear_regression\n# Supply paired measurements\nslope, intercept = linear_regression(concentration, absorbance)",
+      "risk": "Analysis only. Refer chemical work to a supervised laboratory.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Approved table → fit → residual plot",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Final year",
+      "mode": "Software"
+    }
+  ]
+}
