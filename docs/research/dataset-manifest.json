@@ -1,0 +1,167 @@
+{
+  "reviewed": "2026-12-28",
+  "scope": "Publisher metadata only. No images, model weights or training acquired.",
+  "records": [
+    {
+      "name": "Arduino Uno- ESP32",
+      "publisher": "hau-bui-pd8s8",
+      "url": "https://universe.roboflow.com/hau-bui-pd8s8/arduino-uno-esp32",
+      "count": "42 images, two versions",
+      "classes": [
+        "Arduino Uno",
+        "Arduino-Uno-ESP32",
+        "ESP32"
+      ],
+      "relevance": "controller detection",
+      "licence": "CC BY 4.0",
+      "limitations": "Ambiguous combined class. Too few views for deployment.",
+      "preprocessing": "Group related board photos, manually identify exact variant. Do not count two exports as distinct data.",
+      "annotation": "Object detection labels. Export coordinates not audited.",
+      "training": "Candidate subject to file provenance and licence verification",
+      "redistribution": "Requires verified attribution, licence link and changes. No raw redistribution planned.",
+      "commercial": "Licence permits commercial use subject to rights and conditions. Audit each release.",
+      "download": "Review exact Universe export, account terms and source provenance first.",
+      "overlap_and_leakage": "Shared kits, stock photos and derived exports may cross collections. Deduplicate before splitting.",
+      "verdict": "Review only, acquisition pending"
+    },
+    {
+      "name": "Arduino",
+      "publisher": "Emmass Workspace",
+      "url": "https://universe.roboflow.com/emmass-workspace/arduino-ugn9a-benpa",
+      "count": "844 images, one version",
+      "classes": [
+        "Button",
+        "Resistor",
+        "Capacitor",
+        "Transistor",
+        "Arduino",
+        "Breadboard",
+        "Integrated Circuit",
+        "Jumper-Wires",
+        "LED",
+        "Multimeter"
+      ],
+      "relevance": "parts, leads and tools",
+      "licence": "CC BY 4.0",
+      "limitations": "Broad Arduino class gives no pin or voltage guarantee.",
+      "preprocessing": "Audit box tightness, check duplicates with other kit collections, preserve wires at small scale.",
+      "annotation": "Object detection labels. Export coordinates not audited.",
+      "training": "Candidate subject to file provenance and licence verification",
+      "redistribution": "Requires verified attribution, licence link and changes. No raw redistribution planned.",
+      "commercial": "Licence permits commercial use subject to rights and conditions. Audit each release.",
+      "download": "Review exact Universe export, account terms and source provenance first.",
+      "overlap_and_leakage": "Shared kits, stock photos and derived exports may cross collections. Deduplicate before splitting.",
+      "verdict": "Review only, acquisition pending"
+    },
+    {
+      "name": "Airost Internship Project",
+      "publisher": "Airost Internship",
+      "url": "https://universe.roboflow.com/airost-internship/airost-internship-project",
+      "count": "1,697 images, five versions",
+      "classes": [
+        "Arduino Uno",
+        "breadboard",
+        "MG",
+        "NodeMCU",
+        "Servomotor",
+        "ultrasonic sensor"
+      ],
+      "relevance": "sensors and actuators",
+      "licence": "CC BY 4.0",
+      "limitations": "MG meaning unresolved. Published model metrics do not transfer.",
+      "preprocessing": "Resolve MG or exclude it. Merge versions before grouping by physical unit and capture session.",
+      "annotation": "Object detection labels. Export coordinates not audited.",
+      "training": "Candidate subject to file provenance and licence verification",
+      "redistribution": "Requires verified attribution, licence link and changes. No raw redistribution planned.",
+      "commercial": "Licence permits commercial use subject to rights and conditions. Audit each release.",
+      "download": "Review exact Universe export, account terms and source provenance first.",
+      "overlap_and_leakage": "Shared kits, stock photos and derived exports may cross collections. Deduplicate before splitting.",
+      "verdict": "Review only, acquisition pending"
+    },
+    {
+      "name": "Electronic Components Detection",
+      "publisher": "xiami",
+      "url": "https://universe.roboflow.com/xiami/electronic-components-detection-joj7n-b8xpi",
+      "count": "3,650 images, zero dataset versions listed",
+      "classes": [
+        "Arduino",
+        "Breadboard"
+      ],
+      "relevance": "board and base detection",
+      "licence": "BY-NC-SA 4.0",
+      "limitations": "No packaged version verified. Noncommercial restriction.",
+      "preprocessing": "Avoid cross-set Arduino duplication. Exclude from product.",
+      "annotation": "Object detection labels. Export coordinates not audited.",
+      "training": "Excluded from product training",
+      "redistribution": "Do not redistribute",
+      "commercial": "Not cleared",
+      "download": "Review exact Universe export, account terms and source provenance first.",
+      "overlap_and_leakage": "Shared kits, stock photos and derived exports may cross collections. Deduplicate before splitting.",
+      "verdict": "Reject for product use"
+    },
+    {
+      "name": "T-LESS",
+      "publisher": "Hodan et al., CTU Prague",
+      "url": "https://cmp.felk.cvut.cz/~hodanto2/darwinset/",
+      "count": "Publisher rounds to 38k train and 10k test per sensor, 3 synchronised sensors",
+      "classes": [
+        "30 industrial rigid object IDs 01–30, including symmetric and composite objects"
+      ],
+      "relevance": "pose baselines",
+      "licence": "CC BY 4.0",
+      "limitations": "Synchronized views overlap. No specific controller coverage.",
+      "preprocessing": "Respect scene partitions. Calibrate depth and handle symmetry. Separate BOP renders.",
+      "annotation": "RGB-D and 6D pose",
+      "training": "Candidate subject to file provenance and licence verification",
+      "redistribution": "Requires verified attribution, licence link and changes. No raw redistribution planned.",
+      "commercial": "Licence permits commercial use subject to rights and conditions. Audit each release.",
+      "download": "Publisher or BOP archives, separate meshes, real and synthetic views",
+      "overlap_and_leakage": "Same subject, object or session across views. Preserve official holdouts.",
+      "verdict": "Review only, acquisition pending"
+    },
+    {
+      "name": "Assembly101",
+      "publisher": "Sener et al., Meta Reality Labs and NUS",
+      "url": "https://assembly-101.github.io/",
+      "count": "4,321 videos",
+      "classes": [
+        "assembly and disassembly of 101 toy vehicle types, with action segments"
+      ],
+      "relevance": "assembly ordering",
+      "licence": "CC BY-NC 4.0",
+      "limitations": "Toy activities, hands and people. Rights restrict use.",
+      "preprocessing": "Keep every viewpoint of one build together. Do not import.",
+      "annotation": "Action segments and 3D hand poses",
+      "training": "Excluded from product training",
+      "redistribution": "Do not redistribute",
+      "commercial": "Not cleared",
+      "download": "Linked project downloader subject to NC terms",
+      "overlap_and_leakage": "Same subject, object or session across views. Preserve official holdouts.",
+      "verdict": "Reject for product use"
+    },
+    {
+      "name": "MECCANO Multimodal",
+      "publisher": "University of Catania IPLab collaborators",
+      "url": "https://iplab.dmi.unict.it/legacy/MECCANO/",
+      "count": "20 videos (11 train, 9 validation/test) per publisher listing",
+      "classes": [
+        "16 component categories",
+        "screwdriver",
+        "wrench",
+        "instructions booklet",
+        "partial_model"
+      ],
+      "relevance": "egocentric assembly",
+      "licence": "Unresolved",
+      "limitations": "Research paper rights cannot grant dataset rights. Participant privacy.",
+      "preprocessing": "Split by participant and build. Align depth and gaze only after rights review.",
+      "annotation": "Egocentric interaction, objects, depth and gaze",
+      "training": "Excluded from product training",
+      "redistribution": "Do not redistribute",
+      "commercial": "Not cleared",
+      "download": "Resolve dataset agreement with publisher first",
+      "overlap_and_leakage": "Same subject, object or session across views. Preserve official holdouts.",
+      "verdict": "Reject for product use"
+    }
+  ]
+}

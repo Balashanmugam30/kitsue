@@ -31,6 +31,17 @@ def check():
             raise ValueError("Prohibited file " + f)
         if signatures.search(path.read_bytes()):
             raise ValueError("Review potential secret in " + f)
+    records = read("docs/research/dataset-manifest.json")["records"]
+    required = (
+        "name publisher url count classes annotation licence training redistribution "
+        "commercial download relevance limitations overlap_and_leakage preprocessing verdict"
+    ).split()
+    assert records and len({r["url"] for r in records}) == len(records)
+    for record in records:
+        assert record["url"].startswith("https://") and all(
+            record.get(key) for key in required
+        )
+    print(f"Metadata fields present on {len(records)} unique dataset candidates.")
     icons = read("assets/icons/paths.json")
     for name, d in icons.items():
         resource = ROOT / f"apps/android/app/src/main/res/drawable/ic_{name}.xml"

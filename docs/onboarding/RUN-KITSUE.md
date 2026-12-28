@@ -1,0 +1,81 @@
+# Run Kitsue on Windows
+
+Use PowerShell from the cloned Kitsue folder. The website, service and app are independent. The website is a browser demonstration. The backend is an HTTP process. Android runs an installed APK inside a virtual or real phone.
+
+## 1 · Check tools
+
+```powershell
+git status -sb
+node --version
+npm --version
+python --version
+java -version
+adb version
+emulator -list-avds
+```
+
+Tested with Node 22.20, npm 10.9, Python 3.13, Microsoft OpenJDK 21, Android Studio and SDK platform 36. In Studio open More Actions → SDK Manager. Check Android SDK Platform 36, Android SDK Build-Tools 36.0.0, Platform-Tools and Emulator. Set Gradle JDK to 21. Use the location Studio displays as ANDROID_HOME. For this installation the following changes affect only the current terminal.
+
+```powershell
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+$env:Path="$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:ANDROID_HOME\cmdline-tools\latest\bin;$env:Path"
+Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Android Studio\bin\studio64.exe" -ArgumentList ('"'+(Resolve-Path apps/android).Path+'"')
+```
+
+The Studio launch is an optional GUI alternative. This mission built from the command line.
+
+## 2 · Start the service
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r services/api/requirements.txt
+.\.venv\Scripts\python -m uvicorn main:app --app-dir services/api --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+An existing uv-managed environment can use `uv pip install -r services/api/requirements.txt` instead. Leave this terminal open. Visit [health](http://127.0.0.1:8000/v1/health) and [interactive documentation](http://127.0.0.1:8000/docs). The service creates a local database and private key outside the repository. Never paste the key into source, chat or a public form.
+
+## 3 · Start the site in a second terminal
+
+```powershell
+npm --prefix apps/web ci --ignore-scripts
+npm --prefix apps/web run build
+npm --prefix apps/web start
+```
+
+Visit [Kitsue](http://127.0.0.1:3000/). Select Try the demo, then Check with local API. The initial total is ₹210 in illustrative prices. The web demo clears drafts on refresh. For development use `npm --prefix apps/web run dev` after stopping the production server with Ctrl+C. Never run two processes on the same port.
+
+## 4 · Compile and install the native app
+
+```powershell
+.\apps\android\gradlew.bat -p apps/android assembleDebug
+adb devices
+```
+
+If a virtual phone is already running, reuse its serial from adb devices. Otherwise start it as described in the [Android guide](ANDROID-BEGINNER-GUIDE.md). The mission used a dedicated AVD named Kitsue_K01 at emulator-5562.
+
+```powershell
+adb -s emulator-5562 install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+adb -s emulator-5562 shell am start -W -n studio.kitsue/.MainActivity
+adb -s emulator-5562 logcat -s Kitsue:I
+```
+
+Use Ctrl+C to exit logcat. Rebuild and reinstall with the same commands after editing Java, resources or catalogue data. No app server is needed. Start in Today, register the working computer and Uno in My Kit, then choose Pocket tally counter. Confirm ₹210 known due and ₹650 avoided. A missing computer leaves a price unknown. Test the swap and review the changed cable, pin and code.
+
+## 5 · Verify changes
+
+Run the web tests with both services running. Local tests use installed Chrome. CI installs Playwright Chromium.
+
+```powershell
+python scripts/validate.py
+.\.venv\Scripts\ruff check services/api scripts
+.\.venv\Scripts\python -m pytest services/api -q
+npm --prefix apps/web run lint
+npm --prefix apps/web run typecheck
+npm --prefix apps/web test
+npm --prefix apps/web audit --omit=dev
+.\apps\android\gradlew.bat -p apps/android assembleDebug testDebugUnitTest lintDebug
+# Use one isolated test emulator. The test package is studio.kitsue.qa
+.\apps\android\gradlew.bat -p apps/android -PisolatedTest connectedDebugAndroidTest
+```
+
+Rebuild without the isolated flag for normal use. See [troubleshooting](TROUBLESHOOTING.md).
