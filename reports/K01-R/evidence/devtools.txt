@@ -1,0 +1,21 @@
+The performance trace has been stopped.
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3000/
+Trace bounds: {min: 173016935µs, max: 178378721µs}
+CPU throttling: 1x
+Network throttling: none
+
+Navigation
+
+URL: http://127.0.0.1:3000/
+Bounds: {min: 173023367µs, max: 178378721µs}
+Metrics (lab / observed):
+  - LCP: 476 ms, event: (eventKey: r-8249, ts: 173499227), nodeId: 51
+  - LCP breakdown:
+    - TTFB: 11 ms, bounds: {min: 173023367µs, max: 173034368µs}
+    - Render delay: 465 ms, bounds: {min: 173034368µs, max: 173499227µs}
+  - CLS: 0.00, event: (eventKey: c-6832, ts: 173348950)
+Metrics (field / real users): n/a – no data for this page in CrUX
+
+## Console messages
+<no console messages found>
