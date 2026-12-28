@@ -1,0 +1,3 @@
+  warning: 1 .sql file(s) contributed nothing to the graph because a dependency is missing: tree_sitter_sql not installed. Install it with: pip install "graphifyy[sql]" (#1745)
+  warning: 1 file(s) had syntax errors and may be partially extracted: apps/android/app/build.gradle (first error at line 15, no symbols extracted)
+[graphify watch] Rebuilt: 341 nodes, 692 edges, 22 communities

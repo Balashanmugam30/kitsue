@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "AndroidGradlePluginVersion",
+    "Count": 1
+  },
+  {
+    "Name": "GradleDependency",
+    "Count": 5
+  },
+  {
+    "Name": "NewerVersionAvailable",
+    "Count": 1
+  },
+  {
+    "Name": "SetTextI18n",
+    "Count": 3
+  },
+  {
+    "Name": "UnusedResources",
+    "Count": 16
+  }
+]

@@ -1,0 +1,19 @@
+
+> kitsue-web@0.1.0 test
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+desktop [{"bytes":635084,"requests":15,"load":322},{"bytes":74539,"requests":18,"load":65}]
+  ok 1 [desktop] › tests\product.spec.ts:4:1 › cold, warm, responsive and accessible (5.5s)
+  ok 2 [desktop] › tests\product.spec.ts:76:1 › explore and keyboard preview (2.5s)
+  ok 3 [desktop] › tests\product.spec.ts:96:1 › private draft survives edits (1.2s)
+  ok 4 [desktop] › tests\product.spec.ts:109:1 › budget, variants, offline recovery (1.7s)
+mobile [{"bytes":416712,"requests":15,"load":199},{"bytes":3913,"requests":17,"load":132}]
+  ok 5 [mobile] › tests\product.spec.ts:4:1 › cold, warm, responsive and accessible (5.4s)
+  ok 6 [mobile] › tests\product.spec.ts:76:1 › explore and keyboard preview (1.8s)
+  ok 7 [mobile] › tests\product.spec.ts:96:1 › private draft survives edits (894ms)
+  ok 8 [mobile] › tests\product.spec.ts:109:1 › budget, variants, offline recovery (762ms)
+
+  8 passed (25.3s)

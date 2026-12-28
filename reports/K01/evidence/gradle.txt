@@ -1,0 +1,7 @@
+Starting 1 tests on Kitsue_K01(AVD) - 14
+Finished 1 tests on Kitsue_K01(AVD) - 14
+BUILD SUCCESSFUL in 40s
+> Task :app:testDebugUnitTest
+> Task :app:assembleDebug
+> Task :app:lintDebug
+BUILD SUCCESSFUL in 4s

@@ -1,0 +1,200 @@
+{
+  "mobile": {
+    "date": "2026-12-28T06:38:31.062Z",
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "scores": {
+      "performance": 0.95,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "audits": {
+      "largest-contentful-paint": 2621.3792999999996,
+      "first-contentful-paint": 820.2931,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 163.5,
+      "total-byte-weight": 500412,
+      "speed-index": 2017.4332267050231,
+      "bootup-time": 389.956,
+      "mainthread-work-breakdown": 1422.5800000000017
+    },
+    "network": [
+      [
+        "http://127.0.0.1:3000/",
+        6056
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/css/d00072c3269f8dd3.css",
+        5477
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/webpack-ebf5f720caacbfd1.js",
+        2346
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/4bd1b696-1cc0061d8db089f3.js",
+        64949
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/794-d4357088ac95d819.js",
+        68741
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/main-app-3479de1b65ad5a4b.js",
+        1070
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/500-4af1453abe7ff604.js",
+        3884
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/772-336945b2aefddf98.js",
+        6195
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/app/page-9b893354b87115f1.js",
+        9671
+      ],
+      [
+        "http://127.0.0.1:3000/rover-small.webp",
+        76935
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/media/manrope-latin-wght-normal.675812cc.woff2",
+        25042
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/media/manrope-latin-ext-wght-normal.0f19eb8b.woff2",
+        15670
+      ],
+      [
+        "http://127.0.0.1:3000/board.webp",
+        35720
+      ],
+      [
+        "http://127.0.0.1:3000/code.webp",
+        15864
+      ],
+      [
+        "http://127.0.0.1:3000/forest.webp",
+        88337
+      ],
+      [
+        "http://127.0.0.1:3000/bridge.webp",
+        70819
+      ],
+      [
+        "http://127.0.0.1:3000/icon.svg?d9766d3470459173",
+        763
+      ],
+      [
+        "http://127.0.0.1:3000/?_rsc=5CB68i4pnAekjehf",
+        779
+      ],
+      [
+        "http://127.0.0.1:3000/?_rsc=8nTjltbQWvg6NcbE",
+        2094
+      ]
+    ]
+  },
+  "desktop": {
+    "date": "2026-12-28T06:38:46.305Z",
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "audits": {
+      "largest-contentful-paint": 710.5160000000001,
+      "first-contentful-paint": 240.258,
+      "cumulative-layout-shift": 0.001190610111732794,
+      "total-blocking-time": 0,
+      "total-byte-weight": 718785,
+      "speed-index": 614.451744827928,
+      "bootup-time": 90.49300000000001,
+      "mainthread-work-breakdown": 360.59300000000053
+    },
+    "network": [
+      [
+        "http://127.0.0.1:3000/",
+        6056
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/css/d00072c3269f8dd3.css",
+        5477
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/webpack-ebf5f720caacbfd1.js",
+        2346
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/4bd1b696-1cc0061d8db089f3.js",
+        64949
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/794-d4357088ac95d819.js",
+        68741
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/main-app-3479de1b65ad5a4b.js",
+        1070
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/500-4af1453abe7ff604.js",
+        3884
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/772-336945b2aefddf98.js",
+        6195
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/chunks/app/page-9b893354b87115f1.js",
+        9671
+      ],
+      [
+        "http://127.0.0.1:3000/rover.webp",
+        295308
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/media/manrope-latin-wght-normal.675812cc.woff2",
+        25042
+      ],
+      [
+        "http://127.0.0.1:3000/_next/static/media/manrope-latin-ext-wght-normal.0f19eb8b.woff2",
+        15670
+      ],
+      [
+        "http://127.0.0.1:3000/board.webp",
+        35720
+      ],
+      [
+        "http://127.0.0.1:3000/code.webp",
+        15864
+      ],
+      [
+        "http://127.0.0.1:3000/forest.webp",
+        88337
+      ],
+      [
+        "http://127.0.0.1:3000/bridge.webp",
+        70819
+      ],
+      [
+        "http://127.0.0.1:3000/icon.svg?d9766d3470459173",
+        763
+      ],
+      [
+        "http://127.0.0.1:3000/?_rsc=5CB68i4pnAekjehf",
+        779
+      ],
+      [
+        "http://127.0.0.1:3000/?_rsc=8nTjltbQWvg6NcbE",
+        2094
+      ]
+    ]
+  }
+}

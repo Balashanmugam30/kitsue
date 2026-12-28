@@ -1,0 +1,26 @@
+Stopping: studio.kitsue
+Starting: Intent { cmp=studio.kitsue/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: studio.kitsue/.MainActivity
+TotalTime: 983
+WaitTime: 988
+Complete
+Starting: Intent { cmp=studio.kitsue/.MainActivity }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: studio.kitsue/.MainActivity
+TotalTime: 105
+WaitTime: 108
+Complete
+Total frames rendered: 144
+Janky frames: 44 (30.56%)
+Janky frames (legacy): 128 (88.89%)
+50th percentile: 32ms
+90th percentile: 65ms
+95th percentile: 150ms
+99th percentile: 500ms
+Number Missed Vsync: 14
+50th gpu percentile: 22ms
+           TOTAL PSS:    83959            TOTAL RSS:   171340       TOTAL SWAP PSS:      389

@@ -1,0 +1,47 @@
+The performance trace has been stopped.
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3000/
+Trace bounds: {min: 10916632526µs, max: 10922030241µs}
+CPU throttling: 1x
+Network throttling: none
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3000/
+Bounds: {min: 10916639938µs, max: 10922030241µs}
+Metrics (lab / observed):
+  - LCP: 262 ms, event: (eventKey: r-3494, ts: 10916902416), nodeId: 77
+  - LCP breakdown:
+    - TTFB: 6 ms, bounds: {min: 10916639938µs, max: 10916645975.999998µs}
+    - Load delay: 18 ms, bounds: {min: 10916645975.999998µs, max: 10916663711µs}
+    - Load duration: 6 ms, bounds: {min: 10916663711µs, max: 10916669333µs}
+    - Render delay: 233 ms, bounds: {min: 10916669333µs, max: 10916902416µs}
+  - CLS: 0.00, event: (eventKey: c-3956, ts: 10916988800)
+Metrics (field / real users): n/a – no data for this page in CrUX
+
+## Console messages
+<no console messages found>
+## Network requests
+Showing 1-18 of 18 (Page 1 of 1).
+reqid=31 GET http://127.0.0.1:3000/ [200]
+reqid=32 GET http://127.0.0.1:3000/_next/static/css/d00072c3269f8dd3.css [200]
+reqid=33 GET http://127.0.0.1:3000/_next/static/chunks/webpack-ebf5f720caacbfd1.js [200]
+reqid=34 GET http://127.0.0.1:3000/_next/static/chunks/4bd1b696-1cc0061d8db089f3.js [200]
+reqid=35 GET http://127.0.0.1:3000/_next/static/chunks/794-d4357088ac95d819.js [200]
+reqid=36 GET http://127.0.0.1:3000/_next/static/chunks/main-app-3479de1b65ad5a4b.js [200]
+reqid=37 GET http://127.0.0.1:3000/_next/static/chunks/500-4af1453abe7ff604.js [200]
+reqid=38 GET http://127.0.0.1:3000/_next/static/chunks/772-336945b2aefddf98.js [200]
+reqid=39 GET http://127.0.0.1:3000/_next/static/chunks/app/page-9b893354b87115f1.js [200]
+reqid=40 GET http://127.0.0.1:3000/rover.webp [200]
+reqid=41 GET http://127.0.0.1:3000/_next/static/media/manrope-latin-wght-normal.675812cc.woff2 [200]
+reqid=42 GET http://127.0.0.1:3000/_next/static/media/manrope-latin-ext-wght-normal.0f19eb8b.woff2 [200]
+reqid=43 GET http://127.0.0.1:3000/board.webp [200]
+reqid=44 GET http://127.0.0.1:3000/code.webp [200]
+reqid=45 GET http://127.0.0.1:3000/forest.webp [200]
+reqid=46 GET http://127.0.0.1:3000/icon.svg?d9766d3470459173 [200]
+reqid=47 GET http://127.0.0.1:3000/?_rsc=5CB68i4pnAekjehf [200]
+reqid=48 GET http://127.0.0.1:3000/?_rsc=8nTjltbQWvg6NcbE [200]

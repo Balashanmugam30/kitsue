@@ -1,0 +1,77 @@
+{
+  "lines": [
+    {
+      "model": "uno",
+      "owned": 1,
+      "need": 0,
+      "optional": false,
+      "price": 65000,
+      "status": "illustrative"
+    },
+    {
+      "model": "button",
+      "owned": 0,
+      "need": 1,
+      "optional": false,
+      "price": 1500,
+      "status": "illustrative"
+    },
+    {
+      "model": "bread",
+      "owned": 0,
+      "need": 1,
+      "optional": false,
+      "price": 8500,
+      "status": "illustrative"
+    },
+    {
+      "model": "jumper",
+      "owned": 0,
+      "need": 2,
+      "optional": false,
+      "price": 500,
+      "status": "illustrative"
+    },
+    {
+      "model": "usb",
+      "owned": 0,
+      "need": 1,
+      "optional": false,
+      "price": 10000,
+      "status": "illustrative"
+    },
+    {
+      "model": "pc",
+      "owned": 1,
+      "need": 0,
+      "optional": false,
+      "price": null,
+      "status": "unknown"
+    },
+    {
+      "model": "ide",
+      "owned": 0,
+      "need": 1,
+      "optional": false,
+      "price": 0,
+      "status": "illustrative"
+    },
+    {
+      "model": "case",
+      "owned": 0,
+      "need": 1,
+      "optional": true,
+      "price": null,
+      "status": "unknown"
+    }
+  ],
+  "known_total": 86000,
+  "known_due": 21000,
+  "saved": 65000,
+  "optional_known": 0,
+  "unknown": [
+    "case"
+  ],
+  "remaining": 79000,
+  "currency": "INR"
+}
