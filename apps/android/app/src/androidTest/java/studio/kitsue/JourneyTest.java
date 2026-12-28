@@ -36,10 +36,12 @@ public class JourneyTest {
           Thread.sleep(80);
         }
       }
+      tap("Set up my workshop");
       tap("I have a computer with USB-A");
       tap("Save preferences");
       onView(withText("You")).perform(click());
       onView(withText(startsWith("My Kit"))).perform(scrollTo(), click());
+      tap("Add component");
       tap("Save item");
       onView(withText(containsString("Arduino Uno R3 · board × 1")))
         .perform(scrollTo())
@@ -60,6 +62,17 @@ public class JourneyTest {
       onView(withText("Confirm")).perform(click());
       onView(withText("Wi-Fi tally counter")).check(matches(isDisplayed()));
       onView(withText("Parts · ₹724")).check(matches(isDisplayed()));
+      tap("Continue build");
+      tap("Mark step complete");
+      tap("Undo last step");
+      tap("Code Studio");
+      tap("Save snippet");
+      tap("Back");
+      tap("Troubleshoot");
+      tap("Unexpected output");
+      tap("Retest");
+      tap("Back");
+      tap("Project tools");
       tap("Journal");
       onView(isAssignableFrom(android.widget.EditText.class)).perform(
         scrollTo(),
@@ -84,6 +97,7 @@ public class JourneyTest {
       );
       tap("Create plan");
       onView(withText("Manual plan")).check(matches(isDisplayed()));
+      tap("Project tools");
       tap("Revise plan");
       onView(withId(1)).perform(
         scrollTo(),
@@ -92,6 +106,7 @@ public class JourneyTest {
       );
       tap("Save revision");
       onView(withText("Confirm")).perform(click());
+      tap("Project tools");
       onView(withText("Fixture manual idea"))
         .perform(scrollTo())
         .check(matches(isDisplayed()));

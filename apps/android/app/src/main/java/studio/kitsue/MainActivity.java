@@ -28,9 +28,9 @@ import org.json.*;
 
 public final class MainActivity extends ComponentActivity {
 
-  static final int INK = 0xff29243d,
-    MUTED = 0xff554e6b,
-    VIOLET = 0xff514288,
+  static final int INK = 0xff172024,
+    MUTED = 0xff465355,
+    ACTION = 0xffaa2f2c,
     WHITE = 0xffffffff;
   static final String[] TABS = {
     "Today",
@@ -50,13 +50,21 @@ public final class MainActivity extends ComponentActivity {
   Engine e;
   JSONObject prefs, kit;
   JSONArray projects;
-  LinearLayout page, nav, root;
+  LinearLayout page;
+  FrameLayout root;
+  OrbitDock nav;
+  Workbench scene;
+  boolean firstFrame = true;
+  int originY = -1;
+  int tabIndex = -1;
   ScrollView scroll;
+  String kitParent = "You";
   String returnTo = "Explore",
     cameraStatus = "Camera is off";
   ProcessCameraProvider provider;
   int ticket;
   int viewId;
+  int sectionId;
   Bundle restore;
   final ActivityResultLauncher<String> permission = registerForActivityResult(
     new ActivityResultContracts.RequestPermission(),
@@ -97,13 +105,10 @@ public final class MainActivity extends ComponentActivity {
     restore = saved;
     book = new ViewModelProvider(this).get(Notebook.class);
     WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-    root = column();
-    root.setBackground(
-      new GradientDrawable(
-        GradientDrawable.Orientation.TL_BR,
-        new int[] { 0xffdcd4fa, 0xffe2f3fb, 0xfff9f8fa, 0xffd7f1e7 }
-      )
-    );
+    root = new FrameLayout(this);
+    root.setBackgroundColor(0xfff7f7f4);
+    scene = new Workbench(this);
+    root.addView(scene);
     ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
       var b = insets.getInsets(
         WindowInsetsCompat.Type.systemBars() |
@@ -116,9 +121,25 @@ public final class MainActivity extends ComponentActivity {
     scroll = new ScrollView(this);
     scroll.setFillViewport(true);
     scroll.setClipToPadding(false);
-    root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-    nav = row();
-    root.addView(nav);
+    root.addView(scroll);
+    scroll.setOnScrollChangeListener((v, x, y, px, py) -> scene.parallax(y));
+    nav = new OrbitDock(this);
+    nav.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) ->
+      reserveDock()
+    );
+    root.addView(nav, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+    for (int i = 0; i < TABS.length; i++) {
+      String tab = TABS[i];
+      Button b = button(tab, 0, false, () -> go(tab));
+      b.setTextSize(11);
+      b.setPadding(0, dp(5), 0, dp(5));
+      b.setGravity(Gravity.CENTER);
+      b.setCompoundDrawablePadding(dp(3));
+      b.setBackgroundResource(android.R.color.transparent);
+      b.setMinHeight(dp(56));
+      nav.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+    nav.setVisibility(View.GONE);
     setContentView(root);
     WindowCompat.getInsetsController(
       getWindow(),
@@ -136,8 +157,10 @@ public final class MainActivity extends ComponentActivity {
           switch (book.route) {
             case "Today", "Welcome", "" -> finish();
             case "Blueprint" -> go(returnTo);
-            case "Kit", "Preferences" -> go("You");
+            case "Kit" -> go(kitParent);
+            case "Preferences" -> go("You");
             case "Workspace" -> go("Projects");
+            case "Code", "Troubleshoot" -> go("Build");
             case
               "Parts",
               "Build",
@@ -165,6 +188,12 @@ public final class MainActivity extends ComponentActivity {
           INK
         );
         loading.setGravity(Gravity.CENTER);
+        loading.setCompoundDrawablesWithIntrinsicBounds(
+          0,
+          state.equals("loading") ? R.drawable.mark : R.drawable.ic_error,
+          0,
+          0
+        );
         scroll.removeAllViews();
         scroll.addView(loading);
         return;
@@ -174,6 +203,7 @@ public final class MainActivity extends ComponentActivity {
       kit = book.state.optJSONObject("kit");
       projects = book.state.optJSONArray("projects");
       if (saved != null) {
+        kitParent = saved.getString("kitParent", "You");
         book.preview = saved.getString("preview", "uno");
         book.index = saved.getInt("index", -1);
         book.route = saved.getString("route", "");
@@ -196,6 +226,7 @@ public final class MainActivity extends ComponentActivity {
   @Override
   protected void onSaveInstanceState(Bundle out) {
     super.onSaveInstanceState(out);
+    out.putString("kitParent", kitParent);
     out.putString("route", book.route);
     out.putInt("index", book.index);
     out.putString("preview", book.preview);
@@ -216,7 +247,12 @@ public final class MainActivity extends ComponentActivity {
         s.getSelectedItemPosition()
       );
       else if (v instanceof CheckBox c) out.putBoolean(id, c.isChecked());
-      else if (v instanceof ViewGroup child) saveForm(child, out);
+      else if (v instanceof ViewGroup child) {
+        if (
+          child.getTag() instanceof String key && key.startsWith("fold:")
+        ) out.putBoolean(key, child.getVisibility() == View.VISIBLE);
+        saveForm(child, out);
+      }
     }
   }
 
@@ -256,29 +292,116 @@ public final class MainActivity extends ComponentActivity {
     t.setTextSize(size);
     t.setTextColor(color);
     t.setLineSpacing(0, 1.12f);
-    t.setTypeface(getResources().getFont(R.font.manrope), Typeface.NORMAL);
-    t.setFontVariationSettings(size >= 18 ? "'wght' 750" : "'wght' 500");
-    if (size >= 26) t.setLetterSpacing(-.045f);
+    t.setTypeface(
+      getResources().getFont(size >= 18 ? R.font.sora : R.font.inter)
+    );
+    t.setFontVariationSettings(size >= 18 ? "'wght' 690" : "'wght' 490");
+    if (size >= 26) t.setLetterSpacing(-.047f);
     return t;
   }
 
   void title(String s) {
-    TextView t = text(s, 32, INK);
+    TextView t = text(s, 34, INK);
     ViewCompat.setAccessibilityHeading(t, true);
-    if (animate() && restore == null && t.getTextSize() >= dp(28)) {
-      t.setTranslationY(dp(7));
-      t.animate().translationY(0).setDuration(170).start();
+    t.setGravity(Gravity.CENTER_VERTICAL);
+    LinearLayout top = row();
+    top.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+    if (
+      Arrays.asList(TABS).contains(book.route) || book.route.equals("Welcome")
+    ) {
+      FrameLayout mark = new FrameLayout(this);
+      top.addView(mark, new LinearLayout.LayoutParams(dp(40), dp(40)));
+      int i = 0;
+      for (int part : new int[] {
+        R.drawable.piece_0,
+        R.drawable.piece_1,
+        R.drawable.piece_2,
+      }) {
+        ImageView v = new ImageView(this);
+        v.setImageResource(part);
+        mark.addView(v);
+        if (firstFrame && animate()) {
+          v.setTranslationY(dp(new int[] { -24, 24, 0 }[i++]));
+          v.setAlpha(.1f);
+          v.animate().translationY(0).alpha(1).setDuration(350);
+        }
+      }
+      if (firstFrame && animate()) {
+        mark.setScaleX(1.6f);
+        mark.setScaleY(1.6f);
+        mark.setTranslationX(-dp(42));
+        mark
+          .animate()
+          .scaleX(1)
+          .scaleY(1)
+          .translationX(0)
+          .setStartDelay(215)
+          .setDuration(310);
+        View shine = new View(this);
+        shine.setBackgroundColor(0x88ffffff);
+        mark.addView(shine, new FrameLayout.LayoutParams(dp(5), -1));
+        shine.setRotation(22);
+        shine.setTranslationX(-dp(12));
+        shine
+          .animate()
+          .translationX(dp(55))
+          .setStartDelay(220)
+          .setDuration(190);
+      }
     }
-    add(t, 12);
+    add(top, 8);
+  }
+
+  void meter(JSONObject x, JSONObject p) {
+    int total = p.optJSONArray("steps").length();
+    ProgressBar bar = new ProgressBar(
+      this,
+      null,
+      android.R.attr.progressBarStyleHorizontal
+    );
+    bar.setMax(total);
+    bar.setProgress(x.optInt("done"), animate());
+    bar.setProgressTintList(
+      android.content.res.ColorStateList.valueOf(getColor(R.color.ember))
+    );
+    bar.setProgressBackgroundTintList(
+      android.content.res.ColorStateList.valueOf(getColor(R.color.silver))
+    );
+    add(bar, 8);
+    body(progress(x, p));
+  }
+
+  LinearLayout fold(String name, int icon, boolean open) {
+    LinearLayout inside = column();
+    inside.setTag("fold:" + ++sectionId);
+    if (restore != null) open = restore.getBoolean(
+      (String) inside.getTag(),
+      open
+    );
+    Button toggle = button(name, icon, false, () ->
+      inside.setVisibility(
+        inside.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE
+      )
+    );
+    add(toggle, 8);
+    add(inside, 0);
+    inside.setVisibility(open ? View.VISIBLE : View.GONE);
+    toggle.setOnClickListener(v -> {
+      boolean reveal = inside.getVisibility() != View.VISIBLE;
+      inside.setVisibility(reveal ? View.VISIBLE : View.GONE);
+      toggle.setSelected(reveal);
+      toggle.setContentDescription(name + (reveal ? ", collapse" : ", expand"));
+      if (animate() && reveal) {
+        inside.setTranslationY(-dp(8));
+        inside.animate().translationY(0).setDuration(175);
+      }
+    });
+    return inside;
   }
 
   void sub(String s) {
     TextView t = text(s, 19, INK);
     ViewCompat.setAccessibilityHeading(t, true);
-    if (animate() && restore == null && t.getTextSize() >= dp(28)) {
-      t.setTranslationY(dp(7));
-      t.animate().translationY(0).setDuration(170).start();
-    }
     add(t, 20);
   }
 
@@ -288,7 +411,7 @@ public final class MainActivity extends ComponentActivity {
 
   void sheet(String s) {
     TextView v = text(s, 15, INK);
-    v.setBackground(surface(0xfaffffff, 18));
+    v.setBackground(surface(0xcfffffff, 18));
     v.setPadding(dp(16), dp(15), dp(16), dp(15));
     add(v, 10);
   }
@@ -305,9 +428,11 @@ public final class MainActivity extends ComponentActivity {
     Button b = new Button(this);
     b.setText(s);
     b.setAllCaps(false);
-    b.setFontVariationSettings("'wght' 650");
     b.setTextSize(15);
-    int color = solid ? WHITE : INK;
+    b.setTypeface(getResources().getFont(R.font.inter));
+    b.setFontVariationSettings("'wght' 650");
+    b.setStateListAnimator(null);
+    int color = solid ? getColor(R.color.white) : INK;
     b.setTextColor(color);
     b.setMinHeight(dp(54));
     b.setMinimumWidth(0);
@@ -316,8 +441,8 @@ public final class MainActivity extends ComponentActivity {
     b.setGravity(Gravity.CENTER_VERTICAL);
     b.setBackground(
       new RippleDrawable(
-        android.content.res.ColorStateList.valueOf(0x426e65cd),
-        surface(solid ? INK : 0xcaffffff, 18),
+        android.content.res.ColorStateList.valueOf(0x32e64b45),
+        surface(solid ? ACTION : 0xeaffffff, 32),
         null
       )
     );
@@ -327,39 +452,42 @@ public final class MainActivity extends ComponentActivity {
       b.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
       b.setCompoundDrawablePadding(dp(13));
     }
+    b.setOnFocusChangeListener((v, focused) -> {
+      v.setScaleX(focused ? .98f : 1f);
+      v.setScaleY(focused ? .98f : 1f);
+      b.setPaintFlags(
+        focused
+          ? b.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG
+          : b.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG
+      );
+    });
     b.setOnClickListener(v -> action.run());
     return b;
   }
 
   void action(String s, int icon, Runnable task) {
-    Button button = button(s, icon, false, task);
-    if (icon == R.drawable.ic_back) {
-      button.setBackground(null);
-      button.setPadding(0, 0, 0, 0);
-      button.setMinHeight(dp(48));
-      button.setTextColor(VIOLET);
-    } else if ("Workspace".equals(book.route)) {
-      button.setBackground(
-        new RippleDrawable(
-          android.content.res.ColorStateList.valueOf(0x337460ba),
-          surface(0x99ffffff, 10),
-          null
-        )
-      );
-      button.setElevation(0);
-      button.setStateListAnimator(null);
-      button.setCompoundDrawablesWithIntrinsicBounds(
-        icon,
-        0,
-        R.drawable.ic_arrow,
-        0
-      );
-    }
-    add(button, "Workspace".equals(book.route) ? 4 : 9);
+    add(button(s, icon, false, task), 9);
   }
 
   void primary(String s, Runnable task) {
-    add(button(s, R.drawable.ic_arrow, true, task), 15);
+    add(
+      button(
+        s,
+        switch (s) {
+          case "Continue build" -> R.drawable.ic_build;
+          case "Start preview" -> R.drawable.ic_play;
+          case "Stop preview" -> R.drawable.ic_close;
+          case "Mark step complete" -> R.drawable.ic_completion;
+          case "Show projects" -> R.drawable.ic_search;
+          default -> s.startsWith("Save")
+            ? R.drawable.ic_save
+            : R.drawable.ic_arrow;
+        },
+        true,
+        task
+      ),
+      15
+    );
   }
 
   void link(String s, int icon, String route) {
@@ -375,7 +503,6 @@ public final class MainActivity extends ComponentActivity {
     label.setLabelFor(viewId);
     t.setTextColor(INK);
     t.setTextSize(16);
-    t.setFontVariationSettings("'wght' 500");
     t.setFilters(new InputFilter[] {
       new InputFilter.LengthFilter(numeric ? 6 : 2000),
     });
@@ -386,7 +513,7 @@ public final class MainActivity extends ComponentActivity {
     );
     t.setText(restore == null ? value : restore.getString("f" + viewId, value));
     t.setMinHeight(dp(50));
-    t.setBackground(surface(0xeeffffff, 12));
+    t.setBackground(surface(0xfaffffff, 12));
     t.setPadding(dp(14), dp(10), dp(14), dp(10));
     add(t, 4);
     return t;
@@ -453,6 +580,16 @@ public final class MainActivity extends ComponentActivity {
       .show();
   }
 
+  void reserveDock() {
+    FrameLayout.LayoutParams bounds =
+      (FrameLayout.LayoutParams) scroll.getLayoutParams();
+    int height = nav.getVisibility() == View.VISIBLE ? nav.getHeight() : 0;
+    if (bounds.bottomMargin != height) {
+      bounds.bottomMargin = height;
+      scroll.setLayoutParams(bounds);
+    }
+  }
+
   void go(String route) {
     ticket++;
     if (provider != null) {
@@ -462,54 +599,68 @@ public final class MainActivity extends ComponentActivity {
     if (getCurrentFocus() != null) getSystemService(
       android.view.inputmethod.InputMethodManager.class
     ).hideSoftInputFromWindow(root.getWindowToken(), 0);
+    if (
+      route.equals("Kit") && !book.route.equals("Kit") && restore == null
+    ) kitParent = book.route.equals("Parts") ? "Parts" : "You";
     book.route = route;
     viewId = 0;
+    sectionId = 10000;
     scroll.removeAllViews();
     page = column();
     int pad = dp(
       Math.max(20, (getResources().getConfiguration().screenWidthDp - 590) / 2)
     );
-    page.setPadding(pad, dp(16), pad, dp(30));
+    page.setPadding(pad, dp(14), pad, dp(24));
     scroll.addView(page);
-    nav.removeAllViews();
-    if (!route.equals("Welcome")) {
-      nav.setBackground(surface(0xdfffffff, 26));
-      nav.setElevation(dp(4));
-      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-      lp.setMargins(dp(9), dp(3), dp(9), dp(9));
-      nav.setLayoutParams(lp);
-      for (int i = 0; i < TABS.length; i++) {
-        String tab = TABS[i];
-        boolean active =
-          tab.equals(route) ||
-          (i == 3 &&
-            Arrays.asList(
-              "Workspace",
-              "Build",
-              "Parts",
-              "Journal",
-              "Showcase",
-              "Swap",
-              "Revise",
-              "Sandbox"
-            ).contains(route)) ||
-          (i == 1 && Arrays.asList("Blueprint", "Idea").contains(route)) ||
-          (i == 4 && Arrays.asList("Kit", "Preferences").contains(route));
-        Button b = button(tab, 0, false, () -> go(tab));
-        b.setTextSize(11);
-        b.setPadding(0, dp(9), 0, dp(9));
+    boolean first = route.equals("Welcome"),
+      quiet = prefs.optBoolean("plain");
+    int group = switch (route) {
+      case "Today", "Welcome" -> 0;
+      case "Explore", "Idea", "Blueprint" -> 1;
+      case "Lens" -> 2;
+      case "Kit", "Preferences", "You" -> 4;
+      default -> 3;
+    };
+    int sceneId = switch (route) {
+      case "Welcome", "Today" -> R.drawable.studio;
+      case "Explore" -> R.drawable.truss;
+      case "Idea", "Blueprint", "Journal", "Revise" -> R.drawable.sketch;
+      case "Lens" -> R.drawable.optic;
+      case "Kit", "Parts", "Swap" -> R.drawable.tray;
+      case "You", "Preferences" -> R.drawable.grow;
+      case "Projects", "Showcase" -> R.drawable.arm;
+      case "Code", "Sandbox" -> R.drawable.code;
+      case "Build", "Troubleshoot" -> R.drawable.pulse;
+      default -> R.drawable.gears;
+    };
+    scene.show(sceneId, animate(), quiet);
+    nav.setVisibility(first ? View.GONE : View.VISIBLE);
+    reserveDock();
+    nav.scene(scene.photo(sceneId), quiet);
+    if (tabIndex != group || firstFrame) {
+      nav.select(group, animate() && tabIndex >= 0 && !quiet);
+      tabIndex = group;
+      for (int i = 0; i < 5; i++) {
+        boolean active = i == group;
+        Button b = (Button) nav.getChildAt(i);
         b.setSelected(active);
-        b.setCompoundDrawablesWithIntrinsicBounds(0, ICONS[i], 0, 0);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(surface(active ? 0xffded5f6 : 0x00ffffff, 22));
-        nav.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
+        b.setFocusable(true);
+        Drawable icon = getDrawable(ICONS[i]).mutate();
+        icon.setTint(active ? 0xff88221f : INK);
+        b.setTextColor(active ? 0xff88221f : INK);
+        b.setCompoundDrawablesWithIntrinsicBounds(null, icon, null, null);
+        b.animate().cancel();
+        b.setTranslationY(active && animate() ? dp(5) : 0);
+        if (active && animate()) b.animate().translationY(0).setDuration(270);
       }
     }
-    if (
-      !Arrays.asList(TABS).contains(route) && !route.equals("Welcome")
-    ) action("Back", R.drawable.ic_back, () ->
-      getOnBackPressedDispatcher().onBackPressed()
-    );
+    if (!Arrays.asList(TABS).contains(route) && !first) {
+      Button back = button("Back", R.drawable.ic_back, false, () ->
+        getOnBackPressedDispatcher().onBackPressed()
+      );
+      back.setMinHeight(dp(48));
+      page.addView(back, new LinearLayout.LayoutParams(-2, -2));
+    }
     switch (route) {
       case "Welcome", "Preferences" -> profile(route.equals("Welcome"));
       case "Today" -> today();
@@ -525,28 +676,63 @@ public final class MainActivity extends ComponentActivity {
     int position = restore == null ? 0 : restore.getInt("scroll");
     restore = null;
     scroll.post(() -> scroll.scrollTo(0, position));
+    firstFrame = false;
+  }
+
+  @Override
+  protected void onStop() {
+    scene.stop();
+    nav.select(Math.max(0, tabIndex), false);
+    if (page != null) page.animate().cancel();
+    super.onStop();
+  }
+
+  int asset(String name) {
+    return switch (name) {
+      case "uno", "board" -> R.drawable.board;
+      case "esp" -> R.drawable.esp;
+      case "adder", "pulse" -> R.drawable.pulse;
+      case "iris", "grow" -> R.drawable.grow;
+      case "spectrum", "optic" -> R.drawable.optic;
+      case "log", "code" -> R.drawable.code;
+      case "bridge" -> R.drawable.bridge;
+      case "sketch", "manual" -> R.drawable.sketch;
+      case "tray" -> R.drawable.tray;
+      case "rain" -> R.drawable.rain;
+      case "studio" -> R.drawable.studio;
+      case "gears" -> R.drawable.gears;
+      default -> R.drawable.arm;
+    };
   }
 
   ImageView art(String name, int height) {
     ImageView v = new ImageView(this);
-    v.setImageResource(
-      switch (name) {
-        case "board" -> R.drawable.board;
-        case "code" -> R.drawable.code;
-        case "forest" -> R.drawable.forest;
-        case "bridge" -> R.drawable.bridge;
-        default -> R.drawable.rover;
-      }
-    );
-    v.setScaleType(
-      name.equals("rover")
-        ? ImageView.ScaleType.FIT_CENTER
-        : ImageView.ScaleType.CENTER_CROP
-    );
-    v.setBackground(surface(0x33ffffff, 24));
+    v.setImageBitmap(scene.photo(asset(name)));
+    v.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    v.setBackground(surface(WHITE, 26));
     v.setClipToOutline(true);
-    add(v, 15);
+    add(v, 16);
     v.getLayoutParams().height = dp(height);
+    if (
+      animate() &&
+      restore == null &&
+      name.equals(book.preview) &&
+      originY >= 0 &&
+      book.route.equals("Blueprint")
+    ) {
+      int start = originY;
+      originY = -1;
+      v.post(() -> {
+        int[] xy = new int[2];
+        v.getLocationInWindow(xy);
+        v.setTranslationY(start - xy[1]);
+        v.setScaleY(.72f);
+        v.animate().translationY(0).scaleY(1).setDuration(300);
+      });
+    } else if (animate() && page.getChildCount() < 4) {
+      v.setTranslationX(dp(12));
+      v.animate().translationX(0).setDuration(245);
+    }
     return v;
   }
 
@@ -561,24 +747,19 @@ public final class MainActivity extends ComponentActivity {
 
   void profile(boolean first) {
     if (first) {
-      TextView word = text("  Kitsue", 22, INK);
-      word.setCompoundDrawablesWithIntrinsicBounds(R.drawable.mark, 0, 0, 0);
-      add(word, 0);
-      if (animate()) {
-        word.setScaleX(.88f);
-        word.animate().scaleX(1).setDuration(310).start();
-      }
-      art("rover", 175);
-      title("Your ideas.\nMade real.");
-      body(
-        "Start with a question or a part you already own. Your work stays on this device."
-      );
+      title("Kitsue");
+      art("arm", 190);
+      sub("Your ideas. Made real.");
+      body("Find a project. Reuse your parts. Build one step at a time.");
       action("Skip for now", R.drawable.ic_arrow, () -> {
         set(prefs, "started", true);
         book.save("onboarding_skipped");
         go("Today");
       });
     } else title("Preferences");
+    LinearLayout parent = page;
+    if (first) page = fold("Set up my workshop", R.drawable.ic_settings, false);
+    sub("Your workshop");
     EditText interests = field(
       "Interests, comma separated",
       prefs.optString("interests"),
@@ -599,6 +780,7 @@ public final class MainActivity extends ComponentActivity {
       LEVELS,
       prefs.optInt("level", 1)
     );
+    sub("Study and skills");
     EditText stage = field("Academic stage", prefs.optString("stage"), false);
     EditText skills = field("Skills", prefs.optString("skills"), false);
     EditText goal = field(
@@ -606,6 +788,7 @@ public final class MainActivity extends ComponentActivity {
       prefs.optString("objective"),
       false
     );
+    sub("Time and tools");
     EditText hours = field(
       "Hours available",
       prefs.optString("hours", "8"),
@@ -619,6 +802,8 @@ public final class MainActivity extends ComponentActivity {
       Arrays.asList(options).indexOf(prefs.optString("mode"))
     );
     CheckBox pc = first ? check("I have a computer with USB-A", false) : null;
+    sub("Appearance");
+    CheckBox plain = check("Reduce glass effects", prefs.optBoolean("plain"));
     CheckBox reduce = check("Reduce motion", prefs.optBoolean("reduce"));
     primary("Save preferences", () -> {
       if (
@@ -643,18 +828,26 @@ public final class MainActivity extends ComponentActivity {
       set(prefs, "mode", pick(mode));
       set(prefs, "hours", number(hours, 8));
       set(prefs, "team", number(team, 1));
+      set(prefs, "plain", plain.isChecked());
       set(prefs, "reduce", reduce.isChecked());
       book.save("budget_recalculated");
       go("Today");
     });
+    page = parent;
   }
 
   void you() {
     title("You");
+    art("grow", 136);
+    sub("Your workshop");
     body(
-      prefs.optString("interests", "Your workshop") +
-        " · " +
-        money(prefs.optInt("budget", 100000))
+      money(prefs.optInt("budget", 100000)) +
+        " budget   ·   " +
+        projects.length() +
+        " projects"
+    );
+    if (!prefs.optString("interests").isEmpty()) body(
+      prefs.optString("interests")
     );
     link("My Kit · " + kit.length(), R.drawable.ic_kit, "Kit");
     link("Preferences", R.drawable.ic_settings, "Preferences");
@@ -671,10 +864,10 @@ public final class MainActivity extends ComponentActivity {
         )
       )
     );
-    action("Save again", R.drawable.ic_confirm, () -> book.save("retry"));
-    sub("Image credits");
+    action("Save again", R.drawable.ic_retry, () -> book.save("retry"));
+    page = fold("Image credits", R.drawable.ic_journal, false);
     body(
-      "Cropped from Wikimedia Commons. Arduino Uno - R3 by SparkFun Electronics (CC BY 2.0). Steel truss arch 8095 by Chris Light (CC BY-SA 4.0, crop shares this licence). Laptop Programmcode by Negative Space and Waterfalls in forest - Bidar by Anonymous0006 (CC0). Rover concept illustration."
+      "Cropped from Wikimedia Commons. Arduino Uno - R3 by SparkFun Electronics (CC BY 2.0). Steel truss arch 8095 by Chris Light (CC BY-SA 4.0, crop shares this licence). Laptop Programmcode by Negative Space and Waterfalls in forest - Bidar by Anonymous0006 (CC0). Robot arm and studio scenes are illustrations. Board diagram is illustrative."
     );
     body(
       "creativecommons.org/licenses/by/2.0/\ncreativecommons.org/licenses/by-sa/4.0/"
@@ -688,20 +881,25 @@ public final class MainActivity extends ComponentActivity {
 
   void today() {
     title("Today");
-    body(
-      "Your workshop   /   " + money(prefs.optInt("budget", 100000)) + " budget"
-    );
     if (projects.length() > 0) {
       int n = book.state.optInt("recent", projects.length() - 1);
       JSONObject x = projects.optJSONObject(n),
         p = pattern(x);
-      sub("Continue building");
-      sheet(x.optString("goal") + "\n" + progress(x, p) + "\n" + next(x, p));
+      art(p.optString("id"), 190);
+      sub(p.optString("title"));
+      meter(x, p);
+      if (p.has("bom")) {
+        var q = e.quote(p, kit);
+        body(
+          "To gather   " + q.summary() + "     ·     Saved " + money(q.saved)
+        );
+      }
       primary("Open workspace", () -> open(n));
-      if (!p.isNull("bom")) body(
-        "Parts to gather · " + e.quote(p, kit).summary()
-      );
-    } else art("rover", 190);
+    } else {
+      art("arm", 200);
+      sub("What will you make?");
+      body("Choose a pattern or start with your own idea.");
+    }
     sub("Idea Studio");
     chooseIdea();
     sub("Selected for you");
@@ -718,22 +916,33 @@ public final class MainActivity extends ComponentActivity {
 
   void card(Engine.Match m) {
     JSONObject p = m.plan();
-    ImageView photo = art(p.optString("image"), 146);
-    photo.setTag(p.optString("id"));
-    photo.setOnClickListener(v -> show(p.optString("id")));
-    photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    action(p.optString("title"), R.drawable.ic_blueprint, () ->
-      show(p.optString("id"))
-    );
+    String id = p.optString("id");
+    ImageView v = art(id, page.getChildCount() % 2 == 0 ? 170 : 138);
+    Runnable open = () -> {
+      int[] xy = new int[2];
+      v.getLocationInWindow(xy);
+      originY = xy[1];
+      show(id);
+    };
+    v.setOnClickListener(view -> open.run());
+    v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    Button b = button(p.optString("title"), R.drawable.ic_arrow, false, open);
+    b.setBackgroundColor(Color.TRANSPARENT);
+    b.setPadding(0, dp(6), 0, 0);
+    b.setTextSize(19);
+    b.setGravity(Gravity.CENTER_VERTICAL);
+    add(b, 0);
     body(
       LEVELS[p.optInt("level")] +
-        " · " +
+        "  ·  " +
         p.optInt("hours") +
-        " h · " +
-        m.quote().summary() +
-        "\n" +
-        m.why()
+        " h  ·  " +
+        m.quote().summary()
     );
+    LinearLayout parent = page;
+    page = fold("Why this project?", R.drawable.ic_idea, false);
+    body(m.why());
+    page = parent;
   }
 
   void show(String id) {
@@ -741,25 +950,7 @@ public final class MainActivity extends ComponentActivity {
     book.preview = id;
     set(book.state, "last", id);
     book.save("blueprint_opened");
-    View source = page.findViewWithTag(id);
-    int[] start = new int[2];
-    boolean shared =
-      animate() &&
-      source != null &&
-      source.isShown() &&
-      source.getLocalVisibleRect(new Rect());
-    if (shared) source.getLocationInWindow(start);
     go("Blueprint");
-    if (shared) {
-      View target = page.findViewWithTag(id);
-      target.post(() -> {
-        int[] end = new int[2];
-        target.getLocationInWindow(end);
-        target.setTranslationY(start[1] - end[1]);
-        target.setScaleY(146f / 166);
-        target.animate().translationY(0).scaleY(1).setDuration(300).start();
-      });
-    }
   }
 
   void explore() {
@@ -856,8 +1047,8 @@ public final class MainActivity extends ComponentActivity {
         "No match. Try a shorter search or widen your filters."
       );
       if (animate()) {
-        results.setTranslationY(dp(8));
-        results.animate().translationY(0).setDuration(200).start();
+        results.setAlpha(.3f);
+        results.animate().alpha(1).setDuration(200).start();
       }
       page = outer;
       book.log("recommendation_evaluated");
@@ -873,7 +1064,10 @@ public final class MainActivity extends ComponentActivity {
   void inventory() {
     title("My Kit");
     body("Only exact, confirmed working models count toward a build.");
-    art("board", 112);
+    art("tray", 135);
+    LinearLayout shelf = page,
+      editor = fold("Add component", R.drawable.ic_add, false);
+    page = editor;
     List<String> ids = new ArrayList<>(),
       names = new ArrayList<>();
     for (Iterator<String> it = e.parts.keys(); it.hasNext(); ) {
@@ -920,14 +1114,16 @@ public final class MainActivity extends ComponentActivity {
       go("Kit");
       scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
     });
+    page = shelf;
     sub("On your bench");
     if (kit.length() == 0) body(
-      "Add equipment above. Saving the same model replaces its quantity."
+      "Your kit is empty. Add equipment above. Saving the same model replaces its quantity."
     );
     for (Iterator<String> it = kit.keys(); it.hasNext(); ) {
       String id = it.next();
       JSONObject item = kit.optJSONObject(id);
       JSONObject part = e.parts.optJSONObject(id);
+      if (id.equals("uno") || id.equals("esp")) art(id, 96);
       sheet(
         (part == null
           ? id
@@ -939,7 +1135,8 @@ public final class MainActivity extends ComponentActivity {
           " · " +
           item.optString("notes")
       );
-      action("Edit quantity or condition", R.drawable.ic_settings, () -> {
+      action("Edit quantity or condition", R.drawable.ic_edit, () -> {
+        editor.setVisibility(View.VISIBLE);
         type.setSelection(part == null ? ids.size() - 1 : ids.indexOf(id));
         other.setText(part == null ? id.substring(7) : "");
         count.setText(item.optString("count"));
@@ -952,18 +1149,22 @@ public final class MainActivity extends ComponentActivity {
 
   void idea() {
     title("Idea Studio");
-    body(
-      "Choose a pattern yourself or keep a manual plan. Custom requirements need your review."
-    );
+    art("sketch", 134);
+    body("Start with your words. Choose a pattern or keep a manual plan.");
+    sub("1   Your idea");
     EditText original = field("Your idea", "", false),
-      goal = field("Goal", "", false),
-      budget = field(
+      goal = field("Goal", "", false);
+    LinearLayout desk = page;
+    page = fold("2   Time and budget", R.drawable.ic_budget, false);
+    EditText budget = field(
         "Budget in rupees",
         String.valueOf(prefs.optInt("budget", 100000) / 100),
         true
       ),
       hours = field("Hours", prefs.optString("hours", "8"), true),
       team = field("Team size", prefs.optString("team", "1"), true);
+    page = desk;
+    page = fold("3   Equipment and output", R.drawable.ic_parts, false);
     EditText skills = field(
         "Existing knowledge",
         prefs.optString("skills"),
@@ -980,6 +1181,7 @@ public final class MainActivity extends ComponentActivity {
       patterns.add(p.optString("title"));
       ids.add(p.optString("id"));
     }
+    page = desk;
     Spinner pattern = choice(
       "Starting pattern",
       patterns.toArray(new String[0]),
@@ -1097,23 +1299,23 @@ public final class MainActivity extends ComponentActivity {
 
   void list() {
     title("Projects");
-    chooseIdea();
-    sub("Workspaces");
+    if (projects.length() == 0) art("sketch", 184);
     if (projects.length() == 0) body("Your first plan will live here.");
     for (int i = projects.length() - 1; i >= 0; i--) {
       int n = i;
       JSONObject x = projects.optJSONObject(i);
-      action(
-        x.optString("goal") + "\n" + progress(x, pattern(x)),
-        R.drawable.ic_projects,
-        () -> open(n)
-      );
+      JSONObject p = pattern(x);
+      art(p.optString("id"), 146);
+      action(x.optString("goal"), R.drawable.ic_projects, () -> open(n));
+      meter(x, p);
     }
+    sub("Start another");
+    chooseIdea();
   }
 
   void blueprint(JSONObject p, boolean preview) {
     if (preview) {
-      art(p.optString("image"), 166).setTag(p.optString("id"));
+      art(p.optString("id"), 220);
       title(p.optString("title"));
       primary("Create workspace", () ->
         create(
@@ -1128,24 +1330,35 @@ public final class MainActivity extends ComponentActivity {
     sub("Blueprint");
     body(p.optString("goal"));
     if (!p.has("bom")) return;
-    sheet(p.optString("path") + "\n\n" + p.optString("target"));
+    var q = e.quote(p, kit);
     body(
-      "Requires " +
-        p.optString("skill") +
+      LEVELS[p.optInt("level")] +
         " · " +
         p.optInt("hours") +
-        " hours · " +
-        p.optInt("team") +
-        (p.optInt("team") == 1 ? " learner" : " learners")
+        " h · " +
+        q.summary()
     );
-    var q = e.quote(p, kit);
-    body("Estimated purchases · " + q.summary());
-    sheet(p.optString("risk"));
-    sub("Milestones");
+    sheet(p.optString("path"));
+    LinearLayout drafting = page;
+    page = fold("System and dependencies", R.drawable.ic_parts, false);
+    body("Target · " + p.optString("target"));
+    body(
+      "Skill · " +
+        p.optString("skill") +
+        " · " +
+        p.optInt("team") +
+        " learner(s)"
+    );
+    for (String line : q.lines) body(line);
+    page = drafting;
+    page = fold("Milestones", R.drawable.ic_progress, false);
     var steps = p.optJSONArray("steps");
     for (int i = 0; i < steps.length(); i++) body(
       i + 1 + "   " + steps.optString(i)
     );
+    page = drafting;
+    sub("Before you build");
+    body(p.optString("risk"));
     String url = e.catalog
       .optJSONObject("sources")
       .optString(p.optString("source"));
@@ -1169,7 +1382,17 @@ public final class MainActivity extends ComponentActivity {
     switch (route) {
       case "Workspace" -> {
         title(p.optString("title"));
-        body(progress(x, p));
+        art(id, 142);
+        meter(x, p);
+        if (!manual) body(
+          "Budget " +
+            money(budget) +
+            (q.unknown
+              ? " · Check unpriced items"
+              : q.due > budget
+                ? " · Over budget"
+                : " · Within estimate")
+        );
         sheet(next(x, p));
         primary("Continue build", () -> go("Build"));
         if (!manual) link(
@@ -1183,6 +1406,7 @@ public final class MainActivity extends ComponentActivity {
           R.drawable.ic_sandbox,
           "Sandbox"
         );
+        page = fold("Project tools", R.drawable.ic_menu, false);
         link("Journal", R.drawable.ic_journal, "Journal");
         link("Showcase", R.drawable.ic_showcase, "Showcase");
         link("Revise plan", R.drawable.ic_blueprint, "Revise");
@@ -1212,17 +1436,18 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Parts" -> {
         title("Parts");
-        body("Illustrative INR estimates · not supplier quotes");
-        sheet(
-          "Known total " +
-            money(q.due + q.saved) +
-            "\nTo buy " +
-            q.summary() +
-            "\nAvoided " +
+        sub("To buy");
+        TextView cost = text(q.summary(), 30, ACTION);
+        add(cost, 4);
+        if (animate()) {
+          cost.setTranslationY(dp(8));
+          cost.animate().translationY(0).setDuration(220);
+        }
+        body(
+          "Avoided " +
             money(q.saved) +
-            "\nOptional " +
-            money(q.extras) +
-            (q.optionalUnknown ? " + unknown" : "")
+            "   ·   Known total " +
+            money(q.due + q.saved)
         );
         int remaining = budget - q.due;
         body(
@@ -1235,47 +1460,134 @@ public final class MainActivity extends ComponentActivity {
                 ? "Balance unknown"
                 : money(remaining) + " left")
         );
-        for (String line : q.lines) sheet(line);
         link("Edit My Kit", R.drawable.ic_kit, "Kit");
         if (hardware) link("Compare boards", R.drawable.ic_swap, "Swap");
+        for (String group : new String[] {
+          "Already owned",
+          "Required",
+          "Unknown or unconfirmed",
+          "Optional",
+        }) {
+          boolean heading = false;
+          JSONObject items = p.optJSONObject(
+            group.equals("Optional") ? "optional" : "bom"
+          );
+          if (items == null) continue;
+          for (Iterator<String> it = items.keys(); it.hasNext(); ) {
+            String model = it.next();
+            JSONObject part = e.parts.optJSONObject(model);
+            int count = items.optInt(model),
+              have = Math.min(owned(kit, model), count),
+              need = count - have;
+            String bucket =
+              part.isNull("price") || (kit.has(model) && have == 0)
+                ? "Unknown or unconfirmed"
+                : "Required";
+            boolean optional = group.equals("Optional"),
+              held = group.equals("Already owned");
+            if (
+              !optional &&
+              (held ? have == 0 : need == 0 || !group.equals(bucket))
+            ) continue;
+            if (!heading) {
+              sub(group);
+              heading = true;
+            }
+            String value = held
+              ? "In My Kit"
+              : need == 0
+                ? "Owned"
+                : part.isNull("price")
+                  ? "Unknown"
+                  : money(need * part.optInt("price"));
+            TextView entry = text(
+              part.optString("name") +
+                " × " +
+                (held ? have : optional ? count : need) +
+                "\n" +
+                value,
+              15,
+              INK
+            );
+            entry.setPadding(0, dp(6), 0, dp(6));
+            add(entry, 6);
+            if (animate()) {
+              entry.setTranslationX(dp(held ? -12 : 12));
+              entry.animate().translationX(0).setDuration(230);
+            }
+          }
+        }
+        body(
+          "Optional " +
+            money(q.extras) +
+            (q.optionalUnknown ? " + unknown" : "") +
+            " · Illustrative INR estimates"
+        );
       }
       case "Swap" -> {
         title("Smart Swap");
         body(
-          "Both count over USB. Only ESP32 scans Wi-Fi. No direct board substitution."
+          "Compare tally builds. Wiring and firmware change with the board."
         );
         String to = id.equals("uno") ? "esp" : "uno";
         JSONObject other = e.plans.get(to);
+        LinearLayout pair = row();
+        add(pair, 14);
+        LinearLayout surface = page;
         for (JSONObject option : new JSONObject[] { p, other }) {
           String key = option.optString("id");
           JSONObject part = e.parts.optJSONObject(key);
           var price = e.quote(option, kit);
-          sub(
-            (option == p ? "Current · " : "Alternative · ") +
-              part.optString("name")
+          page = column();
+          LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(
+            0,
+            -2,
+            1
+          );
+          size.setMarginEnd(dp(7));
+          pair.addView(page, size);
+          ImageView item = art(key, 100);
+          item.setScaleType(ImageView.ScaleType.FIT_CENTER);
+          item.setBackground(surface(WHITE, 19));
+          sub(key.equals("uno") ? "Uno R3" : "ESP32");
+          body(
+            (option == p ? "Current" : "Alternative") +
+              " · " +
+              (owned(kit, key) > 0 ? "Owned" : "Needed")
+          );
+          add(text(price.summary(), 18, ACTION), 8);
+          body(part.optString("spec"));
+          body(key.equals("esp") ? "Wi-Fi scan" : "USB only");
+        }
+        page = surface;
+        body("Known cost change · " + money(e.quote(other, kit).due - q.due));
+        page = fold("Wiring, tools and risks", R.drawable.ic_warning, false);
+        for (JSONObject option : new JSONObject[] { p, other }) {
+          String key = option.optString("id");
+          sub(e.parts.optJSONObject(key).optString("name"));
+          body(
+            LEVELS[option.optInt("level")] + " · " + option.optString("target")
           );
           sheet(
-            (owned(kit, key) > 0 ? "Owned" : "Board required") +
-              " · " +
-              LEVELS[option.optInt("level")] +
-              "\n" +
-              part.optString("spec") +
-              "\n" +
-              option.optString("path") +
+            option.optString("path") +
               "\n" +
               (key.equals("esp")
                 ? "Female–male leads · Wi-Fi scan"
                 : "Male–male leads · local only") +
               "\n" +
-              price.summary() +
-              "\n" +
               option.optString("risk")
           );
         }
-        body("Known cost change · " + money(e.quote(other, kit).due - q.due));
+        page = surface;
         primary("Switch to " + (to.equals("uno") ? "Uno" : "ESP32"), () ->
           confirm(
-            "Replace the wiring, cable, firmware and tests? " +
+            "Replace wiring, cable, firmware and tests? " +
+              other.optString("path") +
+              " · " +
+              other.optString("target") +
+              " · " +
+              other.optString("risk") +
+              " " +
               (to.equals("uno")
                 ? "Remove Wi-Fi scanning. "
                 : "Add a Wi-Fi scan. ") +
@@ -1284,9 +1596,7 @@ public final class MainActivity extends ComponentActivity {
               JSONObject changed = revision(
                 x,
                 to,
-                x.optString("goal").equals(p.optString("goal"))
-                  ? other.optString("goal")
-                  : x.optString("goal"),
+                other.optString("goal"),
                 x.optString("constraints") +
                   "\nScope changed to " +
                   other.optString("title") +
@@ -1297,9 +1607,11 @@ public final class MainActivity extends ComponentActivity {
             }
           )
         );
+        link("Keep my component", R.drawable.ic_confirm, "Workspace");
       }
       case "Revise" -> {
         title("Revise plan");
+        art("sketch", 106);
         body("Original · " + x.optString("original"));
         EditText goal = field("Goal", x.optString("goal"), false),
           needs = field(
@@ -1335,8 +1647,15 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Build" -> {
         title("Build");
-        body(progress(x, p));
+        meter(x, p);
+        art(id, 124);
+        sub(
+          x.optInt("done") < p.optJSONArray("steps").length()
+            ? "Step " + (1 + x.optInt("done"))
+            : "Review"
+        );
         sheet(next(x, p));
+        if (!manual) link("Check required parts", R.drawable.ic_parts, "Parts");
         if (!manual) body(p.optString("risk"));
         if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
           "Mark step complete",
@@ -1357,37 +1676,71 @@ public final class MainActivity extends ComponentActivity {
         );
         link("Record observation", R.drawable.ic_journal, "Journal");
         if (!manual) {
-          sub("Code Studio");
-          body(
-            p.optString("target") +
-              " · Editable starter. Review before running externally."
-          );
-          EditText code = field(
-            p.optString("path"),
-            x.optString("code", p.optString("code")),
-            false
-          );
-          code.setTypeface(Typeface.MONOSPACE);
-          code.setTextSize(14);
-          action("Save snippet", R.drawable.ic_code, () -> {
-            set(x, "code", str(code));
-            book.save("snippet_saved");
-            toast("Snippet updated for this revision.");
-          });
-          sub("Troubleshoot");
-          action("Unexpected output", R.drawable.ic_trouble, () ->
-            sheet(
-              "1  Check the selected target · " +
-                p.optString("target") +
-                "\n2  " +
-                p.optString("risk") +
-                "\n3  Repeat the last milestone and record the difference."
-            )
-          );
+          link("Code Studio", R.drawable.ic_code, "Code");
+          link("Troubleshoot", R.drawable.ic_trouble, "Troubleshoot");
         }
+      }
+      case "Code" -> {
+        title("Code Studio");
+        body(p.optString("target"));
+        body("Editable starter · Review and run externally.");
+        EditText code = field(
+          p.optString("path"),
+          x.optString("code", p.optString("code")),
+          false
+        );
+        code.setBackground(surface(WHITE, 16));
+        code.setTypeface(Typeface.MONOSPACE);
+        code.setTextSize(14);
+        code.setInputType(
+          InputType.TYPE_CLASS_TEXT |
+            InputType.TYPE_TEXT_FLAG_MULTI_LINE |
+            InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        );
+        code.setTypeface(Typeface.MONOSPACE);
+        primary("Save snippet", () -> {
+          set(x, "code", str(code));
+          book.save("snippet_saved");
+          toast("Saved to this revision.");
+        });
+        action("Copy code", R.drawable.ic_code, () ->
+          getSystemService(
+            android.content.ClipboardManager.class
+          ).setPrimaryClip(
+            ClipData.newPlainText("Kitsue", code.getText().toString())
+          )
+        );
+      }
+      case "Troubleshoot" -> {
+        title("Troubleshoot");
+        art(id, 126);
+        sub("Check the setup");
+        body(p.optString("risk"));
+        LinearLayout diagnostics = page;
+        page = fold("Unexpected output", R.drawable.ic_trouble, false);
+        sheet(
+          "1   Check the target · " +
+            p.optString("target") +
+            "\n2   Trace the signal · " +
+            p.optString("path") +
+            "\n3   Repeat the last milestone. Record what changed."
+        );
+        page = diagnostics;
+        page = fold("Missing input", R.drawable.ic_parts, false);
+        body(
+          "Check each required input and tool against your inventory. Review the setup with your mentor."
+        );
+        link("Review parts", R.drawable.ic_kit, "Parts");
+        page = diagnostics;
+        primary("Retest", () -> go("Build"));
+        link("Record results", R.drawable.ic_journal, "Journal");
       }
       case "Journal", "Showcase" -> {
         title(route);
+        if (route.equals("Showcase")) {
+          art(id, 165);
+          meter(x, p);
+        } else body(progress(x, p));
         StringBuilder summary = new StringBuilder(
           x.optString("goal") +
             "\n" +
@@ -1449,7 +1802,10 @@ public final class MainActivity extends ComponentActivity {
             });
           } else {
             String entry = head + "\n" + item.optString("body");
-            sheet(entry);
+            LinearLayout timeline = page;
+            page = fold(head, R.drawable.ic_journal, n == notes.length() - 1);
+            sheet(item.optString("body"));
+            page = timeline;
             summary.append("\n").append(entry).append("\n");
           }
         }
@@ -1468,18 +1824,27 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Sandbox" -> {
         title("Half-adder");
-        body("Change either input to inspect the two outputs.");
+        body("XOR gives the sum. AND gives the carry.");
+        Signals circuit = new Signals(this);
+        add(circuit, 18);
+        circuit.getLayoutParams().height = dp(174);
         CheckBox a = check("Input A", false),
           b = check("Input B", false);
         TextView out = text("", 24, INK);
+        out.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        out.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_lab, 0, 0, 0);
+        out.setCompoundDrawablePadding(dp(8));
         add(out, 20);
-        CompoundButton.OnCheckedChangeListener update = (v, on) ->
+        CompoundButton.OnCheckedChangeListener update = (v, on) -> {
+          circuit.show(a.isChecked(), b.isChecked(), animate());
           out.setText(
-            "Sum " +
-              (a.isChecked() ^ b.isChecked() ? 1 : 0) +
-              " · Carry " +
-              (a.isChecked() && b.isChecked() ? 1 : 0)
+            getString(
+              R.string.outputs,
+              a.isChecked() ^ b.isChecked() ? 1 : 0,
+              a.isChecked() && b.isChecked() ? 1 : 0
+            )
           );
+        };
         a.setOnCheckedChangeListener(update);
         b.setOnCheckedChangeListener(update);
         update.onCheckedChanged(a, false);
@@ -1517,10 +1882,53 @@ public final class MainActivity extends ComponentActivity {
     go("Journal");
   }
 
+  final class Brackets extends Drawable {
+
+    final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    @Override
+    public void draw(Canvas c) {
+      Rect b = getBounds();
+      ink.setStrokeWidth(dp(3));
+      ink.setStrokeCap(Paint.Cap.ROUND);
+      ink.setColor(Color.WHITE);
+      ink.setShadowLayer(dp(2), 0, dp(1), INK);
+      for (int x : new int[] { 1, -1 })
+        for (int y : new int[] { 1, -1 }) {
+          float l = b.width() * (x == 1 ? .2f : .8f),
+            t = b.height() * (y == 1 ? .19f : .81f);
+          c.drawLine(l, t, l + x * dp(28), t, ink);
+          c.drawLine(l, t, l, t + y * dp(28), ink);
+        }
+    }
+
+    @Override
+    public void setAlpha(int a) {
+      ink.setAlpha(a);
+    }
+
+    @Override
+    public void setColorFilter(ColorFilter f) {
+      ink.setColorFilter(f);
+    }
+
+    @Override
+    public int getOpacity() {
+      return PixelFormat.TRANSLUCENT;
+    }
+  }
+
   void lens() {
     title("Lens");
+    ImageView optic = art("optic", 270);
+    optic.setForeground(new Brackets());
+    if (animate()) {
+      optic.setScaleX(.95f);
+      optic.setScaleY(.95f);
+      optic.animate().scaleX(1f).scaleY(1f).setDuration(290);
+    }
     body(
-      "Local camera preview only. Recognition, AR and assembly checks are unavailable. Nothing is recorded."
+      "Camera access enables a local preview. Nothing is recorded. Recognition and AR unavailable."
     );
     if (
       !getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
@@ -1541,7 +1949,7 @@ public final class MainActivity extends ComponentActivity {
       ) previewCamera();
       else permission.launch(Manifest.permission.CAMERA);
     });
-    link("Camera and privacy settings", R.drawable.ic_settings, "You");
+    link("Camera and privacy settings", R.drawable.ic_permissions, "You");
   }
 
   void previewCamera() {
@@ -1563,6 +1971,7 @@ public final class MainActivity extends ComponentActivity {
         page.removeAllViews();
         title("Camera preview");
         body("Recognition and AR unavailable");
+        image.setForeground(new Brackets());
         add(image, 10);
         image.getLayoutParams().height = dp(320);
         primary("Stop preview", () -> {
