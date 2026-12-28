@@ -42,7 +42,7 @@ npm --prefix apps/web run build
 npm --prefix apps/web start
 ```
 
-Visit [Kitsue](http://127.0.0.1:3000/). Select Try the demo, then Check with local API. The initial total is ₹210 in illustrative prices. The web demo clears drafts on refresh. For development use `npm --prefix apps/web run dev` after stopping the production server with Ctrl+C. Never run two processes on the same port.
+Visit [Kitsue](http://127.0.0.1:3000/). Select My Kit, then Check with local API. Try demo opens the separate browser inspection example. The initial total is ₹210 in illustrative prices. The web demo clears drafts on refresh. For development use `npm --prefix apps/web run dev` after stopping the production server with Ctrl+C. Never run two processes on the same port.
 
 ## 4 · Compile and install the native app
 
@@ -78,4 +78,4 @@ npm --prefix apps/web audit --omit=dev
 .\apps\android\gradlew.bat -p apps/android -PisolatedTest connectedDebugAndroidTest
 ```
 
-Rebuild without the isolated flag for normal use. See [troubleshooting](TROUBLESHOOTING.md).
+Rebuild without the isolated flag for normal use. The debug output is `apps/android/app/build/outputs/apk/debug/app-debug.apk`. Use `Get-FileHash apps/android/app/build/outputs/apk/debug/app-debug.apk -Algorithm SHA256` to compare the delivered binary with the engineering report. A new local build can have a different hash. See [troubleshooting](TROUBLESHOOTING.md).

@@ -1229,11 +1229,20 @@ form textarea {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+  /* Keep route entry local to the new document. Firefox may discard a
+     cross-document snapshot while the previous tab is being hidden. */
+  .reference {
+    animation: route-reveal 0.32s ease-out both;
   }
-  ::view-transition-new(root) {
-    animation: open 0.25s both;
+  @keyframes route-reveal {
+    from {
+      clip-path: inset(0 0 80% round 40px);
+      opacity: 0.45;
+    }
+    to {
+      clip-path: inset(-8px round 0);
+      opacity: 1;
+    }
   }
 }
 #network {

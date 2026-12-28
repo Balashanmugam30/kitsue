@@ -152,3 +152,31 @@ test("portal continuity, regrouping, history and mobile menu", async ({
   await page.goto("/missing");
   await expect(page.getByText(/404/)).toBeVisible();
 });
+
+test("privacy navigation preserves a direct link and restores focus", async ({
+  page,
+}) => {
+  const failures: string[] = [];
+  page.on("pageerror", (error) => failures.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") failures.push(message.text());
+  });
+  await page.goto("/#kit");
+  await expect(page.locator('#routes a[href="#kit"]')).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  const card = page.locator(".sample").first();
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(card).toBeFocused();
+  await page.getByRole("link", { name: "Privacy" }).click();
+  await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#kit$/);
+  await page.goForward();
+  await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+  expect(failures).toEqual([]);
+});

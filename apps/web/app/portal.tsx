@@ -163,7 +163,10 @@ export function Navigation() {
     const close = () => setMenu(false);
     const key = (e: KeyboardEvent) => {
       skip();
-      if (e.key === "Escape") {
+      if (
+        e.key === "Escape" &&
+        toggle.current?.getAttribute("aria-expanded") === "true"
+      ) {
         close();
         toggle.current?.focus();
       }
@@ -172,6 +175,13 @@ export function Navigation() {
       skip();
       if (!header.contains(ev.target as Node)) close();
     };
+    // A fragment can be resolved while the streamed page is still hidden.
+    // Reapply it once when the section has layout, preserving a restored scroll.
+    if (location.hash && scrollY === 0) {
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ behavior: "instant" });
+    }
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("scroll", skip, { once: true });
