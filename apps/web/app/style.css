@@ -1237,11 +1237,9 @@ form textarea {
   @keyframes route-reveal {
     from {
       clip-path: inset(0 0 80% round 40px);
-      opacity: 0.45;
     }
     to {
       clip-path: inset(-8px round 0);
-      opacity: 1;
     }
   }
 }

@@ -134,12 +134,17 @@ test("portal continuity, regrouping, history and mobile menu", async ({
 }, info) => {
   await page.goto("/");
   const portal = page.locator(".window");
-  const before = await portal.boundingBox();
+  await expect(portal).toBeVisible();
+  const measure = () =>
+    portal.evaluate((el) => el.getBoundingClientRect().width);
+  const before = await measure();
+  expect(before).toBeGreaterThan(0);
   await page.mouse.wheel(0, 560);
-  await page.waitForTimeout(380);
-  if (info.project.name === "desktop")
-    expect((await portal.boundingBox())!.width).toBeGreaterThan(before!.width);
-  else {
+  if (info.project.name === "desktop") {
+    await expect.poll(measure).toBeGreaterThan(before);
+    await page.mouse.wheel(0, -560);
+    await expect.poll(measure).toBeCloseTo(before, 1);
+  } else {
     await page.getByRole("button", { name: "Menu" }).tap();
     await page.keyboard.press("Escape");
     await expect(page.locator("#routes")).toBeHidden();
