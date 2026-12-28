@@ -265,12 +265,20 @@ public final class MainActivity extends ComponentActivity {
   void title(String s) {
     TextView t = text(s, 32, INK);
     ViewCompat.setAccessibilityHeading(t, true);
+    if (animate() && restore == null && t.getTextSize() >= dp(28)) {
+      t.setTranslationY(dp(7));
+      t.animate().translationY(0).setDuration(170).start();
+    }
     add(t, 12);
   }
 
   void sub(String s) {
     TextView t = text(s, 19, INK);
     ViewCompat.setAccessibilityHeading(t, true);
+    if (animate() && restore == null && t.getTextSize() >= dp(28)) {
+      t.setTranslationY(dp(7));
+      t.animate().translationY(0).setDuration(170).start();
+    }
     add(t, 20);
   }
 
@@ -517,11 +525,6 @@ public final class MainActivity extends ComponentActivity {
     int position = restore == null ? 0 : restore.getInt("scroll");
     restore = null;
     scroll.post(() -> scroll.scrollTo(0, position));
-    if (animate()) {
-      page.setTranslationY(dp(10));
-      page.setAlpha(.5f);
-      page.animate().translationY(0).alpha(1).setDuration(220).start();
-    }
   }
 
   ImageView art(String name, int height) {
@@ -853,8 +856,8 @@ public final class MainActivity extends ComponentActivity {
         "No match. Try a shorter search or widen your filters."
       );
       if (animate()) {
-        results.setAlpha(.3f);
-        results.animate().alpha(1).setDuration(200).start();
+        results.setTranslationY(dp(8));
+        results.animate().translationY(0).setDuration(200).start();
       }
       page = outer;
       book.log("recommendation_evaluated");
