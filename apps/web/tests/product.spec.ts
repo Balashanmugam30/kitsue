@@ -1,0 +1,125 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("cold, warm, responsive and accessible", async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  const metrics = [];
+  for (let n = 0; n < 2; n++) {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    metrics.push(
+      await page.evaluate(() => ({
+        bytes: performance
+          .getEntriesByType("resource")
+          .reduce(
+            (sum, x) => sum + (x as PerformanceResourceTiming).transferSize,
+            0,
+          ),
+        requests: performance.getEntriesByType("resource").length,
+        load: Math.round(
+          (
+            performance.getEntriesByType(
+              "navigation",
+            )[0] as PerformanceNavigationTiming
+          ).loadEventEnd,
+        ),
+      })),
+    );
+  }
+  console.log(info.project.name, JSON.stringify(metrics));
+  const mobile = info.project.name === "mobile";
+  if (mobile)
+    expect(
+      await page
+        .locator(".rover")
+        .evaluate((el) => getComputedStyle(el).animationName),
+    ).toBe("none");
+  await page.waitForTimeout(850);
+  await page.screenshot({
+    path: "../../reports/K01/evidence/" + info.project.name + ".png",
+  });
+  for (const [width, height] of [
+    [320, 700],
+    [768, 1024],
+    [900, 440],
+    [1280, 840],
+  ]) {
+    await page.setViewportSize({ width, height });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
+  for (const delta of [100, 110, 3400, -150, -4300]) {
+    await page.mouse.wheel(0, delta);
+    await page.waitForTimeout(150);
+  }
+  await page.setViewportSize(
+    mobile ? { width: 390, height: 844 } : { width: 1440, height: 940 },
+  );
+  const other = await page.context().newPage();
+  await other.bringToFront();
+  await page.bringToFront();
+  await other.close();
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(
+    audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+  ).toEqual([]);
+  expect(errors).toEqual([]);
+});
+test("explore and keyboard preview", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Enclosure" }).click();
+  await expect(page.locator("figcaption")).toContainText("vented");
+  await page.getByRole("link", { name: "Find an idea" }).click();
+  await page.getByRole("searchbox").fill("Does not exist");
+  await page.getByText("Reset search").click();
+  await page.getByLabel("Project type").selectOption("Experiment");
+  await expect(page.locator(".sample")).toHaveCount(1);
+  await page.locator(".sample").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("XOR");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sample")).toBeFocused();
+  await page.goto("/reference");
+  await expect(page.locator(".reference>div a")).toHaveCount(36);
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+});
+test("private draft survives edits", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "I have an idea" }).first().click();
+  await page.getByLabel("Original idea").fill("Fixture concept");
+  await page.getByLabel("Goal and desired output").fill("Prototype");
+  await page.getByText("Preview blueprint").click();
+  await expect(page.getByRole("dialog")).toContainText("Manual plan");
+  await page.getByText("Edit requirements").click();
+  await expect(page.getByLabel("Original idea")).toHaveValue("Fixture concept");
+  await page.getByLabel("Starting pattern").selectOption("rain");
+  await page.getByText("Preview blueprint").click();
+  await expect(page.getByRole("dialog")).toContainText("Rainfall");
+});
+test("budget, variants, offline recovery", async ({ page }) => {
+  await page.goto("/#kit");
+  const due = page.locator(".total strong").first();
+  await expect(due).toHaveText("₹210");
+  await page.getByRole("checkbox").uncheck();
+  await expect(due).toHaveText("₹860");
+  await page.getByRole("button", { name: "ESP32 + Wi-Fi" }).click();
+  await expect(due).toHaveText("₹724");
+  await expect(page.getByText(/GND → switch → IO18/)).toBeVisible();
+  const verify = page.getByText("Check with local API");
+  await page.route("**/v1/discover", (route) => route.abort());
+  await verify.click();
+  await expect(page.getByText(/API unavailable/)).toBeVisible();
+  await page.unroute("**/v1/discover");
+  await verify.click();
+  await expect(page.getByText(/API confirms/)).toBeVisible();
+});
