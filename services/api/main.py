@@ -112,8 +112,11 @@ async def invalid(req, exc):
     return JSONResponse({"error": "Invalid fields"}, 422)
 
 
+bearer = Depends(HTTPBearer(auto_error=False))
+
+
 def owner(
-    auth: HTTPAuthorizationCredentials | None = Depends(HTTPBearer(auto_error=False)),
+    auth: HTTPAuthorizationCredentials | None = bearer,
 ):
     if not auth or not compare_digest(auth.credentials, app.state.token):
         raise HTTPException(401, "Owner credential required")

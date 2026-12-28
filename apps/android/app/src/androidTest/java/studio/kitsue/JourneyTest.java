@@ -1,0 +1,103 @@
+package studio.kitsue;
+
+import static androidx.test.espresso.Espresso.*;
+import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.assertion.ViewAssertions.*;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
+import static org.hamcrest.Matchers.*;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+@RunWith(AndroidJUnit4.class)
+public class JourneyTest {
+
+  void tap(String s) {
+    onView(withText(s)).perform(scrollTo(), click());
+  }
+
+  @Test
+  public void journey() throws Exception {
+    try (
+      ActivityScenario<MainActivity> activity = ActivityScenario.launch(
+        MainActivity.class
+      )
+    ) {
+      // Wait for asynchronous first read, with a bounded timeout.
+      long limit = System.currentTimeMillis() + 5000;
+      while (true) {
+        try {
+          onView(withText("Skip for now")).check(matches(isDisplayed()));
+          break;
+        } catch (androidx.test.espresso.NoMatchingViewException e) {
+          if (System.currentTimeMillis() >= limit) throw e;
+          Thread.sleep(80);
+        }
+      }
+      tap("I have a computer with USB-A");
+      tap("Save preferences");
+      onView(withText("You")).perform(click());
+      onView(withText(startsWith("My Kit"))).perform(scrollTo(), click());
+      tap("Save item");
+      onView(withText(containsString("Arduino Uno R3 · board × 1")))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+      onView(withText("Today")).perform(click());
+      tap("Find an idea");
+      tap("Pocket tally counter");
+      tap("Create workspace");
+      tap("Parts · ₹210");
+      onView(withText(containsString("Avoided ₹650"))).check(
+        matches(isDisplayed())
+      );
+      tap("Back");
+      tap("Smart Swap");
+      tap("Switch to ESP32");
+      onView(withText("Cancel")).perform(click());
+      tap("Switch to ESP32");
+      onView(withText("Confirm")).perform(click());
+      onView(withText("Wi-Fi tally counter")).check(matches(isDisplayed()));
+      onView(withText("Parts · ₹724")).check(matches(isDisplayed()));
+      tap("Journal");
+      onView(isAssignableFrom(android.widget.EditText.class)).perform(
+        scrollTo(),
+        replaceText("Fixture note only"),
+        androidx.test.espresso.action.ViewActions.closeSoftKeyboard()
+      );
+      tap("Save entry");
+      activity.recreate();
+      onView(withText(containsString("Fixture note only")))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+      onView(withText("Lens")).perform(click());
+      onView(withText(containsString("unavailable"))).check(
+        matches(isDisplayed())
+      );
+      onView(withText("Projects")).perform(click());
+      tap("I have an idea");
+      onView(withId(1)).perform(
+        scrollTo(),
+        replaceText("Fixture manual idea"),
+        androidx.test.espresso.action.ViewActions.closeSoftKeyboard()
+      );
+      tap("Create plan");
+      onView(withText("Manual plan")).check(matches(isDisplayed()));
+      tap("Revise plan");
+      onView(withId(1)).perform(
+        scrollTo(),
+        replaceText("A narrower goal"),
+        androidx.test.espresso.action.ViewActions.closeSoftKeyboard()
+      );
+      tap("Save revision");
+      onView(withText("Confirm")).perform(click());
+      onView(withText("Fixture manual idea"))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+      onView(withText(startsWith("A narrower goal")))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+    }
+  }
+}

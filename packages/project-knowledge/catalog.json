@@ -185,7 +185,7 @@
       "hours": 4,
       "team": 1,
       "kind": "Mini-project",
-      "image": "board",
+      "image": "code",
       "goal": "Count button presses over USB and report nearby network count at startup.",
       "skill": "Digital input",
       "source": "esp",
