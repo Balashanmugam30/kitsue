@@ -1,0 +1,4668 @@
+{
+  "version": 2,
+  "currency": "INR",
+  "levels": [
+    "Explore",
+    "Starter",
+    "Builder",
+    "Advanced",
+    "Capstone",
+    "Research"
+  ],
+  "sources": {
+    "uno": "https://docs.arduino.cc/hardware/uno-rev3/",
+    "esp": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+    "button": "https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/",
+    "logic": "https://new.vlab.co.in/electronics-and-communications/digital-electronics-lab-i-96",
+    "stats": "https://docs.python.org/3/library/statistics.html",
+    "truss": "https://ocw.mit.edu/courses/3-91-mechanical-behavior-of-plastics-spring-2007/resources/05_trusses/",
+    "rain": "https://www.energy.gov/cmei/femp/articles/rainwater-harvesting-calculator",
+    "iris": "https://scikit-learn.org/dev/auto_examples/neighbors/plot_classification.html",
+    "lab": "https://ocw.mit.edu/courses/5-35-introduction-to-experimental-chemistry-fall-2012/3f54ecef6f159a0a11dd60251491e075_MIT5_35F12_Mod1_Background.pdf",
+    "estimate": "https://github.com/Balashanmugam30/kitsue/blob/075c56e9dc65348f731d993d856b3191bd59af61/packages/project-knowledge/catalog.json",
+    "rangeEstimate": "https://github.com/Balashanmugam30/kitsue/blob/k02/intelligence-engineering/reports/K02/data-quality.md",
+    "breadboard": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "pwm": "https://learn.sparkfun.com/tutorials/pulse-width-modulation/all",
+    "divider": "https://learn.sparkfun.com/tutorials/voltage-dividers/all",
+    "detect": "https://support.arduino.cc/hc/en-us/articles/4412955149586-If-your-board-is-not-detected-by-Arduino-IDE",
+    "compile": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile",
+    "upload": "https://support.arduino.cc/hc/en-us/articles/4403365313810-If-your-sketch-doesn-t-upload",
+    "pulse": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/",
+    "blink": "https://docs.arduino.cc/built-in-examples/basics/Blink",
+    "timing": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/",
+    "scan": "https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/wifi.html",
+    "esp32s3": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+    "esp32c3": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html",
+    "pico": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+    "camera": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+    "rpi": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+    "sonar": "https://learn.adafruit.com/ultrasonic-sonar-distance-sensors?view=all",
+    "echo": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+    "dht": "https://learn.adafruit.com/dht",
+    "bme": "https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout",
+    "bmp": "https://learn.adafruit.com/adafruit-bmp280-barometric-pressure-plus-temperature-sensor-breakout",
+    "tmp": "https://learn.adafruit.com/tmp36-temperature-sensor",
+    "vl": "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout",
+    "adxl": "https://learn.adafruit.com/adxl345-digital-accelerometer",
+    "apds": "https://learn.adafruit.com/adafruit-apds9960-breakout",
+    "tsl": "https://learn.adafruit.com/adafruit-tsl2591",
+    "oled": "https://learn.adafruit.com/monochrome-oled-breakouts",
+    "lcd": "https://learn.adafruit.com/character-lcds",
+    "servo": "https://learn.adafruit.com/adafruit-16-channel-servo-driver-with-raspberry-pi",
+    "motor": "https://learn.adafruit.com/adafruit-motor-shield-v2-for-arduino",
+    "tb": "https://learn.adafruit.com/adafruit-tb6612-h-bridge-dc-stepper-motor-driver-breakout",
+    "drv": "https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board",
+    "kicad": "https://docs.kicad.org/9.0/en/eeschema/eeschema.html",
+    "examples": "https://github.com/arduino/arduino-examples",
+    "math": "https://docs.python.org/3/library/math.html",
+    "csv": "https://docs.python.org/3/library/csv.html",
+    "itertools": "https://docs.python.org/3/library/itertools.html",
+    "collections": "https://docs.python.org/3/library/collections.html",
+    "stdtypes": "https://docs.python.org/3/library/stdtypes.html",
+    "uno4": "https://docs.arduino.cc/hardware/uno-r4-minima/",
+    "uno4wifi": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+    "unosmd": "https://docs.arduino.cc/hardware/uno-rev3-smd/",
+    "mega": "https://docs.arduino.cc/hardware/mega-2560/",
+    "leonardo": "https://docs.arduino.cc/hardware/leonardo/",
+    "ardmicro": "https://docs.arduino.cc/hardware/micro/",
+    "due": "https://docs.arduino.cc/hardware/due/",
+    "nano": "https://docs.arduino.cc/hardware/nano/",
+    "nanoesp": "https://docs.arduino.cc/hardware/nano-esp32/",
+    "nanoevery": "https://docs.arduino.cc/hardware/nano-every/",
+    "nanoble": "https://docs.arduino.cc/hardware/nano-33-ble-sense-rev2/",
+    "nanoiot": "https://docs.arduino.cc/hardware/nano-33-iot/",
+    "nanorp": "https://docs.arduino.cc/hardware/nano-rp2040-connect/",
+    "mkr1000": "https://docs.arduino.cc/hardware/mkr-1000-wifi/",
+    "mkr1010": "https://docs.arduino.cc/hardware/mkr-wifi-1010/",
+    "mkrzero": "https://docs.arduino.cc/hardware/mkr-zero/",
+    "mkrnb": "https://docs.arduino.cc/hardware/mkr-nb-1500/",
+    "mkrwan": "https://docs.arduino.cc/hardware/mkr-wan-1310/",
+    "pi5": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+    "pi4": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+    "pi3": "https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/",
+    "zero2w": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/"
+  },
+  "parts": {
+    "uno": {
+      "name": "Arduino Uno R3",
+      "price": 65000,
+      "kind": "board",
+      "source": "uno",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "spec": "5 V logic • D2 • USB-B • AVR",
+      "manufacturer": "Arduino",
+      "model": "Uno",
+      "variant": "R3",
+      "family": "Microcontroller",
+      "aliases": [
+        "UNO R3",
+        "Arduino Uno Rev3",
+        "ATmega328P Uno"
+      ],
+      "logicMv": 5000,
+      "supplyMv": [
+        5000,
+        5000
+      ],
+      "currentMa": null,
+      "pins": [
+        "14 digital",
+        "6 PWM",
+        "6 analog input",
+        "D2 input pull-up"
+      ],
+      "interfaces": [
+        "USB-B",
+        "UART"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Socket headers, replaceable MCU",
+      "ecosystem": "Arduino AVR Boards",
+      "status": "sourced",
+      "refs": [
+        "uno",
+        "button"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "esp": {
+      "name": "ESP32-DevKitC V4 (WROOM-32E)",
+      "price": 52000,
+      "kind": "board",
+      "source": "esp",
+      "caps": [
+        "gpio",
+        "serial",
+        "wifi"
+      ],
+      "spec": "3.3 V logic • IO18 • Micro-B • ESP32",
+      "manufacturer": "Espressif",
+      "model": "ESP32-DevKitC",
+      "variant": "V4 WROOM-32E",
+      "family": "Microcontroller",
+      "aliases": [
+        "ESP32",
+        "DevKitC V4",
+        "ESP32-WROOM-32E"
+      ],
+      "logicMv": 3300,
+      "supplyMv": [
+        5000,
+        5000
+      ],
+      "currentMa": null,
+      "pins": [
+        "IO18 input pull-up"
+      ],
+      "interfaces": [
+        "Micro-B",
+        "UART",
+        "Wi-Fi"
+      ],
+      "requires": [],
+      "libraries": [
+        "WiFi.h"
+      ],
+      "mechanical": "Pin headers, verify module label",
+      "ecosystem": "Arduino ESP32",
+      "status": "sourced",
+      "refs": [
+        "esp",
+        "scan"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "button": {
+      "name": "Momentary switch (dry contact)",
+      "price": 1500,
+      "kind": "hardware",
+      "source": "button",
+      "caps": [
+        "contact"
+      ],
+      "spec": "Normally open, no external supply",
+      "manufacturer": null,
+      "model": "Tactile switch",
+      "variant": "Normally open",
+      "family": "hardware",
+      "aliases": [
+        "push button",
+        "dry contact"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "button"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "jumper": {
+      "name": "Male–male jumper",
+      "price": 500,
+      "kind": "hardware",
+      "source": "button",
+      "caps": [],
+      "spec": "For Uno sockets and breadboard",
+      "manufacturer": null,
+      "model": "Jumper wire",
+      "variant": "M-M",
+      "family": "hardware",
+      "aliases": [
+        "male male",
+        "jumper wires"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "breadboard"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "lead": {
+      "name": "Female–male lead",
+      "price": 700,
+      "kind": "hardware",
+      "source": "esp",
+      "caps": [],
+      "spec": "For DevKitC headers and breadboard",
+      "manufacturer": null,
+      "model": "Jumper wire",
+      "variant": "F-M",
+      "family": "hardware",
+      "aliases": [
+        "female male",
+        "Dupont F-M"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "esp"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "bread": {
+      "name": "Solderless breadboard",
+      "price": 8500,
+      "kind": "tool",
+      "source": "button",
+      "caps": [],
+      "spec": "2.54 mm pitch",
+      "manufacturer": null,
+      "model": "Breadboard",
+      "variant": "Solderless",
+      "family": "tool",
+      "aliases": [
+        "breadboard",
+        "solderless board"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "2.54 mm pitch. Check for split rails.",
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "breadboard"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "usb": {
+      "name": "USB-A to B data cable",
+      "price": 10000,
+      "kind": "tool",
+      "source": "uno",
+      "caps": [],
+      "spec": "USB 2.0 data and power",
+      "manufacturer": null,
+      "model": "USB data cable",
+      "variant": "A to B",
+      "family": "tool",
+      "aliases": [
+        "USB-B data cable"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "uno"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "micro": {
+      "name": "USB-A to Micro-B data cable",
+      "price": 9000,
+      "kind": "tool",
+      "source": "esp",
+      "caps": [],
+      "spec": "USB 2.0 data and power",
+      "manufacturer": null,
+      "model": "USB data cable",
+      "variant": "A to Micro-B",
+      "family": "tool",
+      "aliases": [
+        "Micro USB data cable"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "esp"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "case": {
+      "name": "Custom enclosure",
+      "price": null,
+      "kind": "material",
+      "source": null,
+      "caps": [],
+      "spec": "Check dimensions after assembly",
+      "manufacturer": null,
+      "model": "Enclosure",
+      "variant": "Custom fit",
+      "family": "material",
+      "aliases": [
+        "Enclosure"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "estimate"
+      ],
+      "observation": null
+    },
+    "paper": {
+      "name": "Graph paper",
+      "price": 500,
+      "kind": "consumable",
+      "source": null,
+      "caps": [],
+      "spec": "One sheet",
+      "manufacturer": null,
+      "model": "Paper",
+      "variant": "Graph",
+      "family": "consumable",
+      "aliases": [
+        "Paper"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "estimate"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "pc": {
+      "name": "Computer with USB-A",
+      "price": null,
+      "kind": "tool",
+      "source": null,
+      "caps": [],
+      "spec": "Local files and a USB port",
+      "manufacturer": null,
+      "model": "Computer",
+      "variant": "USB-A host",
+      "family": "tool",
+      "aliases": [
+        "pc",
+        "laptop",
+        "computer"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "generic",
+      "refs": [
+        "estimate"
+      ],
+      "observation": null
+    },
+    "python": {
+      "name": "Python 3",
+      "price": 0,
+      "kind": "software",
+      "source": "stats",
+      "caps": [],
+      "spec": "Interpreter",
+      "manufacturer": "Python Software Foundation",
+      "model": "Python",
+      "variant": "3",
+      "family": "software",
+      "aliases": [
+        "Python"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [
+        "pc"
+      ],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "CPython",
+      "status": "sourced",
+      "refs": [
+        "stats"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "ide": {
+      "name": "Arduino IDE",
+      "price": 0,
+      "kind": "software",
+      "source": "uno",
+      "caps": [],
+      "spec": "Install matching board package",
+      "manufacturer": "Arduino",
+      "model": "Arduino IDE",
+      "variant": "Desktop",
+      "family": "software",
+      "aliases": [
+        "Arduino IDE"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [
+        "pc"
+      ],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "compile"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "estimate",
+        "currency": "INR"
+      }
+    },
+    "uno4": {
+      "name": "Arduino Uno R4 Minima",
+      "price": null,
+      "kind": "board",
+      "source": "uno4",
+      "caps": [
+        "gpio",
+        "dac"
+      ],
+      "spec": "Renesas RA4M1, 6 analog inputs, 14 digital I/O",
+      "manufacturer": "Arduino",
+      "model": "Uno",
+      "variant": "R4 Minima",
+      "family": "Microcontroller",
+      "aliases": [
+        "Uno R4 Minima",
+        "uno-r4-minima"
+      ],
+      "logicMv": 5000,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "uno4"
+      ],
+      "observation": null
+    },
+    "uno4wifi": {
+      "name": "Arduino Uno R4 WiFi",
+      "price": null,
+      "kind": "board",
+      "source": "uno4wifi",
+      "caps": [
+        "gpio",
+        "wifi",
+        "dac"
+      ],
+      "spec": "RA4M1 GPIO. ESP32-S3 handles wireless. On-board LED matrix.",
+      "manufacturer": "Arduino",
+      "model": "Uno",
+      "variant": "R4 WiFi",
+      "family": "Microcontroller",
+      "aliases": [
+        "Uno R4 WiFi",
+        "uno-r4-wifi"
+      ],
+      "logicMv": 5000,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "uno4wifi"
+      ],
+      "observation": null
+    },
+    "unosmd": {
+      "name": "Arduino Uno Rev3 SMD",
+      "price": null,
+      "kind": "board",
+      "source": "unosmd",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "Surface-mounted ATmega328P, different repair path",
+      "manufacturer": "Arduino",
+      "model": "Uno",
+      "variant": "Rev3 SMD",
+      "family": "Microcontroller",
+      "aliases": [
+        "Uno Rev3 SMD",
+        "uno-rev3-smd"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "unosmd"
+      ],
+      "observation": null
+    },
+    "mega": {
+      "name": "Arduino Mega 2560 Rev3",
+      "price": null,
+      "kind": "board",
+      "source": "mega",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "spec": "ATmega2560, 54 digital pins, 16 analog inputs, four UARTs",
+      "manufacturer": "Arduino",
+      "model": "Mega",
+      "variant": "2560 Rev3",
+      "family": "Microcontroller",
+      "aliases": [
+        "Mega 2560 Rev3",
+        "mega-2560"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mega"
+      ],
+      "observation": null
+    },
+    "leonardo": {
+      "name": "Arduino Leonardo ATmega32U4",
+      "price": null,
+      "kind": "board",
+      "source": "leonardo",
+      "caps": [
+        "gpio",
+        "usb"
+      ],
+      "spec": "Integrated USB, 20 digital I/O pins",
+      "manufacturer": "Arduino",
+      "model": "Leonardo",
+      "variant": "ATmega32U4",
+      "family": "Microcontroller",
+      "aliases": [
+        "Leonardo ATmega32U4",
+        "leonardo"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "leonardo"
+      ],
+      "observation": null
+    },
+    "ardmicro": {
+      "name": "Arduino Micro ATmega32U4",
+      "price": null,
+      "kind": "board",
+      "source": "ardmicro",
+      "caps": [
+        "gpio",
+        "usb"
+      ],
+      "spec": "Narrow board with integrated USB, 20 digital I/O",
+      "manufacturer": "Arduino",
+      "model": "Micro",
+      "variant": "ATmega32U4",
+      "family": "Microcontroller",
+      "aliases": [
+        "Micro ATmega32U4",
+        "micro"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "ardmicro"
+      ],
+      "observation": null
+    },
+    "due": {
+      "name": "Arduino Due SAM3X8E",
+      "price": null,
+      "kind": "board",
+      "source": "due",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "ARM Cortex-M3 board with 54 digital pins",
+      "manufacturer": "Arduino",
+      "model": "Due",
+      "variant": "SAM3X8E",
+      "family": "Microcontroller",
+      "aliases": [
+        "Due SAM3X8E",
+        "due"
+      ],
+      "logicMv": 3300,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "due"
+      ],
+      "observation": null
+    },
+    "nano": {
+      "name": "Arduino Nano Classic",
+      "price": null,
+      "kind": "board",
+      "source": "nano",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "Classic compact Nano with Mini-B connector",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "Classic",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano Classic",
+        "nano"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nano"
+      ],
+      "observation": null
+    },
+    "nanoesp": {
+      "name": "Arduino Nano ESP32",
+      "price": null,
+      "kind": "board",
+      "source": "nanoesp",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "NORA-W106 integrates ESP32-S3 with Wi-Fi and Bluetooth",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "ESP32",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano ESP32",
+        "nano-esp32"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nanoesp"
+      ],
+      "observation": null
+    },
+    "nanoevery": {
+      "name": "Arduino Nano Every",
+      "price": null,
+      "kind": "board",
+      "source": "nanoevery",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "ATmega4809 CPU with 48 KB flash",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "Every",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano Every",
+        "nano-every"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nanoevery"
+      ],
+      "observation": null
+    },
+    "nanoble": {
+      "name": "Arduino Nano 33 BLE Sense Rev2",
+      "price": null,
+      "kind": "board",
+      "source": "nanoble",
+      "caps": [
+        "gpio",
+        "bluetooth"
+      ],
+      "spec": "nRF52840 with on-board sensors",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "33 BLE Sense Rev2",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano 33 BLE Sense Rev2",
+        "nano-33-ble-sense-rev2"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nanoble"
+      ],
+      "observation": null
+    },
+    "nanoiot": {
+      "name": "Arduino Nano 33 IoT",
+      "price": null,
+      "kind": "board",
+      "source": "nanoiot",
+      "caps": [
+        "gpio",
+        "wifi"
+      ],
+      "spec": "SAMD21 and a NINA-W102 radio",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "33 IoT",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano 33 IoT",
+        "nano-33-iot"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nanoiot"
+      ],
+      "observation": null
+    },
+    "nanorp": {
+      "name": "Arduino Nano RP2040 Connect",
+      "price": null,
+      "kind": "board",
+      "source": "nanorp",
+      "caps": [
+        "gpio",
+        "wifi"
+      ],
+      "spec": "RP2040 with wireless connectivity",
+      "manufacturer": "Arduino",
+      "model": "Nano",
+      "variant": "RP2040 Connect",
+      "family": "Microcontroller",
+      "aliases": [
+        "Nano RP2040 Connect",
+        "nano-rp2040-connect"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "nanorp"
+      ],
+      "observation": null
+    },
+    "mkr1000": {
+      "name": "Arduino MKR 1000 WiFi",
+      "price": null,
+      "kind": "board",
+      "source": "mkr1000",
+      "caps": [
+        "gpio",
+        "wifi"
+      ],
+      "spec": "SAMD21 with Wi-Fi",
+      "manufacturer": "Arduino",
+      "model": "MKR",
+      "variant": "1000 WiFi",
+      "family": "Microcontroller",
+      "aliases": [
+        "MKR 1000 WiFi",
+        "mkr-1000-wifi"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mkr1000"
+      ],
+      "observation": null
+    },
+    "mkr1010": {
+      "name": "Arduino MKR WiFi 1010",
+      "price": null,
+      "kind": "board",
+      "source": "mkr1010",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "SAMD21 with Wi-Fi and Bluetooth",
+      "manufacturer": "Arduino",
+      "model": "MKR",
+      "variant": "WiFi 1010",
+      "family": "Microcontroller",
+      "aliases": [
+        "MKR WiFi 1010",
+        "mkr-wifi-1010"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mkr1010"
+      ],
+      "observation": null
+    },
+    "mkrzero": {
+      "name": "Arduino MKR Zero",
+      "price": null,
+      "kind": "board",
+      "source": "mkrzero",
+      "caps": [
+        "gpio",
+        "spi"
+      ],
+      "spec": "SAMD21 with dedicated microSD interface",
+      "manufacturer": "Arduino",
+      "model": "MKR",
+      "variant": "Zero",
+      "family": "Microcontroller",
+      "aliases": [
+        "MKR Zero",
+        "mkr-zero"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mkrzero"
+      ],
+      "observation": null
+    },
+    "mkrnb": {
+      "name": "Arduino MKR NB 1500",
+      "price": null,
+      "kind": "board",
+      "source": "mkrnb",
+      "caps": [
+        "gpio",
+        "cellular"
+      ],
+      "spec": "Cellular NB-IoT via SARA-R410M-02B",
+      "manufacturer": "Arduino",
+      "model": "MKR",
+      "variant": "NB 1500",
+      "family": "Microcontroller",
+      "aliases": [
+        "MKR NB 1500",
+        "mkr-nb-1500"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mkrnb"
+      ],
+      "observation": null
+    },
+    "mkrwan": {
+      "name": "Arduino MKR WAN 1310",
+      "price": null,
+      "kind": "board",
+      "source": "mkrwan",
+      "caps": [
+        "gpio",
+        "lora"
+      ],
+      "spec": "LoRa via Murata module on a SAMD21 board",
+      "manufacturer": "Arduino",
+      "model": "MKR",
+      "variant": "WAN 1310",
+      "family": "Microcontroller",
+      "aliases": [
+        "MKR WAN 1310",
+        "mkr-wan-1310"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Arduino",
+      "status": "sourced",
+      "refs": [
+        "mkrwan"
+      ],
+      "observation": null
+    },
+    "esp32s3": {
+      "name": "ESP32-S3-DevKitC-1 v1.1 WROOM-1",
+      "price": null,
+      "kind": "board",
+      "source": "esp32s3",
+      "caps": [
+        "gpio",
+        "wifi"
+      ],
+      "spec": "Verify memory package before assigning GPIO35–37.",
+      "manufacturer": "Espressif",
+      "model": "ESP32-S3-DevKitC-1",
+      "variant": "v1.1 WROOM-1",
+      "family": "Microcontroller",
+      "aliases": [
+        "ESP32-S3-DevKitC-1"
+      ],
+      "logicMv": 3300,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "ESP-IDF",
+      "status": "sourced",
+      "refs": [
+        "esp32s3"
+      ],
+      "observation": null
+    },
+    "esp32c3": {
+      "name": "ESP32-C3-DevKitM-1 MINI-1",
+      "price": null,
+      "kind": "board",
+      "source": "esp32c3",
+      "caps": [
+        "gpio",
+        "wifi"
+      ],
+      "spec": "USB-to-UART bridge. C3 pin map differs from DevKitC.",
+      "manufacturer": "Espressif",
+      "model": "ESP32-C3-DevKitM-1",
+      "variant": "MINI-1",
+      "family": "Microcontroller",
+      "aliases": [
+        "ESP32-C3-DevKitM-1"
+      ],
+      "logicMv": 3300,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "ESP-IDF",
+      "status": "sourced",
+      "refs": [
+        "esp32c3"
+      ],
+      "observation": null
+    },
+    "pico": {
+      "name": "Raspberry Pi Pico Original",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "RP2040, non-wireless, unpopulated headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "Original",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico Original",
+        "RP2040 Pico Original"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Headers absent",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "picow": {
+      "name": "Raspberry Pi Pico W",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "RP2040 with onboard wireless, unpopulated headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "W",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico W",
+        "RP2040 Pico W"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Headers absent",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "picoh": {
+      "name": "Raspberry Pi Pico H",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "RP2040, non-wireless, pre-fitted headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "H",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico H",
+        "RP2040 Pico H"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Pre-soldered pins",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "picowh": {
+      "name": "Raspberry Pi Pico WH",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "RP2040 with onboard wireless, pre-fitted headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "WH",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico WH",
+        "RP2040 Pico WH"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Pre-soldered pins",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "pico2": {
+      "name": "Raspberry Pi Pico 2",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "RP2350, non-wireless, unpopulated headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "2",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico 2",
+        "RP2350 Pico 2"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Headers absent",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "pico2w": {
+      "name": "Raspberry Pi Pico 2 W",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "RP2350 with onboard wireless, unpopulated headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "2 W",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico 2 W",
+        "RP2350 Pico 2 W"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Headers absent",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "pico2h": {
+      "name": "Raspberry Pi Pico 2 with headers",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio"
+      ],
+      "spec": "RP2350, non-wireless, pre-fitted headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "2 with headers",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico 2 with headers",
+        "RP2350 Pico 2 with headers"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Pre-soldered pins",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "pico2wh": {
+      "name": "Raspberry Pi Pico 2 W with headers",
+      "price": null,
+      "kind": "board",
+      "source": "pico",
+      "caps": [
+        "gpio",
+        "wifi",
+        "bluetooth"
+      ],
+      "spec": "RP2350 with onboard wireless, pre-fitted headers",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pico",
+      "variant": "2 W with headers",
+      "family": "Microcontroller",
+      "aliases": [
+        "Pico 2 W with headers",
+        "RP2350 Pico 2 W with headers"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Pre-soldered pins",
+      "ecosystem": "Pico SDK",
+      "status": "sourced",
+      "refs": [
+        "pico"
+      ],
+      "observation": null
+    },
+    "pi5": {
+      "name": "Raspberry Pi 5",
+      "price": null,
+      "kind": "board",
+      "source": "pi5",
+      "caps": [
+        "wifi"
+      ],
+      "spec": "BCM2712 processor",
+      "manufacturer": "Raspberry Pi",
+      "model": "Raspberry Pi",
+      "variant": "5",
+      "family": "Single-board computer",
+      "aliases": [
+        "RPi 5",
+        "Pi 5"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Raspberry Pi OS",
+      "status": "sourced",
+      "refs": [
+        "pi5",
+        "rpi"
+      ],
+      "observation": null
+    },
+    "pi4": {
+      "name": "Raspberry Pi 4 Model B",
+      "price": null,
+      "kind": "board",
+      "source": "pi4",
+      "caps": [
+        "wifi"
+      ],
+      "spec": "BCM2711 processor",
+      "manufacturer": "Raspberry Pi",
+      "model": "Raspberry Pi",
+      "variant": "4 Model B",
+      "family": "Single-board computer",
+      "aliases": [
+        "RPi 4 Model B",
+        "Pi 4 Model B"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Raspberry Pi OS",
+      "status": "sourced",
+      "refs": [
+        "pi4",
+        "rpi"
+      ],
+      "observation": null
+    },
+    "pi3": {
+      "name": "Raspberry Pi 3 Model B+",
+      "price": null,
+      "kind": "board",
+      "source": "pi3",
+      "caps": [
+        "wifi"
+      ],
+      "spec": "Quad-core Cortex-A53",
+      "manufacturer": "Raspberry Pi",
+      "model": "Raspberry Pi",
+      "variant": "3 Model B+",
+      "family": "Single-board computer",
+      "aliases": [
+        "RPi 3 Model B+",
+        "Pi 3 Model B+"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Raspberry Pi OS",
+      "status": "sourced",
+      "refs": [
+        "pi3",
+        "rpi"
+      ],
+      "observation": null
+    },
+    "zero2w": {
+      "name": "Raspberry Pi Zero 2 W",
+      "price": null,
+      "kind": "board",
+      "source": "zero2w",
+      "caps": [
+        "wifi"
+      ],
+      "spec": "Compact single-board computer with wireless networking",
+      "manufacturer": "Raspberry Pi",
+      "model": "Raspberry Pi",
+      "variant": "Zero 2 W",
+      "family": "Single-board computer",
+      "aliases": [
+        "RPi Zero 2 W",
+        "Pi Zero 2 W"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": "Raspberry Pi OS",
+      "status": "sourced",
+      "refs": [
+        "zero2w",
+        "rpi"
+      ],
+      "observation": null
+    },
+    "cam3": {
+      "name": "Raspberry Pi Camera Module 3 Standard",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "IMX708 sensor with standard angle lens",
+      "manufacturer": "Raspberry Pi",
+      "model": "Camera Module 3",
+      "variant": "Standard",
+      "family": "Camera",
+      "aliases": [
+        "Camera Module 3 Standard"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "cam3wide": {
+      "name": "Raspberry Pi Camera Module 3 Wide",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "IMX708 sensor with wide lens",
+      "manufacturer": "Raspberry Pi",
+      "model": "Camera Module 3",
+      "variant": "Wide",
+      "family": "Camera",
+      "aliases": [
+        "Camera Module 3 Wide"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "cam3ir": {
+      "name": "Raspberry Pi Camera Module 3 NoIR",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "Standard lens without IR cut filter",
+      "manufacturer": "Raspberry Pi",
+      "model": "Camera Module 3",
+      "variant": "NoIR",
+      "family": "Camera",
+      "aliases": [
+        "Camera Module 3 NoIR"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "cam3wideir": {
+      "name": "Raspberry Pi Camera Module 3 Wide NoIR",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "Wide lens without IR cut filter",
+      "manufacturer": "Raspberry Pi",
+      "model": "Camera Module 3",
+      "variant": "Wide NoIR",
+      "family": "Camera",
+      "aliases": [
+        "Camera Module 3 Wide NoIR"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "aicam": {
+      "name": "Raspberry Pi AI Camera IMX500",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "Image sensor with inference capability",
+      "manufacturer": "Raspberry Pi",
+      "model": "AI Camera",
+      "variant": "IMX500",
+      "family": "Camera",
+      "aliases": [
+        "AI Camera IMX500"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "gscam": {
+      "name": "Raspberry Pi Global Shutter Camera IMX296",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "1456 × 1088 global shutter sensor",
+      "manufacturer": "Raspberry Pi",
+      "model": "Global Shutter Camera",
+      "variant": "IMX296",
+      "family": "Camera",
+      "aliases": [
+        "Global Shutter Camera IMX296"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "hqcam": {
+      "name": "Raspberry Pi High Quality Camera C/CS mount",
+      "price": null,
+      "kind": "hardware",
+      "source": "camera",
+      "caps": [
+        "camera"
+      ],
+      "spec": "IMX477 sensor with interchangeable lens",
+      "manufacturer": "Raspberry Pi",
+      "model": "High Quality Camera",
+      "variant": "C/CS mount",
+      "family": "Camera",
+      "aliases": [
+        "High Quality Camera C/CS mount"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "CSI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Check cable pitch and lens for host board",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "camera"
+      ],
+      "observation": null
+    },
+    "ultrasonic": {
+      "name": "HC-SR04 5 V pulse",
+      "price": 9000,
+      "kind": "hardware",
+      "source": "echo",
+      "caps": [
+        "trigger",
+        "echo"
+      ],
+      "spec": "Four-pin module, 5 V echo. Direct 3.3 V input unsafe.",
+      "manufacturer": null,
+      "model": "HC-SR04",
+      "variant": "5 V pulse",
+      "family": "Sensor",
+      "aliases": [
+        "HC-SR04",
+        "HC SR04",
+        "ultrasonic sensor",
+        "sonar ranger"
+      ],
+      "logicMv": 5000,
+      "supplyMv": [
+        5000,
+        5000
+      ],
+      "currentMa": 15,
+      "pins": [
+        "VCC",
+        "Trig",
+        "Echo",
+        "GND"
+      ],
+      "interfaces": [
+        "TTL pulse"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "echo",
+        "sonar"
+      ],
+      "observation": {
+        "date": "2026-12-28",
+        "kind": "illustrative",
+        "source": "rangeEstimate",
+        "currency": "INR"
+      }
+    },
+    "us100": {
+      "name": "US-100 Selectable mode",
+      "price": null,
+      "kind": "hardware",
+      "source": "sonar",
+      "caps": [
+        "trigger",
+        "echo",
+        "serial"
+      ],
+      "spec": "Use pulse mode or serial according to jumper state.",
+      "manufacturer": null,
+      "model": "US-100",
+      "variant": "Selectable mode",
+      "family": "Sensor",
+      "aliases": [
+        "US-100"
+      ],
+      "logicMv": null,
+      "supplyMv": [
+        3000,
+        5000
+      ],
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "sonar"
+      ],
+      "observation": null
+    },
+    "dht11": {
+      "name": "DHT11 Bare package",
+      "price": null,
+      "kind": "hardware",
+      "source": "dht",
+      "caps": [
+        "temperature",
+        "humidity"
+      ],
+      "spec": "Digital temperature and humidity sensor. Verify package.",
+      "manufacturer": null,
+      "model": "DHT11",
+      "variant": "Bare package",
+      "family": "Sensor",
+      "aliases": [
+        "DHT11"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "dht"
+      ],
+      "observation": null
+    },
+    "dht22": {
+      "name": "DHT22 Bare package",
+      "price": null,
+      "kind": "hardware",
+      "source": "dht",
+      "caps": [
+        "temperature",
+        "humidity"
+      ],
+      "spec": "Digital humidity and temperature. Different timing from DHT11.",
+      "manufacturer": null,
+      "model": "DHT22",
+      "variant": "Bare package",
+      "family": "Sensor",
+      "aliases": [
+        "DHT22"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "dht"
+      ],
+      "observation": null
+    },
+    "am2302": {
+      "name": "AM2302 Wired",
+      "price": null,
+      "kind": "hardware",
+      "source": "dht",
+      "caps": [
+        "temperature",
+        "humidity"
+      ],
+      "spec": "Wired DHT22 type. Confirm lead mapping.",
+      "manufacturer": null,
+      "model": "AM2302",
+      "variant": "Wired",
+      "family": "Sensor",
+      "aliases": [
+        "AM2302"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "dht"
+      ],
+      "observation": null
+    },
+    "bme280": {
+      "name": "Adafruit BME280 Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "bme",
+      "caps": [
+        "temperature",
+        "pressure",
+        "humidity"
+      ],
+      "spec": "Ambient temperature, pressure and humidity",
+      "manufacturer": "Adafruit",
+      "model": "BME280",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "BME280"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "bme"
+      ],
+      "observation": null
+    },
+    "bmp280": {
+      "name": "Adafruit BMP280 Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "bmp",
+      "caps": [
+        "temperature",
+        "pressure"
+      ],
+      "spec": "Pressure and temperature only",
+      "manufacturer": "Adafruit",
+      "model": "BMP280",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "BMP280"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "bmp"
+      ],
+      "observation": null
+    },
+    "tmp36": {
+      "name": "TMP36 Analog",
+      "price": null,
+      "kind": "hardware",
+      "source": "tmp",
+      "caps": [
+        "temperature"
+      ],
+      "spec": "Analog voltage reports temperature. Needs calibrated ADC.",
+      "manufacturer": "Analog Devices",
+      "model": "TMP36",
+      "variant": "Analog",
+      "family": "Sensor",
+      "aliases": [
+        "TMP36"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "analog"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "tmp"
+      ],
+      "observation": null
+    },
+    "tof": {
+      "name": "Adafruit VL53L0X Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "vl",
+      "caps": [
+        "distance"
+      ],
+      "spec": "Optical time-of-flight distance sensor",
+      "manufacturer": "Adafruit",
+      "model": "VL53L0X",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "VL53L0X"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "vl"
+      ],
+      "observation": null
+    },
+    "accel": {
+      "name": "Adafruit ADXL345 Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "adxl",
+      "caps": [
+        "acceleration"
+      ],
+      "spec": "Digital three-axis acceleration",
+      "manufacturer": "Adafruit",
+      "model": "ADXL345",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "ADXL345"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C",
+        "SPI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "adxl"
+      ],
+      "observation": null
+    },
+    "gesture": {
+      "name": "Adafruit APDS9960 Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "apds",
+      "caps": [
+        "gesture",
+        "colour",
+        "proximity"
+      ],
+      "spec": "Gesture, proximity and colour",
+      "manufacturer": "Adafruit",
+      "model": "APDS9960",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "APDS9960"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "apds"
+      ],
+      "observation": null
+    },
+    "light": {
+      "name": "Adafruit TSL2591 Breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "tsl",
+      "caps": [
+        "light"
+      ],
+      "spec": "Digital ambient light sensing",
+      "manufacturer": "Adafruit",
+      "model": "TSL2591",
+      "variant": "Breakout",
+      "family": "Sensor",
+      "aliases": [
+        "TSL2591"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "tsl"
+      ],
+      "observation": null
+    },
+    "oled32spi": {
+      "name": "Adafruit SSD1306 128×32 SPI",
+      "price": null,
+      "kind": "hardware",
+      "source": "oled",
+      "caps": [
+        "display"
+      ],
+      "spec": "Monochrome serial display",
+      "manufacturer": "Adafruit",
+      "model": "SSD1306",
+      "variant": "128×32 SPI",
+      "family": "Display",
+      "aliases": [
+        "SSD1306 128×32 SPI",
+        "128x32 SPI"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "SPI"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "oled"
+      ],
+      "observation": null
+    },
+    "oled32i2c": {
+      "name": "Adafruit SSD1306 128×32 I²C",
+      "price": null,
+      "kind": "hardware",
+      "source": "oled",
+      "caps": [
+        "display"
+      ],
+      "spec": "Monochrome two-wire display",
+      "manufacturer": "Adafruit",
+      "model": "SSD1306",
+      "variant": "128×32 I²C",
+      "family": "Display",
+      "aliases": [
+        "SSD1306 128×32 I²C",
+        "128x32 I²C"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "oled"
+      ],
+      "observation": null
+    },
+    "oled64": {
+      "name": "Adafruit SSD1306 1.3 inch 128×64 STEMMA QT",
+      "price": null,
+      "kind": "hardware",
+      "source": "oled",
+      "caps": [
+        "display"
+      ],
+      "spec": "Monochrome graphic display, check jumpers",
+      "manufacturer": "Adafruit",
+      "model": "SSD1306",
+      "variant": "1.3 inch 128×64 STEMMA QT",
+      "family": "Display",
+      "aliases": [
+        "SSD1306 1.3 inch 128×64 STEMMA QT",
+        "1.3 inch 128x64 STEMMA QT"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "I2C"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "oled"
+      ],
+      "observation": null
+    },
+    "lcd16": {
+      "name": "Adafruit Character LCD Standard 16×2",
+      "price": null,
+      "kind": "hardware",
+      "source": "lcd",
+      "caps": [
+        "display"
+      ],
+      "spec": "Two rows of 16 characters",
+      "manufacturer": "Adafruit",
+      "model": "Character LCD",
+      "variant": "Standard 16×2",
+      "family": "Display",
+      "aliases": [
+        "Character LCD Standard 16×2",
+        "Standard 16x2"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "parallel"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "lcd"
+      ],
+      "observation": null
+    },
+    "lcd20": {
+      "name": "Adafruit Character LCD Standard 20×4",
+      "price": null,
+      "kind": "hardware",
+      "source": "lcd",
+      "caps": [
+        "display"
+      ],
+      "spec": "Four rows of 20 characters",
+      "manufacturer": "Adafruit",
+      "model": "Character LCD",
+      "variant": "Standard 20×4",
+      "family": "Display",
+      "aliases": [
+        "Character LCD Standard 20×4",
+        "Standard 20x4"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [
+        "parallel"
+      ],
+      "requires": [],
+      "libraries": [],
+      "mechanical": null,
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "lcd"
+      ],
+      "observation": null
+    },
+    "pca": {
+      "name": "Adafruit PCA9685 16-channel servo driver",
+      "price": null,
+      "kind": "hardware",
+      "source": "servo",
+      "caps": [
+        "pwm"
+      ],
+      "spec": "16 PWM channels for control signals only",
+      "manufacturer": "Adafruit",
+      "model": "PCA9685",
+      "variant": "16-channel servo driver",
+      "family": "Motor driver",
+      "aliases": [
+        "PCA9685"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Verify connector, motor supply and stall-current limits separately.",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "servo"
+      ],
+      "observation": null
+    },
+    "shield": {
+      "name": "Adafruit Motor Shield V2",
+      "price": null,
+      "kind": "hardware",
+      "source": "motor",
+      "caps": [
+        "motor"
+      ],
+      "spec": "Arduino shield with motor driver channels",
+      "manufacturer": "Adafruit",
+      "model": "Motor Shield",
+      "variant": "V2",
+      "family": "Motor driver",
+      "aliases": [
+        "Motor Shield"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Verify connector, motor supply and stall-current limits separately.",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "motor"
+      ],
+      "observation": null
+    },
+    "tb6612": {
+      "name": "Adafruit TB6612 H-bridge breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "tb",
+      "caps": [
+        "motor"
+      ],
+      "spec": "DC motor or stepper driver",
+      "manufacturer": "Adafruit",
+      "model": "TB6612",
+      "variant": "H-bridge breakout",
+      "family": "Motor driver",
+      "aliases": [
+        "TB6612"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Verify connector, motor supply and stall-current limits separately.",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "tb"
+      ],
+      "observation": null
+    },
+    "drv8833": {
+      "name": "Adafruit DRV8833 Dual H-bridge breakout",
+      "price": null,
+      "kind": "hardware",
+      "source": "drv",
+      "caps": [
+        "motor"
+      ],
+      "spec": "DC motor or stepper driver with current regulation",
+      "manufacturer": "Adafruit",
+      "model": "DRV8833",
+      "variant": "Dual H-bridge breakout",
+      "family": "Motor driver",
+      "aliases": [
+        "DRV8833"
+      ],
+      "logicMv": null,
+      "supplyMv": null,
+      "currentMa": null,
+      "pins": [],
+      "interfaces": [],
+      "requires": [],
+      "libraries": [],
+      "mechanical": "Verify connector, motor supply and stall-current limits separately.",
+      "ecosystem": null,
+      "status": "sourced",
+      "refs": [
+        "drv"
+      ],
+      "observation": null
+    }
+  },
+  "plans": [
+    {
+      "id": "uno",
+      "title": "Pocket tally counter",
+      "domain": "Electronics",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "board",
+      "goal": "Count button presses over USB.",
+      "skill": "Digital input",
+      "source": "uno",
+      "steps": [
+        "Identify Arduino Uno R3 and verify its pin labels. Disconnect all power.",
+        "On a breadboard place a normally open switch across separate rows. Connect D2 and GND to opposite contacts. No external voltage.",
+        "Check for shorts with a mentor. Use only the USB-B data cable. Upload the sketch and open Serial Monitor at 115200.",
+        "Press and release slowly ten times. Compare the serial count to your manual tally."
+      ],
+      "code": "const int key = 2;\nunsigned long tally = 0;\nbool down = false;\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(key, INPUT_PULLUP);\n}\nvoid loop() {\n  bool now = digitalRead(key) == LOW;\n  if (now != down) {\n    delay(30);\n    if ((digitalRead(key) == LOW) == now) {\n      down = now;\n      if (down) Serial.println(++tally);\n    }\n  }\n}",
+      "risk": "No onboard Wi-Fi. If counts repeat, check separate contacts and bounce. No load current or external supply permitted.",
+      "bom": {
+        "uno": 1,
+        "button": 1,
+        "bread": 1,
+        "jumper": 2,
+        "usb": 1,
+        "pc": 1,
+        "ide": 1
+      },
+      "optional": {
+        "case": 1
+      },
+      "path": "GND → switch → D2 (pull-up) → USB serial",
+      "target": "Arduino AVR Boards • Uno",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "stage": "Foundation",
+      "mode": "Hardware",
+      "controller": "uno",
+      "tags": [
+        "button",
+        "tally",
+        "arduino",
+        "counter",
+        "uno",
+        "serial"
+      ],
+      "prerequisites": [
+        "Read a digital pin"
+      ],
+      "tests": [
+        "Ten slow presses must yield exactly ten increments."
+      ],
+      "outcomes": [
+        "Relate pull-up input transitions to debouncing."
+      ],
+      "alternatives": [
+        "esp"
+      ],
+      "libraries": [],
+      "pins": [
+        "D2",
+        "GND"
+      ],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "uno",
+        "button",
+        "examples"
+      ]
+    },
+    {
+      "id": "esp",
+      "title": "Wi-Fi tally counter",
+      "domain": "Electronics",
+      "level": 2,
+      "hours": 4,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Count button presses over USB and report nearby network count at startup.",
+      "skill": "Digital input",
+      "source": "esp",
+      "steps": [
+        "Identify ESP32-DevKitC V4 (WROOM-32E) and verify its pin labels. Disconnect all power.",
+        "On a breadboard place a normally open switch across separate rows. Connect IO18 and GND to opposite contacts. No external voltage.",
+        "Check for shorts with a mentor. Use only the Micro-B data cable. Upload the sketch and open Serial Monitor at 115200.",
+        "Confirm the scan returns a count or diagnose the radio. Press and release slowly ten times. Compare the serial count to your manual tally."
+      ],
+      "code": "#include <WiFi.h>\nconst int key = 18;\nunsigned long tally = 0;\nbool down = false;\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(key, INPUT_PULLUP);\n  WiFi.mode(WIFI_STA);\n  Serial.println(WiFi.scanNetworks());\n  WiFi.scanDelete();\n}\nvoid loop() {\n  bool now = digitalRead(key) == LOW;\n  if (now != down) {\n    delay(30);\n    if ((digitalRead(key) == LOW) == now) {\n      down = now;\n      if (down) Serial.println(++tally);\n    }\n  }\n}",
+      "risk": "Never apply 5 V to GPIO. A negative scan means failure. If counts repeat, check separate contacts and bounce. No load current or external supply permitted.",
+      "bom": {
+        "esp": 1,
+        "button": 1,
+        "bread": 1,
+        "lead": 2,
+        "micro": 1,
+        "pc": 1,
+        "ide": 1
+      },
+      "optional": {
+        "case": 1
+      },
+      "path": "GND → switch → IO18 (pull-up) → USB serial + Wi-Fi scan",
+      "target": "ESP32 Arduino core • ESP32 Dev Module",
+      "caps": [
+        "gpio",
+        "serial",
+        "wifi"
+      ],
+      "stage": "Undergraduate",
+      "mode": "Hardware",
+      "controller": "esp",
+      "tags": [
+        "button",
+        "counter",
+        "tally",
+        "esp32",
+        "wifi",
+        "wireless"
+      ],
+      "prerequisites": [
+        "Read a digital pin"
+      ],
+      "tests": [
+        "Distinguish a negative scan result from zero networks and count ten presses."
+      ],
+      "outcomes": [
+        "Separate local counting from an optional radio feature."
+      ],
+      "alternatives": [
+        "uno"
+      ],
+      "libraries": [
+        "WiFi.h"
+      ],
+      "pins": [
+        "IO18",
+        "GND"
+      ],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "esp",
+        "button",
+        "scan"
+      ]
+    },
+    {
+      "id": "adder",
+      "title": "One-bit adder",
+      "domain": "Digital logic",
+      "level": 0,
+      "hours": 1,
+      "team": 1,
+      "kind": "Experiment",
+      "image": "code",
+      "goal": "Verify sum and carry for two binary inputs.",
+      "skill": "Boolean logic",
+      "source": "logic",
+      "steps": [
+        "Draw XOR and AND paths for A and B.",
+        "Predict all four input pairs on paper.",
+        "Run the loop and compare both outputs for each pair. Record mismatches."
+      ],
+      "code": "for a in (0, 1):\n    for b in (0, 1):\n        print(a, b, a ^ b, a & b)",
+      "risk": "Check bit order before comparing outputs.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {
+        "paper": 1
+      },
+      "path": "A, B → XOR / AND → sum, carry",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "logic",
+        "gates",
+        "half",
+        "adder",
+        "binary"
+      ],
+      "prerequisites": [
+        "Binary notation"
+      ],
+      "tests": [
+        "Both inputs high gives sum zero and carry one."
+      ],
+      "outcomes": [
+        "Derive the XOR and AND truth tables."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "logic"
+      ]
+    },
+    {
+      "id": "rain",
+      "title": "Rooftop rain ledger",
+      "domain": "Sustainability",
+      "level": 2,
+      "hours": 6,
+      "team": 2,
+      "kind": "Mini-project",
+      "image": "forest",
+      "goal": "Estimate collectible water using local monthly rainfall.",
+      "skill": "Spreadsheets",
+      "source": "rain",
+      "steps": [
+        "Choose an area in m² from a plan. Cite a rainfall series in mm.",
+        "Pick an explicit loss factor and tabulate monthly litres.",
+        "Check zero rainfall and compare two loss assumptions."
+      ],
+      "code": "def litres(mm, area, efficiency):\n    assert mm >= 0 and area > 0 and 0 <= efficiency <= 1\n    return mm * area * efficiency",
+      "risk": "Estimate only. Keep water quality and roof access outside scope.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Rainfall × area × efficiency → litres",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Undergraduate",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "rainwater",
+        "harvesting",
+        "tank",
+        "environmental"
+      ],
+      "prerequisites": [
+        "Convert area and length units"
+      ],
+      "tests": [
+        "With zero rainfall the ideal collected volume is zero."
+      ],
+      "outcomes": [
+        "Distinguish catchment potential from storage capacity."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "rain"
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "Truss sketchbook",
+      "domain": "Civil design",
+      "level": 3,
+      "hours": 12,
+      "team": 2,
+      "kind": "Mini-project",
+      "image": "bridge",
+      "goal": "Compare two planar bridge geometries in simulation.",
+      "skill": "Statics",
+      "source": "truss",
+      "steps": [
+        "Sketch a triangular span with labelled supports.",
+        "Calculate reactions and solve two joint balances.",
+        "Change the height and compare member forces and residuals."
+      ],
+      "code": "def residual(forces):\n    return [sum(axis) for axis in zip(*forces)]",
+      "risk": "A zero residual alone cannot certify a structure. Use simulation only.",
+      "bom": {
+        "paper": 2,
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Supports → reactions → joint balance",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Undergraduate",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "truss",
+        "forces",
+        "structure",
+        "bridge",
+        "statics"
+      ],
+      "prerequisites": [
+        "Force decomposition"
+      ],
+      "tests": [
+        "A symmetric centred load gives equal support reactions for a symmetric span."
+      ],
+      "outcomes": [
+        "Check vertical and horizontal equilibrium."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "truss"
+      ]
+    },
+    {
+      "id": "log",
+      "title": "Sensor log audit",
+      "domain": "Software",
+      "level": 1,
+      "hours": 3,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Find missing records and outliers in a timestamped CSV.",
+      "skill": "Python",
+      "source": "stats",
+      "steps": [
+        "Choose a non-private file and identify units.",
+        "Parse timestamps and flag gaps. Summarise the numeric column.",
+        "Test empty files, duplicates and an outlier against hand calculations."
+      ],
+      "code": "from statistics import median\ndef centre(values):\n    return median(values) if values else None",
+      "risk": "A missing value is different from zero.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "CSV → validation → median",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "csv",
+        "sensor",
+        "data",
+        "quality",
+        "time",
+        "series"
+      ],
+      "prerequisites": [
+        "Read CSV rows"
+      ],
+      "tests": [
+        "A single skipped timestamp must produce a gap flag."
+      ],
+      "outcomes": [
+        "Distinguish an outlier from a missing point."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "statistics"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stats"
+      ]
+    },
+    {
+      "id": "iris",
+      "title": "Classifier field notes",
+      "domain": "Machine learning",
+      "level": 5,
+      "hours": 24,
+      "team": 2,
+      "kind": "Research",
+      "image": "forest",
+      "goal": "Compare nearest-neighbour decisions across feature scales.",
+      "skill": "Statistics",
+      "source": "iris",
+      "steps": [
+        "Record a hypothesis, features and split seed on the Iris dataset.",
+        "Use a training-only scaler in a pipeline. Compare k values in validation.",
+        "Evaluate once on held-out data and explain a misclassification."
+      ],
+      "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nmodel = make_pipeline(StandardScaler(), KNeighborsClassifier(5))",
+      "risk": "Install scikit-learn. Fitting the scaler before splitting leaks information.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Features → scaling → kNN → held-out score",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Final year",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "classifier",
+        "nearest",
+        "neighbour",
+        "machine",
+        "learning"
+      ],
+      "prerequisites": [
+        "Split data before fitting"
+      ],
+      "tests": [
+        "Check that validation and test rows never enter scaler.fit."
+      ],
+      "outcomes": [
+        "Compare scaling effects on neighbour distances."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "scikit-learn"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "iris"
+      ]
+    },
+    {
+      "id": "spectrum",
+      "title": "Absorbance study",
+      "domain": "Applied science",
+      "level": 4,
+      "hours": 18,
+      "team": 3,
+      "kind": "Capstone",
+      "image": "code",
+      "goal": "Assess linearity from instructor-supplied spectroscopy data.",
+      "skill": "Regression",
+      "source": "lab",
+      "steps": [
+        "Document the source, units and calibration range. Work only with approved data.",
+        "Fit a line and plot residuals by concentration.",
+        "Report uncertainty and identify where linearity breaks down."
+      ],
+      "code": "from statistics import linear_regression\n# Supply paired measurements\nslope, intercept = linear_regression(concentration, absorbance)",
+      "risk": "Analysis only. Refer chemical work to a supervised laboratory.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Approved table → fit → residual plot",
+      "target": "Python 3",
+      "caps": [],
+      "stage": "Final year",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "regression",
+        "absorbance",
+        "spectroscopy"
+      ],
+      "prerequisites": [
+        "Interpret a scatter plot"
+      ],
+      "tests": [
+        "A perfectly linear synthetic pair series should give zero residuals within rounding."
+      ],
+      "outcomes": [
+        "Explain the limits of calibration."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "statistics"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "lab"
+      ]
+    },
+    {
+      "id": "range",
+      "title": "Ultrasonic range notebook",
+      "domain": "Instrumentation",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Experiment",
+      "image": "board",
+      "goal": "Compare HC-SR04 echo durations at two marked distances.",
+      "skill": "Digital input",
+      "source": "sonar",
+      "steps": [
+        "Unplug all power. Verify an Uno R3 and the four labelled pins on a 5 V HC-SR04. Reject uncertain modules.",
+        "Mount the module in four separate breadboard rows. With power off match VCC to Uno 5V, GND to GND, Trig to D7 and Echo to D8.",
+        "Have a mentor check the connections. Use USB-B only. Load the sketch and open Serial Monitor at 115200.",
+        "Face a flat card at two marked distances within the specified range. Compare repeated valid echoes. Record timeouts separately."
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(7, OUTPUT);\n  pinMode(8, INPUT);\n  digitalWrite(7, LOW);\n}\nvoid loop() {\n  digitalWrite(7, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(7, LOW);\n  unsigned long us = pulseIn(8, HIGH, 30000UL);\n  if (us) Serial.println(us);\n  else Serial.println(\"timeout\");\n  delay(100);\n}",
+      "risk": "5 V echo. No direct ESP32 input. Disconnect before changes. Stop on ambiguous markings or unstable readings.",
+      "bom": {
+        "uno": 1,
+        "ultrasonic": 1,
+        "bread": 1,
+        "jumper": 4,
+        "usb": 1,
+        "pc": 1,
+        "ide": 1
+      },
+      "optional": {},
+      "path": "Uno D7 trigger → HC-SR04 → D8 echo → serial microseconds",
+      "target": "Arduino AVR Boards • Uno",
+      "caps": [
+        "gpio",
+        "serial"
+      ],
+      "stage": "Foundation",
+      "mode": "Hardware",
+      "controller": "uno",
+      "tags": [
+        "arduino",
+        "uno",
+        "ultrasonic",
+        "sonar",
+        "distance",
+        "sensor",
+        "hcsr04",
+        "range",
+        "echo"
+      ],
+      "prerequisites": [
+        "Digital input"
+      ],
+      "tests": [
+        "At the farther mark median echo time should rise. A timeout is missing data, never zero distance."
+      ],
+      "outcomes": [
+        "Interpret a timed echo and separate missing data from physical distance."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [
+        "D7",
+        "D8",
+        "5V",
+        "GND"
+      ],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "sonar",
+        "echo",
+        "uno",
+        "pulse",
+        "breadboard"
+      ]
+    },
+    {
+      "id": "wifi",
+      "title": "Wi-Fi scan health check",
+      "domain": "IoT",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Experiment",
+      "image": "board",
+      "goal": "Check if the native ESP32 radio can complete a local Wi-Fi scan.",
+      "skill": "Serial monitor",
+      "source": "scan",
+      "steps": [
+        "Use a permitted lab network environment. Confirm ESP32-DevKitC V4 WROOM-32E and remove all add-ons while unplugged.",
+        "Use Micro-B data only, choose ESP32 Dev Module and install the matching core. Upload and observe serial output at 115200.",
+        "Reset once. Compare counts without saving network identifiers. A negative result signals a failed scan."
+      ],
+      "code": "#include <WiFi.h>\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n  int count = WiFi.scanNetworks();\n  Serial.println(count);\n  WiFi.scanDelete();\n}\nvoid loop() { delay(1000); }",
+      "risk": "Authorised environment only. The sketch does not connect to networks or save identifiers.",
+      "bom": {
+        "esp": 1,
+        "pc": 1,
+        "micro": 1,
+        "ide": 1
+      },
+      "optional": {},
+      "path": "Onboard radio → scan status → serial count",
+      "target": "ESP32 Arduino core • ESP32 Dev Module",
+      "caps": [
+        "serial",
+        "wifi"
+      ],
+      "stage": "Foundation",
+      "mode": "Hardware",
+      "controller": "esp",
+      "tags": [
+        "wifi",
+        "esp32",
+        "wireless",
+        "scan",
+        "native",
+        "iot",
+        "networks",
+        "radio"
+      ],
+      "prerequisites": [
+        "Serial monitor"
+      ],
+      "tests": [
+        "A completed scan yields a nonnegative count. Zero does not prove a broken radio."
+      ],
+      "outcomes": [
+        "Differentiate scan errors, empty results and internet access."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "WiFi.h"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "esp",
+        "scan"
+      ]
+    },
+    {
+      "id": "heartbeat",
+      "title": "Board heartbeat",
+      "domain": "Embedded systems",
+      "level": 0,
+      "hours": 1,
+      "team": 1,
+      "kind": "Experiment",
+      "image": "board",
+      "goal": "Measure an on-board LED period without external wiring.",
+      "skill": "Serial timing",
+      "source": "blink",
+      "steps": [
+        "Unplug all power. Confirm Uno R3 and remove shields. Find the LED labelled L.",
+        "Use only USB-B, select Uno and upload. Time ten complete on/off cycles.",
+        "Change both waits to 500 ms and compare the elapsed time for the same count."
+      ],
+      "code": "void setup() { pinMode(LED_BUILTIN, OUTPUT); }\nvoid loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(1000);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(1000);\n}",
+      "risk": "Only the built-in LED. Keep headers clear and stop if the board differs.",
+      "bom": {
+        "uno": 1,
+        "pc": 1,
+        "usb": 1,
+        "ide": 1
+      },
+      "optional": {},
+      "path": "Uno clock → built-in LED → observed period",
+      "target": "Arduino AVR Boards • Uno",
+      "caps": [
+        "gpio"
+      ],
+      "stage": "Foundation",
+      "mode": "Hardware",
+      "controller": "uno",
+      "tags": [
+        "blink",
+        "led",
+        "arduino",
+        "uno",
+        "timer"
+      ],
+      "prerequisites": [
+        "Serial timing"
+      ],
+      "tests": [
+        "Ten cycles should take approximately 20 seconds initially and 10 seconds after editing."
+      ],
+      "outcomes": [
+        "Convert delay to cycle period."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [
+        "LED_BUILTIN"
+      ],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "uno",
+        "blink"
+      ]
+    },
+    {
+      "id": "pwm",
+      "title": "PWM average explorer",
+      "domain": "Embedded systems",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Relate duty to an ideal time average.",
+      "skill": "Python",
+      "source": "pwm",
+      "steps": [
+        "Create a 3.3 V square wave model with duty in per cent.",
+        "Sweep 0, 25, 50 and 100 per cent. Plot voltage against duty.",
+        "Check both endpoints and the half-duty point."
+      ],
+      "code": "print([3300*d/100 for d in (0,25,50,100)])",
+      "risk": "No load or ripple model.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → PWM average explorer → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "pwm",
+        "average",
+        "explorer",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[0.0, 825.0, 1650.0, 3300.0]"
+      ],
+      "outcomes": [
+        "Relate duty to an ideal time average."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "pwm"
+      ]
+    },
+    {
+      "id": "divide",
+      "title": "Virtual resistor ladder",
+      "domain": "Instrumentation",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Estimate the effect of resistor ratio on an unloaded input.",
+      "skill": "Python",
+      "source": "divider",
+      "steps": [
+        "Define a 5 V source and a fixed upper 1 kΩ resistor.",
+        "Sweep the lower resistance. Compare predicted output to half scale.",
+        "Swap the two resistor values and inspect the change."
+      ],
+      "code": "print([round(5*r/(1000+r),2) for r in (500,1000,2000)])",
+      "risk": "Do not infer safe ADC levels from this unloaded approximation.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Virtual resistor ladder → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "virtual",
+        "resistor",
+        "ladder",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[1.67, 2.5, 3.33]"
+      ],
+      "outcomes": [
+        "Estimate the effect of resistor ratio on an unloaded input."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "divider"
+      ]
+    },
+    {
+      "id": "full",
+      "title": "Carry propagation",
+      "domain": "Digital logic",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Enumerate every full-adder input and reconstruct the sum.",
+      "skill": "Python",
+      "source": "itertools",
+      "steps": [
+        "List two operands and the incoming carry as three bits.",
+        "Use a Cartesian product and separate the low and high bits.",
+        "Compare the reconstructed integer to the arithmetic sum in every row."
+      ],
+      "code": "from itertools import product\nrows=list(product((0,1),repeat=3))\nprint(len(rows),all(sum(r)==2*(sum(r)//2)+(sum(r)%2) for r in rows))",
+      "risk": "Functional truth table only. No gate delays.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Carry propagation → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "carry",
+        "propagation",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n8 True"
+      ],
+      "outcomes": [
+        "Enumerate every full-adder input and reconstruct the sum."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "itertools"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "itertools"
+      ]
+    },
+    {
+      "id": "fifo",
+      "title": "Telemetry queue",
+      "domain": "IoT",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Explore data loss in a bounded offline queue.",
+      "skill": "Python",
+      "source": "collections",
+      "steps": [
+        "Choose a three-sample capacity for simulated packets.",
+        "Append numbered packets during a simulated connection failure.",
+        "Identify missing IDs when the queue drains."
+      ],
+      "code": "from collections import deque\nq=deque(maxlen=3)\nfor seq in range(7): q.append(seq)\nprint(list(q))",
+      "risk": "Local simulation. No message delivery guarantees.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Telemetry queue → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "telemetry",
+        "queue",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[4, 5, 6]"
+      ],
+      "outcomes": [
+        "Explore data loss in a bounded offline queue."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "collections"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "collections"
+      ]
+    },
+    {
+      "id": "heartbeat-gap",
+      "title": "Missing packet monitor",
+      "domain": "IoT",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Flag a gap in a sequence of simulated heartbeats.",
+      "skill": "Python",
+      "source": "itertools",
+      "steps": [
+        "Write timestamps in ascending seconds with a missing heartbeat.",
+        "Subtract adjacent samples and flag spans above three seconds.",
+        "Add a late packet. Explain why clock order matters."
+      ],
+      "code": "from itertools import pairwise\nprint([(a,b) for a,b in pairwise([0,2,4,10,12]) if b-a>3])",
+      "risk": "Requires Python 3.10+. No device health diagnosis.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Missing packet monitor → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "missing",
+        "packet",
+        "monitor",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[(4, 10)]"
+      ],
+      "outcomes": [
+        "Flag a gap in a sequence of simulated heartbeats."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "itertools"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "itertools"
+      ]
+    },
+    {
+      "id": "rover",
+      "title": "Grid rover route",
+      "domain": "Robotics",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Integrate a route and compare displacement with travel distance.",
+      "skill": "Python",
+      "source": "math",
+      "steps": [
+        "Set origin and write movement vectors in grid units.",
+        "Accumulate x and y. Sum the lengths of individual segments.",
+        "Compare a triangular path with its direct return."
+      ],
+      "code": "from math import hypot\nmoves=[(3,0),(0,4)]\nprint(hypot(*map(sum,zip(*moves))),sum(hypot(*m) for m in moves))",
+      "risk": "No physical robot, clearance or collision model.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Grid rover route → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "grid",
+        "rover",
+        "route",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n5.0 7.0"
+      ],
+      "outcomes": [
+        "Integrate a route and compare displacement with travel distance."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "math"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "math"
+      ]
+    },
+    {
+      "id": "motor-balance",
+      "title": "Differential drive estimate",
+      "domain": "Robotics",
+      "level": 2,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Predict straight motion and heading change from wheel speeds.",
+      "skill": "Python",
+      "source": "math",
+      "steps": [
+        "Use a virtual axle width of 0.2 m and m/s wheel speeds.",
+        "Compute centre velocity and yaw rate in radians per second.",
+        "Compare equal wheel speeds with a turn and an in-place rotation."
+      ],
+      "code": "for l,r in [(1,1),(0,1),(-1,1)]: print((l+r)/2,(r-l)/0.2)",
+      "risk": "Assumes rolling without slip. Never use as a motor controller.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Differential drive estimate → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "differential",
+        "drive",
+        "estimate",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n1.0 0.0\n0.5 5.0\n0.0 10.0"
+      ],
+      "outcomes": [
+        "Predict straight motion and heading change from wheel speeds."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "math"
+      ]
+    },
+    {
+      "id": "hysteresis",
+      "title": "Two-threshold controller",
+      "domain": "Automation",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Reduce toggling in a virtual thermostat.",
+      "skill": "Python",
+      "source": "stdtypes",
+      "steps": [
+        "Set lower and upper thresholds of 19 and 22 degrees Celsius.",
+        "Hold the prior state between thresholds.",
+        "Count changes on an oscillating series. Verify exact threshold behaviour."
+      ],
+      "code": "state=False\nout=[]\nfor t in (18,20,21,22,20,19):\n    state=t<=19 or (state and t<22)\n    out.append(int(state))\nprint(out)",
+      "risk": "Synthetic data only. No heater or output hardware.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Two-threshold controller → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "two-threshold",
+        "controller",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[1, 1, 1, 0, 0, 1]"
+      ],
+      "outcomes": [
+        "Reduce toggling in a virtual thermostat."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stdtypes"
+      ]
+    },
+    {
+      "id": "debounce",
+      "title": "Switch noise replay",
+      "domain": "Automation",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Separate stable input runs from bouncing contacts.",
+      "skill": "Python",
+      "source": "itertools",
+      "steps": [
+        "Represent a sampled switch as binary states.",
+        "Group adjacent samples. Keep runs of at least three.",
+        "Insert a short glitch and check it is removed."
+      ],
+      "code": "from itertools import groupby\nprint([v for v,g in groupby(\"00010111000\") if len(list(g))>=3])",
+      "risk": "Filters samples offline. Timing must be measured on hardware.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Switch noise replay → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "switch",
+        "noise",
+        "replay",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n['0', '1', '0']"
+      ],
+      "outcomes": [
+        "Separate stable input runs from bouncing contacts."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "itertools"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "itertools"
+      ]
+    },
+    {
+      "id": "histogram",
+      "title": "Image intensity histogram",
+      "domain": "Computer vision",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Compare grayscale frequencies for two synthetic scenes.",
+      "skill": "Python",
+      "source": "collections",
+      "steps": [
+        "Draw a 2×3 image using integers from 0 to 255.",
+        "Flatten the grid and count each grey level.",
+        "Verify frequency totals match the number of pixels."
+      ],
+      "code": "from collections import Counter\nprint(sorted(Counter([0,128,255,128,0,0]).items()))",
+      "risk": "No photographs or identity inference.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Image intensity histogram → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "image",
+        "intensity",
+        "histogram",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[(0, 3), (128, 2), (255, 1)]"
+      ],
+      "outcomes": [
+        "Compare grayscale frequencies for two synthetic scenes."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "collections"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "collections"
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "Foreground mask",
+      "domain": "Computer vision",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Measure how a threshold changes foreground area.",
+      "skill": "Python",
+      "source": "stdtypes",
+      "steps": [
+        "Prepare six synthetic luminance values including the boundary.",
+        "Compare greater-than and greater-than-or-equal masks.",
+        "Count pixels at three thresholds and check monotonicity."
+      ],
+      "code": "print([sum(x>=t for x in (0,80,100,128,200,255)) for t in (80,128,210)])",
+      "risk": "A binary mask is not object recognition.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Foreground mask → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "foreground",
+        "mask",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[5, 3, 1]"
+      ],
+      "outcomes": [
+        "Measure how a threshold changes foreground area."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stdtypes"
+      ]
+    },
+    {
+      "id": "overlap",
+      "title": "Box overlap score",
+      "domain": "Computer vision",
+      "level": 2,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Measure intersection over union for two rectangles.",
+      "skill": "Python",
+      "source": "math",
+      "steps": [
+        "Draw unit-height bars of width three offset by one.",
+        "Calculate the common area and subtract it once from the total.",
+        "Check identical boxes and non-overlapping boxes."
+      ],
+      "code": "print([max(0,3-d)/(6-max(0,3-d)) for d in (0,1,3)])",
+      "risk": "One-dimensional offsets and positive areas only.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Box overlap score → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "box",
+        "overlap",
+        "score",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[1.0, 0.5, 0.0]"
+      ],
+      "outcomes": [
+        "Measure intersection over union for two rectangles."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "math"
+      ]
+    },
+    {
+      "id": "confusion",
+      "title": "Classifier audit",
+      "domain": "Machine learning",
+      "level": 2,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Explain why recall can be low despite precise predictions.",
+      "skill": "Python",
+      "source": "collections",
+      "steps": [
+        "Enter six known labels and six predicted labels.",
+        "Count true positive, false positive and missed positives.",
+        "Check denominators manually. Add a prediction that abstains."
+      ],
+      "code": "from collections import Counter\nc=Counter(zip(\"111100\",\"110010\"))\nt=c[\"1\",\"1\"]\nprint(round(t/(t+c[\"0\",\"1\"]),2),t/(t+c[\"1\",\"0\"]))",
+      "risk": "Synthetic labels. These are not Lens evaluation results.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Classifier audit → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "classifier",
+        "audit",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n0.67 0.5"
+      ],
+      "outcomes": [
+        "Explain why recall can be low despite precise predictions."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "collections"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "collections"
+      ]
+    },
+    {
+      "id": "outlier",
+      "title": "Robust measurement summary",
+      "domain": "Data science",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Compare mean and median sensitivity to an outlier.",
+      "skill": "Python",
+      "source": "stats",
+      "steps": [
+        "Prepare a short list of synthetic measurements.",
+        "Inject one extreme value. Calculate both location estimates.",
+        "Remove that value, compare and explain both changes."
+      ],
+      "code": "from statistics import mean,median\ns=[9,10,10,11,100]\nprint(mean(s),median(s))",
+      "risk": "Do not discard actual observations automatically.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Robust measurement summary → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "robust",
+        "measurement",
+        "summary",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n28 10"
+      ],
+      "outcomes": [
+        "Compare mean and median sensitivity to an outlier."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "statistics"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stats"
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "Temperature trend notebook",
+      "domain": "Environmental monitoring",
+      "level": 2,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Estimate a linear trend in a simulated temperature series.",
+      "skill": "Python",
+      "source": "stats",
+      "steps": [
+        "Enter evenly spaced times in hours and temperatures in Celsius.",
+        "Fit slope and intercept. Plot deviations from the fitted line.",
+        "Add noise and compare the estimated slope."
+      ],
+      "code": "from statistics import linear_regression\ns,b=linear_regression([0,1,2,3],[20,22,24,26])\nprint(s,b)",
+      "risk": "Python 3.10+. No forecasting or climate claims.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Temperature trend notebook → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "temperature",
+        "trend",
+        "notebook",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n2.0 20.0"
+      ],
+      "outcomes": [
+        "Estimate a linear trend in a simulated temperature series."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "statistics"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stats"
+      ]
+    },
+    {
+      "id": "rain-window",
+      "title": "Rolling rain totals",
+      "domain": "Environmental monitoring",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Compute a sliding three-day rainfall total.",
+      "skill": "Python",
+      "source": "stdtypes",
+      "steps": [
+        "Use daily incremental amounts in millimetres.",
+        "Sum each complete three-day window.",
+        "Check the peak window and compare to the whole-series total."
+      ],
+      "code": "rain=[1,2,0,7,1]\nprint([sum(rain[i:i+3]) for i in range(len(rain)-2)])",
+      "risk": "Assumes no missing days. No flood prediction.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Rolling rain totals → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "rolling",
+        "rain",
+        "totals",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[3, 9, 8]"
+      ],
+      "outcomes": [
+        "Compute a sliding three-day rainfall total."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stdtypes"
+      ]
+    },
+    {
+      "id": "bits",
+      "title": "Binary place values",
+      "domain": "Educational computing",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Encode and decode unsigned eight-bit numbers.",
+      "skill": "Python",
+      "source": "stdtypes",
+      "steps": [
+        "Select zero, one, 42 and the largest unsigned byte.",
+        "Build an eight-character bit string for each value.",
+        "Reconstruct the original numbers and reject overflow."
+      ],
+      "code": "print([format(n,\"08b\") for n in (0,1,42,255) if 0<=n<256])",
+      "risk": "Unsigned model only.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Binary place values → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "binary",
+        "place",
+        "values",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n['00000000', '00000001', '00101010', '11111111']"
+      ],
+      "outcomes": [
+        "Encode and decode unsigned eight-bit numbers."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stdtypes"
+      ]
+    },
+    {
+      "id": "adc",
+      "title": "ADC code map",
+      "domain": "Instrumentation",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Explore the quantisation of a ten-bit reading.",
+      "skill": "Python",
+      "source": "stdtypes",
+      "steps": [
+        "Use an ideal scale of 3300 mV with codes from 0 to 1023.",
+        "Convert boundary and centre codes to estimates.",
+        "Compare rounding at adjacent centre codes."
+      ],
+      "code": "print([round(3300*x/1023) for x in (0,511,512,1023)])",
+      "risk": "Endpoint interpolation only. No ADC input protection model.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → ADC code map → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "adc",
+        "code",
+        "map",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n[0, 1648, 1652, 3300]"
+      ],
+      "outcomes": [
+        "Explore the quantisation of a ten-bit reading."
+      ],
+      "alternatives": [],
+      "libraries": [],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "stdtypes"
+      ]
+    },
+    {
+      "id": "csv-clean",
+      "title": "Logbook field validation",
+      "domain": "Data engineering",
+      "level": 1,
+      "hours": 2,
+      "team": 1,
+      "kind": "Mini-project",
+      "image": "code",
+      "goal": "Detect incomplete rows before analysing measurements.",
+      "skill": "Python",
+      "source": "csv",
+      "steps": [
+        "Use an in-memory two-column CSV with one blank reading.",
+        "Parse fields and collect IDs with valid numeric values.",
+        "Check zero is retained while the blank is rejected."
+      ],
+      "code": "import csv\nprint([row[0] for row in csv.reader([\"A,3\",\"B,\",\"C,0\"]) if row[1].isdigit()])",
+      "risk": "Example accepts unsigned integers only. No external files.",
+      "bom": {
+        "pc": 1,
+        "python": 1
+      },
+      "optional": {},
+      "path": "Local sample → Logbook field validation → compare with expected output",
+      "target": "Python 3.10+ · standard library",
+      "caps": [],
+      "stage": "Foundation",
+      "mode": "Software",
+      "controller": null,
+      "tags": [
+        "logbook",
+        "field",
+        "validation",
+        "python"
+      ],
+      "prerequisites": [
+        "Python sequences and arithmetic"
+      ],
+      "tests": [
+        "Expected output\n['A', 'C']"
+      ],
+      "outcomes": [
+        "Detect incomplete rows before analysing measurements."
+      ],
+      "alternatives": [],
+      "libraries": [
+        "csv"
+      ],
+      "pins": [],
+      "internet": false,
+      "status": "sourced",
+      "refs": [
+        "csv"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "esp",
+      "to": "uno",
+      "scope": "esp",
+      "outcome": "changes",
+      "reason": "Counting alone can move to D2, AVR, USB-B and male jumpers. Confirm loss of Wi-Fi.",
+      "source": "uno"
+    },
+    {
+      "from": "uno",
+      "to": "esp",
+      "scope": "uno",
+      "outcome": "changes",
+      "reason": "Choose the ESP32 sketch, IO18, Micro-B and female leads. Restrict GPIO to 3.3 V.",
+      "source": "esp"
+    },
+    {
+      "from": "esp",
+      "to": "uno",
+      "scope": "wifi",
+      "outcome": "incompatible",
+      "reason": "Uno R3 has no built-in Wi-Fi. This project requires the native scan.",
+      "source": "uno"
+    },
+    {
+      "from": "uno",
+      "to": "esp",
+      "scope": "range",
+      "outcome": "incompatible",
+      "reason": "The specified module returns a 5 V echo. This wiring must not be used on ESP32 GPIO.",
+      "source": "sonar"
+    },
+    {
+      "from": "ultrasonic",
+      "to": "us100",
+      "scope": "range",
+      "outcome": "partial",
+      "reason": "Selectable pulse and serial modes require verifying jumper position, voltage and pin order.",
+      "source": "sonar"
+    },
+    {
+      "from": "ultrasonic",
+      "to": "tof",
+      "scope": "range",
+      "outcome": "incompatible",
+      "reason": "An optical I²C distance read cannot provide ultrasonic echo pulses.",
+      "source": "vl"
+    },
+    {
+      "from": "uno",
+      "to": "uno4",
+      "scope": "uno",
+      "outcome": "partial",
+      "reason": "The main MCU changes to Renesas. Rebuild and verify the core, pin mapping and timing.",
+      "source": "uno4"
+    },
+    {
+      "from": "uno",
+      "to": "uno4wifi",
+      "scope": "uno",
+      "outcome": "partial",
+      "reason": "A secondary radio does not make this an AVR board. Review USB connector and core.",
+      "source": "uno4wifi"
+    },
+    {
+      "from": "esp",
+      "to": "uno4wifi",
+      "scope": "wifi",
+      "outcome": "partial",
+      "reason": "On-board Wi-Fi exists, but the host MCU and network library differ. Review a separate port.",
+      "source": "uno4wifi"
+    },
+    {
+      "from": "esp",
+      "to": "esp32s3",
+      "scope": "esp",
+      "outcome": "unknown",
+      "reason": "Confirm module package, memory configuration, port and exposed pin assignments first.",
+      "source": "esp32s3"
+    },
+    {
+      "from": "esp",
+      "to": "esp32c3",
+      "scope": "esp",
+      "outcome": "unknown",
+      "reason": "Review GPIO availability, boot strapping and target package for this C3 board.",
+      "source": "esp32c3"
+    },
+    {
+      "from": "esp",
+      "to": "pico",
+      "scope": "wifi",
+      "outcome": "incompatible",
+      "reason": "The base Pico has no radio.",
+      "source": "pico"
+    },
+    {
+      "from": "esp",
+      "to": "picow",
+      "scope": "wifi",
+      "outcome": "partial",
+      "reason": "Wireless hardware is present. RP2040 needs a different SDK and scanning code.",
+      "source": "pico"
+    },
+    {
+      "from": "usb",
+      "to": "micro",
+      "scope": "uno",
+      "outcome": "incompatible",
+      "reason": "The Micro-B plug cannot mate with the Uno R3 Type B jack.",
+      "source": "uno"
+    },
+    {
+      "from": "micro",
+      "to": "usb",
+      "scope": "esp",
+      "outcome": "incompatible",
+      "reason": "The DevKitC programming port takes Micro-B.",
+      "source": "esp"
+    },
+    {
+      "from": "jumper",
+      "to": "lead",
+      "scope": "uno",
+      "outcome": "incompatible",
+      "reason": "Both sockets need male ends for this direct breadboard path.",
+      "source": "breadboard"
+    },
+    {
+      "from": "lead",
+      "to": "jumper",
+      "scope": "esp",
+      "outcome": "incompatible",
+      "reason": "A male jumper cannot fit over the specified exposed board pin.",
+      "source": "esp"
+    },
+    {
+      "from": "bme280",
+      "to": "bmp280",
+      "scope": "humidity",
+      "outcome": "incompatible",
+      "reason": "Pressure and temperature do not substitute for a humidity channel.",
+      "source": "bmp"
+    },
+    {
+      "from": "dht11",
+      "to": "dht22",
+      "scope": "humidity",
+      "outcome": "changes",
+      "reason": "Select the new sensor type in code and review polling cadence and limits.",
+      "source": "dht"
+    },
+    {
+      "from": "oled32spi",
+      "to": "oled32i2c",
+      "scope": "display",
+      "outcome": "changes",
+      "reason": "Pixel counts match but SPI and I²C require different connections and driver setup.",
+      "source": "oled"
+    },
+    {
+      "from": "lcd16",
+      "to": "lcd20",
+      "scope": "display",
+      "outcome": "changes",
+      "reason": "Recheck enclosure cut-out and row addressing before expanding the layout.",
+      "source": "lcd"
+    },
+    {
+      "from": "cam3",
+      "to": "cam3wide",
+      "scope": "framing",
+      "outcome": "changes",
+      "reason": "A wider field of view changes pixel geometry. Recalibrate before comparing regions.",
+      "source": "camera"
+    },
+    {
+      "from": "cam3",
+      "to": "cam3ir",
+      "scope": "framing",
+      "outcome": "partial",
+      "reason": "Infrared sensitivity changes observed colours. Recheck colour thresholds under the intended light.",
+      "source": "camera"
+    },
+    {
+      "from": "pico",
+      "to": "picoh",
+      "scope": "headers",
+      "outcome": "changes",
+      "reason": "RP2040 remains the same. Prefitted pins alter stack height and mounting.",
+      "source": "pico"
+    },
+    {
+      "from": "uno",
+      "to": "unosmd",
+      "scope": "heartbeat",
+      "outcome": "unknown",
+      "reason": "Check the assembled board revision and selected core before relying on the LED mapping.",
+      "source": "unosmd"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "detect",
+      "symptom": "Board missing in the IDE",
+      "question": "Does the system list a port when you attach the bare board using a known data cable?",
+      "yes": "Compare the listed port with the IDE selection. Reopen the port menu.",
+      "no": "Disconnect. Check the connector and try a known data cable directly on the host.",
+      "source": "detect",
+      "tags": [
+        "usb",
+        "port",
+        "cable",
+        "board"
+      ]
+    },
+    {
+      "id": "compile",
+      "symptom": "Sketch does not compile",
+      "question": "Does the first compiler message report a missing header?",
+      "yes": "Check the required library and board core before installing anything.",
+      "no": "Verify the selected board and locate the earliest failing source line.",
+      "source": "compile",
+      "tags": [
+        "compilation",
+        "sketch",
+        "error"
+      ]
+    },
+    {
+      "id": "board",
+      "symptom": "Wrong board selected",
+      "question": "Does the printed model exactly match the board package and target?",
+      "yes": "Compare the selected processor option with the documented variant.",
+      "no": "Cancel upload. Select the correct package after verifying the silkscreen.",
+      "source": "upload",
+      "tags": [
+        "target",
+        "package",
+        "chip"
+      ]
+    },
+    {
+      "id": "port",
+      "symptom": "Serial port busy",
+      "question": "Are other monitor windows or serial applications using this port?",
+      "yes": "Close only your other serial sessions, then reopen one monitor.",
+      "no": "Confirm which port belongs to this board. Check operating system access settings.",
+      "source": "upload",
+      "tags": [
+        "serial",
+        "monitor",
+        "busy"
+      ]
+    },
+    {
+      "id": "echo",
+      "symptom": "Ultrasonic readings missing",
+      "question": "Is the reading a timeout?",
+      "yes": "Disconnect USB. Recheck D7 Trig and D8 Echo against the named pins.",
+      "no": "Check microsecond units and compare repeated readings facing one flat target.",
+      "source": "pulse",
+      "tags": [
+        "sonar",
+        "sensor",
+        "ultrasonic",
+        "hcsr04"
+      ]
+    },
+    {
+      "id": "led",
+      "symptom": "Built-in LED seems stuck",
+      "question": "Did the upload finish for the selected Uno R3?",
+      "yes": "Locate the L indicator. Time a full cycle and verify both delays.",
+      "no": "Read the first upload error before trying again. Confirm board and port.",
+      "source": "blink",
+      "tags": [
+        "led",
+        "heartbeat",
+        "blink"
+      ]
+    },
+    {
+      "id": "library",
+      "symptom": "WiFi.h unavailable",
+      "question": "Is the target the exact supported ESP32 board?",
+      "yes": "Confirm that the ESP32 Arduino core is installed and selected.",
+      "no": "Stop. A library alone cannot give an Uno R3 an onboard radio.",
+      "source": "scan",
+      "tags": [
+        "wifi",
+        "header",
+        "library",
+        "missing"
+      ]
+    },
+    {
+      "id": "pins",
+      "symptom": "Counter misses button presses",
+      "question": "With all power removed, do two independent switch contacts reach the specified pin and ground?",
+      "yes": "Check that INPUT_PULLUP and the selected target pin agree with the active revision.",
+      "no": "Use the part drawing to identify separate contacts. Ask for review before reconnecting.",
+      "source": "button",
+      "tags": [
+        "button",
+        "wiring",
+        "switch",
+        "pin"
+      ]
+    },
+    {
+      "id": "python",
+      "symptom": "Python module unavailable",
+      "question": "Does the selected Python environment include every required package?",
+      "yes": "Compare interpreter paths and check for a local file shadowing the module.",
+      "no": "Use the documented interpreter and ask the instructor to provision missing packages.",
+      "source": "stats",
+      "tags": [
+        "python",
+        "import",
+        "dependency",
+        "prerequisite"
+      ]
+    },
+    {
+      "id": "variant",
+      "symptom": "Part differs from the bill of materials",
+      "question": "Can you confirm the exact variant and operating levels from its documentation?",
+      "yes": "Compare the signal direction, logic level and port with the plan before requesting a substitution.",
+      "no": "Keep it disconnected. Record the unknown model and ask for a datasheet or instructor review.",
+      "source": "sonar",
+      "tags": [
+        "compatibility",
+        "voltage",
+        "model",
+        "variant"
+      ]
+    },
+    {
+      "id": "radio",
+      "symptom": "Empty Wi-Fi scan",
+      "question": "Did scanNetworks return a negative number?",
+      "yes": "Record the error. Verify the ESP32 target and station mode without connecting to a network.",
+      "no": "Zero can be a valid empty result. Compare in a permitted lab with a known access point.",
+      "source": "scan",
+      "tags": [
+        "wireless",
+        "radio",
+        "error"
+      ]
+    },
+    {
+      "id": "bounce",
+      "symptom": "Extra counts appear",
+      "question": "Do slow, separate presses still trigger multiple increments?",
+      "yes": "Disconnect. Inspect loose contacts and shared breadboard rows with a mentor.",
+      "no": "Compare your press timing with the debounce delay before changing the sketch.",
+      "source": "button",
+      "tags": [
+        "tally",
+        "bounce",
+        "switch"
+      ]
+    }
+  ]
+}

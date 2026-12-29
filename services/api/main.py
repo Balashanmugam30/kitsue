@@ -11,6 +11,7 @@ from pathlib import Path
 from secrets import compare_digest, token_urlsafe
 from uuid import uuid4
 
+import advisor
 from engine import catalog, compatibility, discover, plans, projection
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi import Request as HTTPRequest
@@ -60,7 +61,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Kitsue local", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Kitsue local", version="2.0.0", lifespan=lifespan)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )
@@ -81,6 +82,7 @@ async def diagnostics(req: HTTPRequest, call_next):
             length = req.headers.get("content-length", "")
             if (
                 not length.isdigit()
+                or len(length) > 6
                 or int(length) > 65536
                 or "transfer-encoding" in req.headers
             ):
@@ -141,9 +143,7 @@ def recommendations(request: Request):
 
 
 @app.get("/v1/compare")
-def compare(
-    required: str, candidate: str, owned: bool = False, retain_wifi: bool = False
-):
+def compare(required: str, candidate: str, owned: bool = False, retain_wifi: bool = False):
     return {"status": compatibility(required, candidate, owned, retain_wifi)}
 
 
@@ -236,3 +236,33 @@ def record(key: str, note: Note):
             (uid, key, note.revision, note.body, note.kind, now()),
         )
     return {"id": uid}
+
+
+# Explicitly stateless. No evidence or user profiles are stored by these routes.
+@app.post("/v2/recommend")
+def advise(request: advisor.Advice):
+    return advisor.rank(request)
+
+
+@app.post("/v2/alternative")
+def alternative(request: advisor.Alternative):
+    return advisor.compare(request)
+
+
+@app.post("/v2/search")
+def retrieve(request: advisor.Advice):
+    return advisor.search(request)
+
+
+@app.post("/v2/plan")
+def plan(request: advisor.Description):
+    return advisor.studio(request)
+
+
+@app.post("/v2/check")
+def evaluate(request: advisor.Observation):
+    return {
+        "rule": "tray-v1",
+        "result": advisor.decision(request),
+        "source": "submitted facts",
+    }

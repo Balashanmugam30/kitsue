@@ -9,17 +9,20 @@ catalog = Catalog.model_validate_json(
 plans = {p.id: p for p in catalog.plans}
 
 
-def quote(plan, request: Request):
+def quote(plan, request: Request, parts=None):
     stock = {}
     for item in request.inventory:
         if item.confirmed and item.condition == "working":
             stock[item.model] = stock.get(item.model, 0) + item.count
     lines = []
     cost = saved = optional = 0
-    for model, qty in (plan.bom | plan.optional).items():
-        part = catalog.parts[model]
+    bom, optional_items = (
+        (plan.bom, plan.optional) if parts is None else (plan["bom"], plan["optional"])
+    )
+    for model, qty in (bom | optional_items).items():
+        price = catalog.parts[model].price if parts is None else parts[model]["price"]
         have = min(qty, stock.get(model, 0))
-        extra = model in plan.optional
+        extra = model in optional_items
         due = qty - have
         lines.append(
             {
@@ -27,19 +30,19 @@ def quote(plan, request: Request):
                 "owned": have,
                 "need": due,
                 "optional": extra,
-                "price": part.price,
-                "status": "unknown" if part.price is None else "illustrative",
+                "price": price,
+                "status": "unknown" if price is None else "illustrative",
             }
         )
-        if part.price is None:
+        if price is None:
             continue
         if extra:
-            optional += part.price * due
+            optional += price * due
         else:
-            cost += part.price * due
-            saved += part.price * have
+            cost += price * due
+            saved += price * have
     unknown = [r["model"] for r in lines if r["price"] is None and r["need"]]
-    uncertain = any(m in plan.bom for m in unknown)
+    uncertain = any(m in bom for m in unknown)
     return {
         "lines": lines,
         "known_total": cost + saved,
@@ -72,13 +75,9 @@ def discover(request: Request):
             "stage": 4 if p.stage == pref.stage else 0,
             "skills": 7 if p.skill in pref.skills else 0,
             "format": 6 if pref.mode == p.mode else 0,
-            "objective": 6
-            if pref.objective and pref.objective.casefold() in hay
-            else 0,
+            "objective": 6 if pref.objective and pref.objective.casefold() in hay else 0,
             "owned": sum(3 for r in q["lines"] if r["owned"] and not r["optional"]),
-            "budget": -18
-            if q["known_due"] > pref.budget
-            else (0 if money is None else 12),
+            "budget": -18 if q["known_due"] > pref.budget else (0 if money is None else 12),
         }
         rows.append(
             {"plan": p, "quote": q, "reasons": reasons, "score": sum(reasons.values())}

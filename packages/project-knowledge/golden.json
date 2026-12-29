@@ -1,0 +1,154 @@
+{
+  "profiles": [
+    [
+      "Electronics",
+      {
+        "pc": 1,
+        "uno": 1
+      },
+      "uno",
+      21000
+    ],
+    [
+      "",
+      {
+        "pc": 1,
+        "uno": 1,
+        "jumper": 4,
+        "ultrasonic": 1,
+        "bread": 1
+      },
+      "range",
+      10000
+    ],
+    [
+      "robotics",
+      {
+        "pc": 1
+      },
+      "rover",
+      0
+    ],
+    [
+      "histogram",
+      {
+        "pc": 1
+      },
+      "histogram",
+      0
+    ],
+    [
+      "",
+      {
+        "uno": 1,
+        "jumper": 4,
+        "ultrasonic": 1,
+        "bread": 1
+      },
+      "range",
+      10000
+    ]
+  ],
+  "quotes": [
+    [
+      "uno",
+      {},
+      86000,
+      0,
+      true
+    ],
+    [
+      "esp",
+      {
+        "pc": 1,
+        "uno": 1
+      },
+      72400,
+      0,
+      false
+    ],
+    [
+      "uno",
+      {
+        "pc": 1,
+        "uno": 1,
+        "jumper": 1
+      },
+      20500,
+      65500,
+      false
+    ],
+    [
+      "uno",
+      {
+        "pc": 1,
+        "uno": 1,
+        "jumper": 99
+      },
+      20000,
+      66000,
+      false
+    ]
+  ],
+  "swaps": [
+    [
+      "esp",
+      "uno",
+      true,
+      "incompatible"
+    ],
+    [
+      "esp",
+      "uno",
+      false,
+      "changes"
+    ],
+    [
+      "uno",
+      "esp",
+      true,
+      "changes"
+    ],
+    [
+      "wifi",
+      "uno",
+      false,
+      "incompatible"
+    ],
+    [
+      "range",
+      "esp",
+      false,
+      "incompatible"
+    ],
+    [
+      "esp",
+      "esp",
+      true,
+      "direct"
+    ],
+    [
+      "uno",
+      "mystery",
+      true,
+      "unknown"
+    ],
+    [
+      "uno",
+      "uno4",
+      false,
+      "partial"
+    ]
+  ],
+  "revision": {
+    "before": "esp",
+    "after": "uno",
+    "pin": "D2",
+    "exclude": "WiFi",
+    "steps": 0,
+    "rev": 2,
+    "prior": 1,
+    "required": "usb",
+    "removed": "micro"
+  }
+}

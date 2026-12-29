@@ -1,0 +1,12 @@
+[
+  {"task":"marker","visible":true,"marker":"tray-v1","frames":5,"confirmed":false,"result":"verified"},
+  {"task":"marker","visible":true,"marker":"tray-v1","frames":27,"confirmed":true,"result":"verified"},
+  {"task":"marker","visible":true,"marker":"poster","frames":6,"confirmed":true,"result":"mismatch"},
+  {"task":"marker","visible":true,"marker":"tray-v1","frames":4,"confirmed":true,"result":"uncertain"},
+  {"task":"marker","visible":true,"marker":"tray-v1","frames":10001,"confirmed":false,"result":"uncertain"},
+  {"task":"marker","visible":false,"marker":"tray-v1","frames":7,"confirmed":true,"result":"insufficient_visibility"},
+  {"task":"marker","visible":true,"marker":"","frames":9,"confirmed":false,"result":"insufficient_visibility"},
+  {"task":"continuity","visible":true,"marker":"tray-v1","frames":8,"confirmed":true,"result":"unsupported"},
+  {"task":"placement","visible":true,"marker":"tray-v1","frames":6,"confirmed":true,"result":"manual_required"},
+  {"task":"placement","visible":false,"marker":"","frames":0,"confirmed":true,"result":"insufficient_visibility"}
+]
