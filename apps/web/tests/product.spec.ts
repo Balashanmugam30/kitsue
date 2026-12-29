@@ -41,7 +41,7 @@ test("cold, warm, responsive and accessible", async ({ page }, info) => {
     ).toBe("none");
   await page.waitForTimeout(850);
   await page.screenshot({
-    path: "../../reports/K01-R/evidence/" + info.project.name + ".png",
+    path: "../../reports/K02/evidence/" + info.project.name + ".png",
   });
   for (const [width, height] of [
     [320, 700],
@@ -184,4 +184,39 @@ test("privacy navigation preserves a direct link and restores focus", async ({
   await page.goForward();
   await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
   expect(failures).toEqual([]);
+});
+test("K02 planner uses the loopback API and recovers", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/#ideas");
+  const planner = page.locator(".planner");
+  await planner.locator("summary").first().click();
+  await planner.getByLabel("Working equipment").selectOption("range");
+  await planner.getByLabel("Optional idea").fill("ultrasonic range finder");
+  await page.route("**/v2/recommend", (route) => route.abort());
+  await planner.getByRole("button", { name: "Compare plans" }).click();
+  await expect(planner.getByText(/Matching unavailable/)).toBeVisible();
+  await page.unroute("**/v2/recommend");
+  await planner.getByRole("button", { name: "Retry matching" }).click();
+  await expect(planner.getByText(/30 plans ranked/)).toBeVisible();
+  await expect(planner.getByText(/Keep ESP32/)).toBeVisible();
+  await expect(
+    planner
+      .locator("summary")
+      .filter({ hasText: "Ultrasonic range notebook · proposed" }),
+  ).toBeVisible();
+  const result = planner
+    .locator("summary")
+    .filter({ hasText: /Ultrasonic range notebook .*₹100/ });
+  await result.click();
+  await expect(planner.getByText("Read project source").first()).toBeVisible();
+  expect(
+    (
+      await new AxeBuilder({ page }).include(".planner").analyze()
+    ).violations.map((v) => v.id),
+  ).toEqual([]);
+  await planner.getByLabel("ESP32 tally requirement").selectOption("no");
+  await planner.getByRole("button", { name: "Compare plans" }).click();
+  await expect(planner.getByText(/Switch with changes/)).toBeVisible();
+  expect(errors).toEqual([]);
 });

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 import { flushSync } from "react-dom";
+import { Planner } from "./planner";
 import { Icon, Brand } from "./art";
 import { Portal, Navigation } from "./portal";
 import catalog from "../../../packages/project-knowledge/catalog.json";
@@ -29,7 +30,7 @@ const media: Record<string, string> = {
 };
 const picture = (p: Plan) => "/" + media[p.id] + ".webp";
 const repo =
-  "https://github.com/Balashanmugam30/kitsue/blob/k01-r/visual-experience/";
+  "https://github.com/Balashanmugam30/kitsue/blob/k02/intelligence-engineering/";
 function summary(p: Plan, owned: boolean) {
   let total = 0;
   for (const [id, count] of Object.entries(p.bom))
@@ -195,6 +196,7 @@ export default function Home() {
             <label className="search">
               <Icon name="search" />
               <input
+                name="project-search"
                 aria-label="Search projects"
                 type="search"
                 placeholder="Find a skill or project"
@@ -203,6 +205,7 @@ export default function Home() {
               />
             </label>
             <select
+              name="project-type"
               aria-label="Project type"
               value={kind}
               onChange={(e) => setKind(e.target.value)}
@@ -243,6 +246,7 @@ export default function Home() {
             No match. Try a different skill or clear the filters.
           </p>
         )}
+        <Planner owned={owned} />
         <div className="gallery">
           {filtered.map((p) => (
             <button
@@ -315,10 +319,11 @@ export default function Home() {
               the Lens<em>.</em>
             </h2>
             <p>
-              Inspect your workbench with the Android camera. You decide when to
-              start and stop.
+              Android Lens can suggest a single part family. In an experimental
+              test it identified 29 of 336 supported crops and accepted two
+              unknown items. Check every suggestion yourself.
             </p>
-            <small>Concept preview · No detection or AR verification.</small>
+            <small>Browser simulation · No detection or AR verification.</small>
           </div>
           <div className="phone">
             <Image
@@ -505,6 +510,7 @@ export default function Home() {
             <label>
               Original idea
               <textarea
+                name="concept"
                 required
                 maxLength={1500}
                 value={idea}
@@ -514,6 +520,7 @@ export default function Home() {
             <label>
               Goal and desired output
               <input
+                name="goal"
                 required
                 maxLength={200}
                 value={goal}
@@ -523,6 +530,7 @@ export default function Home() {
             <label>
               Time, budget and equipment
               <textarea
+                name="limits"
                 maxLength={500}
                 value={constraints}
                 onChange={(e) => setConstraints(e.target.value)}
@@ -531,6 +539,7 @@ export default function Home() {
             <label>
               Starting pattern
               <select
+                name="pattern"
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
               >
@@ -640,6 +649,7 @@ function Kit({
           </p>
           <label className="toggle">
             <input
+              name="owned-uno"
               type="checkbox"
               disabled={status === "Checking…"}
               checked={owned}
