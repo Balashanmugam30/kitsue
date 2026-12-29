@@ -37,6 +37,14 @@ public final class LensActivity extends InspectionActivity {
   private Button start, stop, review;
   private String candidate;
   private long freshUntil;
+  private final Runnable expire = () -> {
+    if (candidate != null && SystemClock.elapsedRealtime() >= freshUntil) {
+      candidate = null;
+      review.setVisibility(View.GONE);
+      status.setText(R.string.camera_state_3);
+      caption.setText("Uncertain");
+    }
+  };
   private ProcessCameraProvider provider;
   private ImageAnalysis analysis;
 
@@ -45,6 +53,7 @@ public final class LensActivity extends InspectionActivity {
     heading("Lens lab");
     line("Experimental · Centre one loose part in the square. Multiple objects, clutter and unknown parts can give false matches. No frames are saved.");
     status = line("Camera off. Your kit changes only after you confirm an exact model and quantity.");
+    status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
     FrameLayout box = add(new FrameLayout(this), dp(248));
     preview = new PreviewView(this);
     preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
@@ -99,7 +108,7 @@ public final class LensActivity extends InspectionActivity {
     worker.execute(() -> {
       try {
         if (model == null) {
-          try (InputStream bytes = getAssets().open("lens.json")) { model = LensModel.load(bytes); }
+          try (InputStream bytes = getAssets().open("color.json")) { model = LensModel.color(bytes); }
           Log.i("KitsueLens", "model_load_ms=" + (SystemClock.elapsedRealtime()-since));
         }
         runOnUiThread(() -> { if (epoch == token) bind(token, since); });
@@ -125,6 +134,7 @@ public final class LensActivity extends InspectionActivity {
         Preview live = new Preview.Builder().setTargetRotation(rotation).build();
         live.setSurfaceProvider(preview.getSurfaceProvider());
         analysis = new ImageAnalysis.Builder().setTargetRotation(rotation)
+          .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
           .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build();
         analysis.setAnalyzer(worker, new Pipeline(token, since));
         ViewPort square = new ViewPort.Builder(new Rational(1, 1), rotation)
@@ -143,6 +153,7 @@ public final class LensActivity extends InspectionActivity {
 
   private void stopCamera(String message) {
     epoch++;
+    status.removeCallbacks(expire);
     if (analysis != null) analysis.clearAnalyzer();
     analysis = null;
     if (provider != null) provider.unbindAll();
@@ -170,6 +181,7 @@ public final class LensActivity extends InspectionActivity {
     private final int token;
     private final long since;
     private final LensModel.Filter filter = new LensModel.Filter();
+    private final long[] conversion = new long[40];
     private final long[] inference = new long[40], processing = new long[40];
     private long next;
     private int samples;
@@ -195,14 +207,16 @@ public final class LensActivity extends InspectionActivity {
         int best = lit ? model.predict() : -1;
         long endNs = System.nanoTime();
         if (lit && samples < inference.length) {
+          conversion[samples] = (startNs - began)/1000;
           inference[samples] = (endNs - startNs) / 1000;
           processing[samples] = (endNs - began) / 1000;
           if (++samples == inference.length) {
+            Arrays.sort(conversion);
             Arrays.sort(inference);
             Arrays.sort(processing);
             Log.i("KitsueLens", "n=40 inference_us_p50=" + inference[19]
               + " p95=" + inference[37] + " sample_inference_us_p50=" + processing[19]
-              + " p95=" + processing[37]);
+              + " p95=" + processing[37] + " preprocess_us_p50=" + conversion[19] + " p95=" + conversion[37]);
           }
         }
         float score = lit ? model.scores[best] : 0;
@@ -214,6 +228,8 @@ public final class LensActivity extends InspectionActivity {
           if (token != epoch || SystemClock.elapsedRealtime() > time + 700) return;
           candidate = stable;
           freshUntil = time + 700;
+          status.removeCallbacks(expire);
+          if (stable != null) status.postDelayed(expire,Math.max(1,freshUntil-SystemClock.elapsedRealtime()+1));
           review.setVisibility(stable != null ? View.VISIBLE : View.GONE);
           if (!state.contentEquals(caption.getText())) caption.setText(state);
           String hint = !lit ? "Improve light and contrast."

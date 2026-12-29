@@ -25,6 +25,13 @@ public final class PlacementActivity extends InspectionActivity {
   private final ExecutorService setup = Executors.newSingleThreadExecutor();
   private int epoch, frames;
   private long observedAt;
+  private final Runnable expire = () -> {
+    if (frames > 0 && currentFrames() == 0) {
+      frames = 0;
+      this.save.setVisibility(View.GONE);
+      status.setText("Tracking paused. Disregard the previous guide until the reference returns.");
+    }
+  };
   private Session session;
   private GLSurfaceView surface;
   private FrameLayout stage;
@@ -170,6 +177,8 @@ public final class PlacementActivity extends InspectionActivity {
             if (epoch != token) return;
             observedAt = time;
             frames = count;
+            status.removeCallbacks(expire);
+            if (count > 0) status.postDelayed(expire, 405);
             if (!hint.contentEquals(status.getText())) status.setText(hint);
             save.setVisibility(currentFrames() >= 5 ? View.VISIBLE : View.GONE);
           });
@@ -197,6 +206,7 @@ public final class PlacementActivity extends InspectionActivity {
   private void release(String reason) {
     epoch++;
     frames = 0;
+    status.removeCallbacks(expire);
     if (surface != null) {
       surface.onPause();
       stage.removeView(surface);
@@ -222,6 +232,7 @@ public final class PlacementActivity extends InspectionActivity {
   }
 
   @Override protected void onDestroy() {
+    status.removeCallbacks(expire);
     epoch++;
     setup.shutdown();
     super.onDestroy();

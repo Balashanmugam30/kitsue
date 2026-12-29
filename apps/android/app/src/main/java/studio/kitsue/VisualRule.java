@@ -8,6 +8,26 @@ final class VisualRule {
   static final String MARKER = "tray-v1";
   static final String VERSION = "reference-1";
 
+  static boolean sameRevision(JSONObject project, String id, int revision) {
+    return id != null && !id.isEmpty() && id.equals(project.optString("uuid"))
+        && revision > 0 && revision == project.optInt("rev");
+  }
+
+  // Sensor timestamps and elapsed real time need not share a clock origin.
+  // A repeated texture can be drawn briefly but must never renew evidence.
+  static final class Freshness {
+    private long latest, received;
+    boolean advanced;
+    boolean current(long timestamp, long nowMs) {
+      advanced = timestamp > latest;
+      if (advanced) {
+        latest = timestamp;
+        received = nowMs;
+      }
+      return timestamp > 0 && timestamp == latest && nowMs - received < 300;
+    }
+  }
+
   static boolean supports(JSONObject plan) {
     return plan != null && "uno".equals(plan.optString("controller"))
         && plan.optJSONObject("bom") != null && plan.optJSONObject("bom").optInt("uno") == 1;

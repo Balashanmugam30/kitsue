@@ -15,14 +15,14 @@ public class MobileModelTest {
   @Test
   public void heldOut() throws Exception {
     var ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    File file = new File(ctx.getFilesDir(), "k02-eval.bin");
+    File file = new File(ctx.getFilesDir(), "k03-eval.bin");
     Assume.assumeTrue(
       ctx.getPackageName().equals("studio.kitsue.qa.r") && file.isFile()
     );
-    assertEquals(640L * 577, file.length());
+    assertEquals(640L * 3073, file.length());
     LensModel net;
-    try (var stream = ctx.getAssets().open("lens.json")) {
-      net = LensModel.load(stream);
+    try (var stream = ctx.getAssets().open("color.json")) {
+      net = LensModel.color(stream);
     }
     int tp = 0,
       fp = 0,
@@ -38,7 +38,7 @@ public class MobileModelTest {
       for (int i = 0; i < 640; i++) {
         int expected = data.readUnsignedByte();
         assertTrue(expected < 8);
-        for (int j = 0; j < 576; j++) net.pixels[j] =
+        for (int j = 0; j < net.pixels.length; j++) net.pixels[j] =
           data.readUnsignedByte() / 127.5f - 1;
         long start = SystemClock.elapsedRealtimeNanos();
         int k = net.predict();
@@ -75,9 +75,9 @@ public class MobileModelTest {
         times[607]
     );
     assertEquals(336, known);
-    assertEquals(197, top);
-    assertEquals(29, tp);
-    assertEquals(2, fp);
-    assertEquals(2, unknown);
+    assertEquals(294, top);
+    assertEquals(212, tp);
+    assertEquals(26, fp);
+    assertEquals(20, unknown);
   }
 }

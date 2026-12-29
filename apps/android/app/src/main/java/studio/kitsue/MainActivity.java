@@ -66,7 +66,14 @@ public final class MainActivity extends ComponentActivity {
       provider.unbindAll();
       provider = null;
     }
-    inspection.launch(new Intent(this, activity));
+    Intent request = new Intent(this, activity);
+    if (activity == PlacementActivity.class && "Build".equals(book.route)) {
+      JSONObject project = projects.optJSONObject(book.index);
+      if (project == null || !VisualRule.supports(pattern(project))) return;
+      request.putExtra("project",project.optString("uuid"));
+      request.putExtra("revision",project.optInt("rev"));
+    }
+    inspection.launch(request);
   }
 
   void milestone(JSONObject x, String kind, String text) {

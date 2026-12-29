@@ -1,0 +1,28 @@
+{
+  "version": "rgb-1",
+  "asset": "color.json",
+  "experimental": true,
+  "labels": [
+    "Breadboard",
+    "Development board",
+    "Gas sensor",
+    "Keypad",
+    "LCD display",
+    "Motion sensor",
+    "Sonar sensor",
+    "Other"
+  ],
+  "input": "32 x 32 RGB, centered upright square, nearest pixel at floor((2i+1)side/64), CHW /127.5 - 1",
+  "network": "3 valid 3x3 conv, 24/40/64, folded normalization, ReLU and 2x2 max pooling each, 256 to 8 softmax",
+  "weights": "int8 symmetric per layer with stored scales, float accumulators and biases",
+  "threshold": 0.91,
+  "temperature": 1,
+  "policy": "4 consecutive valid frames, reject Other, human confirmation only",
+  "rollback": "registry.json",
+  "source": "https://doi.org/10.17632/6scy6h8sjz.2",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Md Faiyaz Abdullah Sayeedi Faiyaz, Anas Mohammad Ishfaqul Muktadir Osmani, Taimur Rahman and Jannatul Ferdous Deepti, 2024. Cropped, regrouped, trained, quantized.",
+  "sha256": "65082ce948734ecc074b9f9902ff6f6e5af9d89b2a472aa504d21ec619c7f7bb",
+  "bytes": 112094,
+  "split": "74643311faa2d67b0c3996977cccc77b6455b2d93d8db43b7a49a777d25274de"
+}

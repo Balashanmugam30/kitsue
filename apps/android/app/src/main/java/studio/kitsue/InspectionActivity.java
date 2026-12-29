@@ -97,7 +97,9 @@ abstract class InspectionActivity extends ComponentActivity {
   }
 
   void returnObservation(String json) {
-    setResult(RESULT_OK, new Intent().putExtra("observation", json));
+    setResult(RESULT_OK, new Intent().putExtra("observation", json)
+      .putExtra("project", getIntent().getStringExtra("project"))
+      .putExtra("revision", getIntent().getIntExtra("revision", -1)));
     finish();
   }
 }

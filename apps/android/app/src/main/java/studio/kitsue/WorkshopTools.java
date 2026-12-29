@@ -367,7 +367,8 @@ final class WorkshopTools {
       return;
     }
     JSONObject x = a.projects.optJSONObject(a.book.index);
-    if (!VisualRule.supports(a.pattern(x)) || !"Build".equals(a.book.route)) {
+    if (!VisualRule.supports(a.pattern(x)) || !"Build".equals(a.book.route)
+        || !VisualRule.sameRevision(x, result.getStringExtra("project"), result.getIntExtra("revision",-1))) {
       a.toast("Open Build in an Uno R3 project to attach this practice check.");
       return;
     }
@@ -394,6 +395,11 @@ final class WorkshopTools {
           "?\n" +
           summary,
         () -> {
+          if (a.projects.optJSONObject(a.book.index) != x || !VisualRule.sameRevision(x,
+              result.getStringExtra("project"), result.getIntExtra("revision",-1))) {
+            a.toast("The project changed. Repeat the check.");
+            return;
+          }
           x.optJSONArray("notes").put(
             obj(
               "rev",

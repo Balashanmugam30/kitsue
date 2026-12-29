@@ -92,6 +92,7 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
   private final VisualRule.Run run = new VisualRule.Run();
   private Anchor anchor;
   private AugmentedImage marker;
+  private final VisualRule.Freshness stream = new VisualRule.Freshness();
   private long lastPublished;
   private String lastHint;
 
@@ -140,12 +141,13 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
       int displayRotation = surface.getDisplay().getRotation();
       boolean changed = rotation != displayRotation;
       if (changed) {
+        lost("Display changed. Reacquiring the print.");
         rotation = displayRotation;
         session.setDisplayGeometry(rotation, width, height);
       }
       Frame frame = session.update();
-      if (frame.getTimestamp() == 0) {
-        lost("Waiting for the first frame.");
+      if (!stream.current(frame.getTimestamp(), SystemClock.elapsedRealtime())) {
+        lost("No fresh camera frame. Hold still or restart AR.");
         return;
       }
       if (changed || frame.hasDisplayGeometryChanged()) {
@@ -227,7 +229,7 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     glDrawArrays(GL_TRIANGLES, 8, 3);
     glDisable(GL_BLEND);
     glDisableVertexAttribArray(point);
-    publish("Reference visible. Align the loose board with the zone, USB toward the triangle.", frames);
+    if (stream.advanced) publish("Reference visible. Align the loose board with the zone, USB toward the triangle.", frames);
   }
 
   private void lost(String hint) {
