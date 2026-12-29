@@ -1,0 +1,7 @@
+# K04-A · 29 December 2026
+
+A clean k03/reliability-and-completion matched the remote f53a2d99b45afabbe8a5e695cdea61e83758e4bc. K04 branched here. [Previous implementation](https://github.com/Balashanmugam30/kitsue/actions/runs/52514986353) · [K03 findings](../K03/FINAL-REPORT.md) · [Earlier screenshots](../K03/evidence/README.md).
+
+The native Java app rebuilds a ScrollView from MainActivity routes. Notebook schema 2 and two local generations, paise accounting, v2 catalogue, Python contracts, CameraX RGB classifier and optional tray marker must survive the new presentation. K03 used light photographic overlays, repeated vertical buttons and a fixed small preview. Aim for an editorial project stage, interactive discovery deck, instrument-like detail scenes, one primary action per step and full-camera activities. No WebView. The new owner brief supersedes the earlier Porcelain & Ember and website requirements.
+
+Same debug 0.3.0, API 34 AVD and K03 navigation script. Five cold launches 1634/983/769/735/757 ms, corresponding hot 125/142/152/132/112 ms, frame p95 101/97/85/81/73 ms and jank 13.74/14.18/11.15/10.95/9.42%. The earlier published numbers are from a different host session. Replayed the unchanged rgb-1 digest in the isolated Android package. 640 crops, 336 known, 294 top-one, 212 correct accepts, 26 false, 20 unknown errors. Median/p95 4.126/5.041 ms. Keep the cutoff frozen. The historical gallery, isolated tests and rendered K03 Today provide comparison. No access to hardware requested.
