@@ -35,8 +35,10 @@ public final class Notebook extends AndroidViewModel {
           disk.getString("v1", "{\"profile\":{},\"projects\":[],\"kit\":{}}")
         );
         migrate(state);
-        state.getJSONObject("kit");
-        state.getJSONObject("profile");
+        JSONObject kit = state.getJSONObject("kit");
+        JSONObject profile = state.getJSONObject("profile");
+        // Prepare Today on this worker before publishing the loaded notebook.
+        if (profile.has("started")) engine.rank(profile, kit);
         status.postValue("ready");
       } catch (Exception e) {
         log("read_error");

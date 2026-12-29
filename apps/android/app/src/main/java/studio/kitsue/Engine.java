@@ -127,8 +127,20 @@ final class Engine {
 
   record Match(JSONObject plan, int score, String why, Quote quote) {}
 
+  // One snapshot per notebook. Both inputs can change in place, including
+  // nested item counts and condition. Never key these by object identity.
+  private String rankedProfile, rankedKit;
+  private List<Match> matches;
+
   List<Match> rank(JSONObject prefs, JSONObject kit) {
-    return Advisor.rank(this, prefs, kit);
+    String profile = prefs.toString();
+    String inventory = kit.toString();
+    if (!profile.equals(rankedProfile) || !inventory.equals(rankedKit)) {
+      matches = Collections.unmodifiableList(Advisor.rank(this, prefs, kit));
+      rankedProfile = profile;
+      rankedKit = inventory;
+    }
+    return matches;
   }
 
   static JSONObject revision(

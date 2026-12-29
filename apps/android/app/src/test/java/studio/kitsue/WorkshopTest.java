@@ -46,6 +46,23 @@ public class WorkshopTest {
   }
 
   @Test
+  public void rankingReusesOnlyUnchangedInputs() throws Exception {
+    JSONObject profile = obj("budget", 30000, "interests", "Electronics");
+    JSONObject items = kit(obj("uno", 1, "pc", 1));
+    var previous = e.rank(profile, items);
+    assertEquals(21000, previous.get(0).quote().due);
+    assertSame(previous, e.rank(profile, items));
+    items.getJSONObject("uno").put("condition", "broken");
+    var changed = e.rank(profile, items);
+    assertNotSame(previous, changed);
+    for (var m : changed) if ("uno".equals(m.plan().getString("id"))) {
+      assertEquals(86000, m.quote().due);
+      return;
+    }
+    fail("Missing Uno plan");
+  }
+
+  @Test
   public void rankings() throws Exception {
     JSONArray rows = gold.getJSONArray("profiles");
     for (int i = 0; i < rows.length(); i++) {
