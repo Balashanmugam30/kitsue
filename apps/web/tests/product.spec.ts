@@ -41,7 +41,7 @@ test("cold, warm, responsive and accessible", async ({ page }, info) => {
     ).toBe("none");
   await page.waitForTimeout(850);
   await page.screenshot({
-    path: "../../reports/K02/evidence/" + info.project.name + ".png",
+    path: "../../reports/K03/evidence/" + info.project.name + ".png",
   });
   for (const [width, height] of [
     [320, 700],
@@ -185,7 +185,7 @@ test("privacy navigation preserves a direct link and restores focus", async ({
   await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
   expect(failures).toEqual([]);
 });
-test("K02 planner uses the loopback API and recovers", async ({ page }) => {
+test("Local planner uses the loopback API and recovers", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/#ideas");
@@ -219,4 +219,38 @@ test("K02 planner uses the loopback API and recovers", async ({ page }) => {
   await planner.getByRole("button", { name: "Compare plans" }).click();
   await expect(planner.getByText(/Switch with changes/)).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("K03 prevents unsupported matches and preserves keyboard retry", async ({
+  page,
+}) => {
+  await page.goto("/#ideas");
+  const planner = page.locator(".planner");
+  const summary = planner.locator("summary").first();
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  const idea = planner.getByLabel("Optional idea");
+  await idea.fill("230 V counter");
+  const compare = planner.getByRole("button", { name: "Compare plans" });
+  await compare.click();
+  await expect(planner.getByText(/30 plans ranked/)).toBeVisible();
+  await expect(
+    planner.locator("summary").filter({ hasText: /proposed/ }),
+  ).toHaveCount(0);
+  await summary.click();
+  await summary.click();
+  await expect(idea).toHaveValue("230 V counter");
+  await idea.fill("Uno Wi Fi counter");
+  await compare.click();
+  await expect(planner.getByText(/Clarify whether native/)).toBeVisible();
+  await page.locator("html").evaluate((el) => {
+    el.style.fontSize = "200%";
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    )
+    .toBe(true);
 });

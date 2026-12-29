@@ -30,18 +30,23 @@ const media: Record<string, string> = {
 };
 const picture = (p: Plan) => "/" + media[p.id] + ".webp";
 const repo =
-  "https://github.com/Balashanmugam30/kitsue/blob/k02/intelligence-engineering/";
+  "https://github.com/Balashanmugam30/kitsue/blob/k03/reliability-and-completion/";
 function summary(p: Plan, owned: boolean) {
-  let total = 0;
-  for (const [id, count] of Object.entries(p.bom))
-    if (!(id === "uno" && owned))
-      total += (catalog.parts[id as Part].price ?? 0) * count;
+  let total = 0,
+    missing = false;
+  for (const [id, count] of Object.entries(p.bom)) {
+    if (id === "uno" && owned) continue;
+    const price = catalog.parts[id as Part].price;
+    if (price === null) missing = true;
+    else total += price * count;
+  }
   return (
     ["", "Starter", "Builder", "Advanced", "Capstone", "Research"][p.level] +
     " · " +
     p.hours +
     " h · " +
-    currency(total)
+    currency(total) +
+    (missing ? " + unpriced" : "")
   );
 }
 const flow = [
@@ -319,9 +324,9 @@ export default function Home() {
               the Lens<em>.</em>
             </h2>
             <p>
-              Android Lens can suggest a single part family. In an experimental
-              test it identified 29 of 336 supported crops and accepted two
-              unknown items. Check every suggestion yourself.
+              Experimental Android Lens suggested the correct family for 212 of
+              336 labelled crops. It also accepted 20 of 304 unknowns. Check the
+              exact part yourself.
             </p>
             <small>Browser simulation · No detection or AR verification.</small>
           </div>
@@ -590,15 +595,25 @@ function Kit({
   const due = lines.reduce((s, r) => (r.have ? s : s + (r.total ?? 0)), 0);
   const saved = lines.reduce((s, r) => (r.have ? s + (r.total ?? 0) : s), 0);
   const alternative = wifi ? uno : esp;
+  const incomplete = lines.some((r) => !r.have && r.total === null);
+  const missingAlternative = Object.keys(alternative.bom).some(
+    (id) =>
+      id !== "pc" &&
+      id !== "ide" &&
+      !(id === "uno" && owned) &&
+      catalog.parts[id as Part].price === null,
+  );
   const delta =
-    Object.entries(alternative.bom).reduce(
-      (sum, [id, n]) =>
-        sum +
-        (id === "uno" && owned
-          ? 0
-          : (catalog.parts[id as Part].price ?? 0) * n),
-      0,
-    ) - due;
+    incomplete || missingAlternative
+      ? null
+      : Object.entries(alternative.bom).reduce(
+          (sum, [id, n]) =>
+            sum +
+            (id === "uno" && owned
+              ? 0
+              : (catalog.parts[id as Part].price ?? 0) * n),
+          0,
+        ) - due;
   async function verify() {
     const request = {
       query: board.title,
@@ -779,14 +794,22 @@ function Kit({
               setStatus("");
             }}
           >
-            Switch to {wifi ? "Uno" : "ESP32"} · {currency(Math.abs(delta))}{" "}
-            {delta < 0 ? "less" : "more"} <Icon name="swap" />
+            Switch to {wifi ? "Uno" : "ESP32"} ·{" "}
+            {delta === null
+              ? "Difference unknown"
+              : currency(Math.abs(delta)) +
+                (delta < 0 ? " less" : " more")}{" "}
+            <Icon name="swap" />
           </button>
         </div>
         <div className="receipt">
           <div className="total" aria-live="polite" key={board.id + owned}>
             <span>
-              To buy<strong>{currency(due)}</strong>
+              To buy
+              <strong>
+                {currency(due)}
+                {incomplete && " + unpriced"}
+              </strong>
             </span>
             <span>
               Avoided<strong>{currency(saved)}</strong>
@@ -897,8 +920,8 @@ function Demo() {
         </h2>
         <p>
           Browser demo · Inspect a concept rover. The Android app adds saved
-          projects, a journal and a live camera preview. Recognition is still in
-          development.
+          projects, a journal and an experimental camera lab. Optional AR tracks
+          a printed reference. Placement needs your own check.
         </p>
         <figure className={large ? "big" : ""}>
           <Image

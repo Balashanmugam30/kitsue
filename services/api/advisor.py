@@ -259,7 +259,9 @@ def search(request: Advice):
 
 
 def studio(brief: Description):
-    query = brief.idea.lower().replace("wi-fi", "wifi")
+    query = " ".join((brief.idea, brief.equipment, brief.output)).lower()
+    query = re.sub(r"wi[ -]?fi", "wifi", query)
+    query = re.sub(r"high[ -]?voltage|(?:220|230)\s*(?:volts?|v)\b", "mains", query)
     words = set(re.findall("[a-z0-9]{3,}", query)) - {
         "the",
         "make",

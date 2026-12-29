@@ -158,3 +158,13 @@ def test_reject_stock_and_duplicates(count):
     item["count"] = 1
     with pytest.raises(ValueError):
         Advice(inventory=[item, dict(item, condition="broken")])
+
+
+@pytest.mark.parametrize("requirement", ["230 V", "high-voltage", "mains"])
+def test_output_constraints(requirement):
+    plan = studio(Description(idea="tally counter", output=requirement))
+    assert plan["patterns"] == [] and plan["unsupported"]
+
+
+def test_wifi_clarification():
+    assert studio(Description(idea="Wi Fi tally", equipment="Uno"))["clarification"]
