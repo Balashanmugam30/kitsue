@@ -1,0 +1,9 @@
+# Lens lab · experimental
+
+[Camera activity](../../apps/android/app/src/main/java/studio/kitsue/LensActivity.java) · [RGB reader](../../apps/android/app/src/main/java/studio/kitsue/LensModel.java) · [CameraX analysis](https://developer.android.com/media/camera/camerax/analyze) · [Model card](model-card.md)
+
+User starts analysis. The bundled model is checked against its trusted hash and expected shapes on a single worker. A failed load leaves manual entry available. Preview and RGBA analysis share a square viewport, display rotation and lifecycle. Sampling handles crop, rotation and strides. Keep-only-latest backpressure, 150 ms sampling interval, reusable buffers and closing each proxy in finally bound the work. Stop invalidates the generation and unbinds the provider. Destruction shuts down the worker. Only elapsed timing and counts are logged for benchmarking.
+
+Other, poor illumination, changes of label and low scores interrupt acceptance. The filter needs four consecutive qualifying frames at the 0.91 cutoff. A callback older than 700 ms cannot publish an actionable candidate. Expiry removes review and tapping it checks the time again. Review deliberately stops the camera and labels the previously shown part. Discard does nothing to stock. Choose exact model opens manual review with a blank count. The person can select a different part, enter quantity and confirm working condition before saving.
+
+[Denial](evidence/android-denied.webp) and [retry](evidence/android-lens.mp4) reached active analysis on the virtual room. The sampled result was [uncertain](evidence/android-lens.webp). Java tests cover corrupt weights, orientation, timing and label changes. No autonomous inventory, bounding boxes, multi-object tracking, part counts or exact variant predictions. Real clutter, camera contention, sustained movement, false confirmations and recovery after long interruptions still need [field trials](physical-validation-checklist.md).

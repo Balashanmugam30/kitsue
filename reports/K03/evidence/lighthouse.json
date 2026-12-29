@@ -1,0 +1,334 @@
+{
+  "before": [
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:10:06.160Z",
+        "categories": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 763.1415999999999,
+          "largest-contentful-paint": 763.1415999999999,
+          "total-blocking-time": 171.92920000000004,
+          "cumulative-layout-shift": 0.003200102272616022,
+          "speed-index": 2164.986076621978,
+          "mainthread-work-breakdown": 1495.4960000000015,
+          "total-byte-weight": 772136
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:12:13.103Z",
+        "categories": {
+          "performance": 65,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 215.1873,
+          "largest-contentful-paint": 215.1873,
+          "total-blocking-time": 1850,
+          "cumulative-layout-shift": 0.001636747713009945,
+          "speed-index": 2212.8748699820617,
+          "mainthread-work-breakdown": 2275.464,
+          "total-byte-weight": 885621
+        },
+        "warnings": []
+      },
+      "cpu": 54
+    },
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:12:31.102Z",
+        "categories": {
+          "performance": 69,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 762.5848000000001,
+          "largest-contentful-paint": 762.5848000000001,
+          "total-blocking-time": 3503.707599999999,
+          "cumulative-layout-shift": 0.003200102272616022,
+          "speed-index": 3927.1749595453603,
+          "mainthread-work-breakdown": 4737.151999999999,
+          "total-byte-weight": 772136
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:12:45.369Z",
+        "categories": {
+          "performance": 66,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 213.01279999999997,
+          "largest-contentful-paint": 213.01279999999997,
+          "total-blocking-time": 1672,
+          "cumulative-layout-shift": 0.007395338009086778,
+          "speed-index": 1980.6179844640762,
+          "mainthread-work-breakdown": 2093.1029999999996,
+          "total-byte-weight": 885621
+        },
+        "warnings": []
+      },
+      "cpu": 38
+    },
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:13:03.852Z",
+        "categories": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 758.8822,
+          "largest-contentful-paint": 758.8822,
+          "total-blocking-time": 116.0589,
+          "cumulative-layout-shift": 0.003200102272616022,
+          "speed-index": 2021.2107114118567,
+          "mainthread-work-breakdown": 1351.412000000001,
+          "total-byte-weight": 772136
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T09:13:17.573Z",
+        "categories": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 210.68200000000002,
+          "largest-contentful-paint": 210.68200000000002,
+          "total-blocking-time": 69.15899999999999,
+          "cumulative-layout-shift": 0.004988919838726574,
+          "speed-index": 937.2286305849383,
+          "mainthread-work-breakdown": 454.9610000000001,
+          "total-byte-weight": 885621
+        },
+        "warnings": []
+      },
+      "cpu": 2
+    }
+  ],
+  "after": [
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:54:51.891Z",
+        "categories": {
+          "performance": 66,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 765.1678999999999,
+          "largest-contentful-paint": 3240.1678999999995,
+          "total-blocking-time": 1584.4999999999998,
+          "cumulative-layout-shift": 0.001078912868804618,
+          "speed-index": 3029.0098285260738,
+          "mainthread-work-breakdown": 3821.791999999996,
+          "total-byte-weight": 772008
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:55:13.925Z",
+        "categories": {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 279.2753,
+          "largest-contentful-paint": 279.2753,
+          "total-blocking-time": 208.5,
+          "cumulative-layout-shift": 0.004988919838726574,
+          "speed-index": 1134.2813932577606,
+          "mainthread-work-breakdown": 933.6959999999993,
+          "total-byte-weight": 885493
+        },
+        "warnings": []
+      },
+      "cpu": 51
+    },
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:55:42.812Z",
+        "categories": {
+          "performance": 86,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 768.4032,
+          "largest-contentful-paint": 768.4032,
+          "total-blocking-time": 554.7983999999999,
+          "cumulative-layout-shift": 0.003200102272616022,
+          "speed-index": 2710.210338445466,
+          "mainthread-work-breakdown": 2678.08,
+          "total-byte-weight": 772008
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:56:03.899Z",
+        "categories": {
+          "performance": 91,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 281.35450000000003,
+          "largest-contentful-paint": 281.35450000000003,
+          "total-blocking-time": 238.0000000000001,
+          "cumulative-layout-shift": 0.004988919838726574,
+          "speed-index": 1124.606454457186,
+          "mainthread-work-breakdown": 997.7519999999993,
+          "total-byte-weight": 885493
+        },
+        "warnings": []
+      },
+      "cpu": 57
+    },
+    {
+      "mobile": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "mobile",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:56:29.027Z",
+        "categories": {
+          "performance": 68,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 763.837,
+          "largest-contentful-paint": 3300.7962499999994,
+          "total-blocking-time": 1193,
+          "cumulative-layout-shift": 0.001078912868804618,
+          "speed-index": 2985.8205849074475,
+          "mainthread-work-breakdown": 3438.455999999998,
+          "total-byte-weight": 772008
+        },
+        "warnings": []
+      },
+      "desktop": {
+        "url": "http://127.0.0.1:3000/",
+        "version": "13.9.1",
+        "formFactor": "desktop",
+        "throttling": "simulate",
+        "fetchTime": "2026-12-29T11:56:49.422Z",
+        "categories": {
+          "performance": 92,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "values": {
+          "first-contentful-paint": 272.687,
+          "largest-contentful-paint": 272.687,
+          "total-blocking-time": 215,
+          "cumulative-layout-shift": 0.004988919838726574,
+          "speed-index": 1088.9552118685622,
+          "mainthread-work-breakdown": 932.7529999999986,
+          "total-byte-weight": 885493
+        },
+        "warnings": []
+      },
+      "cpu": 50
+    }
+  ],
+  "mobileLast": {
+    "tasksMs": {
+      "other": 1576.1,
+      "scriptEvaluation": 878.5,
+      "styleLayout": 789.2,
+      "paintCompositeRender": 87.8,
+      "scriptParseCompile": 62.2,
+      "parseHTML": 44.6
+    },
+    "unusedScriptBytes": 52523
+  },
+  "desktopLast": {
+    "tasksMs": {
+      "other": 400.7,
+      "styleLayout": 269.3,
+      "scriptEvaluation": 198.5,
+      "scriptParseCompile": 26.9,
+      "paintCompositeRender": 21.8,
+      "parseHTML": 15.6
+    },
+    "unusedScriptBytes": 52758
+  }
+}

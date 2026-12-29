@@ -1,4 +1,4 @@
-# Run Kitsue K02 on Windows
+# Run Kitsue K03 on Windows
 
 Use PowerShell from the cloned Kitsue folder. The website, service and app are independent. The website is a browser demonstration. The backend is an HTTP process. Android runs an installed APK inside a virtual or real phone.
 
@@ -51,12 +51,14 @@ Visit [Kitsue](http://127.0.0.1:3000/). Select My Kit, then Check with local API
 adb devices
 ```
 
-If a virtual phone is already running, reuse its serial from adb devices. Otherwise start it as described in the [Android guide](ANDROID-BEGINNER-GUIDE.md). The mission used a dedicated AVD named Kitsue_K01 at emulator-5562.
+If a virtual phone is already running, reuse its serial from adb devices. Otherwise start it as described in the [Android guide](ANDROID-BEGINNER-GUIDE.md). Use the serial shown for the dedicated Kitsue_K01 AVD. Confirm its name before installing.
 
 ```powershell
-adb -s emulator-5562 install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
-adb -s emulator-5562 shell am start -W -n studio.kitsue/.MainActivity
-adb -s emulator-5562 logcat -s Kitsue:I
+$s = Read-Host 'Dedicated emulator serial'
+if ((adb -s $s emu avd name | Select-Object -First 1).Trim() -ne 'Kitsue_K01') { throw 'Check the selected emulator' }
+adb -s $s install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+adb -s $s shell am start -W -n studio.kitsue/.MainActivity
+adb -s $s logcat -s Kitsue:I
 ```
 
 Use Ctrl+C to exit logcat. Rebuild and reinstall with the same commands after editing Java, resources or catalogue data. No app server is needed. Start in Today, register the working computer and Uno in My Kit, then choose Pocket tally counter. Confirm ₹210 known due and ₹650 avoided. A missing computer leaves a price unknown. Test the swap and review the changed cable, pin and code.
@@ -83,4 +85,4 @@ npm --prefix apps/web audit --omit=dev
 
 Rebuild without the isolated flag for normal use. The debug output is `apps/android/app/build/outputs/apk/debug/app-debug.apk`. Use `Get-FileHash apps/android/app/build/outputs/apk/debug/app-debug.apk -Algorithm SHA256` to compare the delivered binary with the engineering report. A new local build can have a different hash. See [troubleshooting](TROUBLESHOOTING.md).
 
-[Isolated emulator tests](../../reports/K02/test-results.md) · [Physical validation](../../reports/K02/physical-validation-checklist.md) · [Local ML setup](../../reports/K02/training-results.md). The APK already includes the model. No Python training environment is needed to run Android.
+[Isolated emulator tests](../../reports/K03/test-results.md) · [Physical validation](../../reports/K03/physical-validation-checklist.md) · [Local ML setup](../../reports/K03/training-results.md). The APK already includes the model. No Python training environment is needed to run Android.

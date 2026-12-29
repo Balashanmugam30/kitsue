@@ -1,0 +1,7 @@
+# Accessibility evidence
+
+[Playwright and axe source](../../apps/web/tests/product.spec.ts) · [Cross-browser results](evidence/browsers.json) · [Lighthouse](web-performance.md)
+
+On desktop and mobile, axe scans exercise the home page, the keyboard preview flow and planner results. Assertions require zero violations at each scanned state. The tests check accessible names by role or label, Enter and Escape, restored focus, offline recovery, mobile menu, 200% root text scaling, resize and reduced motion. The delayed script test waits for a visible keyboard target, focuses the summary, verifies Enter opened native details and then releases scripts. The form must appear without a second activation. The mobile configuration requests reduced motion. Text scaling does not reproduce every browser zoom or assistive technology.
+
+API 34 emulator checks include [large text at 1.6×](evidence/android-larger.webp), [regular text](evidence/android-history.webp) and [denied permission](evidence/android-denied.webp). Font scale was restored. Android text-labelled controls, live diagnostic feedback, camera fallback and dock names were reviewed. Espresso interacted with rendered controls by name. Many screens scroll. No exhaustive physical focus order, switch access, contrast, touch size, audio announcement, Android reduced-motion or TalkBack pass. [Physical checks](physical-validation-checklist.md) remain open.

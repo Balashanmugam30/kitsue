@@ -1,4 +1,4 @@
-# Your first Android run with K02
+# Your first Android run with K03
 
 On an existing installation, update with the same signing key and adb install -r. If the key differs, Android refuses the update. Uninstalling removes local projects, inventory and journal history. Preserve the existing install and restore the original debug keystore or use a separate emulator. Copying a portfolio only saves text.
 
@@ -8,19 +8,20 @@ On an existing installation, update with the same signing key and adb install -r
 
 ```powershell
 adb devices
-adb -s emulator-5562 emu avd name
+$s = Read-Host 'Serial of the running test emulator'
+adb -s $s emu avd name
 # In a separate terminal, when that AVD is stopped
 emulator -avd Kitsue_K01 -port 5562 -no-snapshot -camera-back virtualscene
 ```
 
 4. Wait for the home screen. Click the green Run triangle in Studio, or follow the build/install commands in [Run Kitsue](RUN-KITSUE.md). A debug APK is signed for local development. A release APK needs separately protected release signing and review. No release key or release download was created.
 5. Choose Explore → Workshop search or select a project. In a workspace try Interactive lab and Project tools → Journal or Showcase. In Lens → Lens lab tap Start analysis to request the camera. The model is bundled. Centre one item. If it abstains, use manual entry. Check the exact model and condition before confirming. A virtual room is only an emulator test.
-6. For the disconnected placement exercise, open the Uno tally → Continue build → Placement guide. Follow the manual path if Google Play Services for AR is unavailable. A tracked print cannot verify wiring. [Full protocol](../../reports/K02/physical-validation-checklist.md).
+6. For the disconnected placement exercise, open the Uno tally → Continue build → Placement guide. Follow the manual path if Google Play Services for AR is unavailable. A tracked print cannot verify wiring. [Full protocol](../../reports/K03/physical-validation-checklist.md).
 
 ## Optional physical device
 
-Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and substitute it for emulator-5562 in the runbook. Revoke access when finished. No phone was used for K02 testing.
+Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and keep phone procedures separate from the emulator-only runbook. Revoke access when finished. No phone was used for K03 testing.
 
 ## Localhost
 
-The computer's localhost belongs to the computer. Each emulator and phone has its own. A browser inside the Android emulator can use [the host alias](https://developer.android.com/studio/run/emulator-networking) 10.0.2.2 for host loopback. The API also validates Host, so use `adb -s emulator-5562 reverse tcp:8000 tcp:8000` and the device browser's http://127.0.0.1:8000/v1/health for a development check. The same reverse command works with a trusted USB phone after replacing the serial. Undo with `adb -s emulator-5562 reverse --remove tcp:8000`. These are optional instructions, not a tested phone connection. Keep the service loopback-only. The Android application itself has no network permission.
+The computer's localhost belongs to the computer. Each emulator and phone has its own. A browser inside the Android emulator can use [the host alias](https://developer.android.com/studio/run/emulator-networking) 10.0.2.2 for host loopback. The API also validates Host, so use `adb -s $s reverse tcp:8000 tcp:8000` and the device browser's http://127.0.0.1:8000/v1/health for a development check. The same reverse command works with a trusted USB phone after replacing the serial. Undo with `adb -s $s reverse --remove tcp:8000`. These optional instructions have not been tested on a phone. Keep the service loopback-only. The Android application itself has no network permission.

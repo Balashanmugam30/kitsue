@@ -1,0 +1,52 @@
+{
+  "uno": {
+    "sha256": "32579c38b31072d1caa0369ea256fd2a91ba57e7096f2f53b93b9239609cb909",
+    "warnings": 0,
+    "exit": 0,
+    "fqbn": "arduino:avr:uno",
+    "memory": [
+      "Sketch uses 2160 bytes (6%) of program storage space. Maximum is 32256 bytes.",
+      "Global variables use 193 bytes (9%) of dynamic memory, leaving 1855 bytes for local variables. Maximum is 2048 bytes."
+    ]
+  },
+  "heartbeat": {
+    "sha256": "25f1ac5e28402574390d6031b59fe02cf45ca68c3dcc7cad7d34e58de7ee12a3",
+    "warnings": 0,
+    "exit": 0,
+    "fqbn": "arduino:avr:uno",
+    "memory": [
+      "Sketch uses 924 bytes (2%) of program storage space. Maximum is 32256 bytes.",
+      "Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes."
+    ]
+  },
+  "range": {
+    "sha256": "758e42dcaa0d4ba6db21c93ec6fb1e06940259d80d27119a8463a24b9786393b",
+    "warnings": 0,
+    "exit": 0,
+    "fqbn": "arduino:avr:uno",
+    "memory": [
+      "Sketch uses 2390 bytes (7%) of program storage space. Maximum is 32256 bytes.",
+      "Global variables use 196 bytes (9%) of dynamic memory, leaving 1852 bytes for local variables. Maximum is 2048 bytes."
+    ]
+  },
+  "esp": {
+    "sha256": "70fd26d993459e864f851355f250226f557610bf9b7f3c6406c6fcbef76c39af",
+    "warnings": 0,
+    "exit": 0,
+    "fqbn": "esp32:esp32:esp32",
+    "memory": [
+      "Sketch uses 897417 bytes (68%) of program storage space. Maximum is 1310720 bytes.",
+      "Global variables use 46040 bytes (14%) of dynamic memory, leaving 281640 bytes for local variables. Maximum is 327680 bytes."
+    ]
+  },
+  "wifi": {
+    "sha256": "4b3f609bcf5bb848d6a1a4ca8c65ce16e942fb7054b557293936fa6a73b65ae3",
+    "warnings": 0,
+    "exit": 0,
+    "fqbn": "esp32:esp32:esp32",
+    "memory": [
+      "Sketch uses 894417 bytes (68%) of program storage space. Maximum is 1310720 bytes.",
+      "Global variables use 46032 bytes (14%) of dynamic memory, leaving 281648 bytes for local variables. Maximum is 327680 bytes."
+    ]
+  }
+}

@@ -2,9 +2,9 @@
 
 **Your ideas. Made real.**
 
-Kitsue helps students choose, plan and document an engineering build. K02 includes a Java Android workshop, a Next.js product demo and a loopback FastAPI service. Start with [Run Kitsue](docs/onboarding/RUN-KITSUE.md), [Android for beginners](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) and the [engineering report](report.md).
+Kitsue helps students choose, plan and document an engineering build. K03 includes a Java Android workshop, a Next.js product demo and a loopback FastAPI service. Start with [Run Kitsue](docs/onboarding/RUN-KITSUE.md), [Android for beginners](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) and the [engineering report](report.md).
 
-[Inspect the Android screens](reports/K02/evidence/) · [Design system](docs/design/design-system.md) · [Regression checks](reports/K02/test-results.md)
+[Inspect the Android screens](reports/K03/evidence/) · [Design system](docs/design/design-system.md) · [Regression checks](reports/K03/test-results.md)
 
 ## Quick start from the repository root (PowerShell)
 
@@ -20,7 +20,11 @@ npm --prefix apps/web start
 .\apps\android\gradlew.bat -p apps/android assembleDebug
 ```
 
-The [website](http://127.0.0.1:3000) works independently. Its optional local cost check connects to the [API](http://127.0.0.1:8000/docs). The Android notebook is local to the app. There is no automatic sync. Camera preview is available on supported devices with permission. Lens lab is an experimental, manually framed classifier. Placement guide has an optional ARCore reference tracker and manual fallback. Read the [K02 limitations](reports/K02/known-limitations.md) before trying either.
+The [website](http://127.0.0.1:3000) works independently. Its optional local cost check connects to the [API](http://127.0.0.1:8000/docs). The Android notebook is local to the app. There is no automatic sync. Camera preview is available on supported devices with permission. Lens lab is an experimental, manually framed classifier. Placement guide has an optional ARCore reference tracker and manual fallback. Read the [K03 acceptance limits](reports/K03/release-readiness.md) before trying either.
+
+## K03 inspection
+
+Android 0.3.0 keeps a previous validated notebook generation. A portfolio export cannot restore a notebook. Lens uses the experimental RGB model and can mistake unknown objects for supported parts. Confirm the exact part, count and condition manually. [Changes](CHANGELOG.md) · [Model results](reports/K03/model-evaluation.md) · [Physical checks still required](reports/K03/physical-validation-checklist.md)
 
 ## Contributing
 

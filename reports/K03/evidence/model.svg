@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="710" viewBox="0 0 770 710" font-family="sans-serif" font-size="16" fill="#172024">
+<title>Recall per known class and RGB training loss</title>
+<rect width="770" height="710" fill="#fcfaf7"/>
+<text x="22" y="32" font-size="21" font-weight="bold">Recall by family · 336 known crops · threshold 0.91</text>
+<g transform="translate(22 65)"><text y="14">Breadboard</text><rect x="192" width="315.8" height="20" fill="#a83126"/><text x="650" y="15">70.97%</text></g>
+<g transform="translate(22 114)"><text y="14">Development board</text><rect x="192" width="286.5" height="20" fill="#a83126"/><text x="650" y="15">64.38%</text></g>
+<g transform="translate(22 163)"><text y="14">Gas sensor</text><rect x="192" width="118.7" height="20" fill="#a83126"/><text x="650" y="15">26.67%</text></g>
+<g transform="translate(22 212)"><text y="14">Keypad</text><rect x="192" width="429.1" height="20" fill="#a83126"/><text x="650" y="15">96.43%</text></g>
+<g transform="translate(22 261)"><text y="14">LCD display</text><rect x="192" width="330.6" height="20" fill="#a83126"/><text x="650" y="15">74.29%</text></g>
+<g transform="translate(22 310)"><text y="14">Motion sensor</text><rect x="192" width="352.3" height="20" fill="#a83126"/><text x="650" y="15">79.17%</text></g>
+<g transform="translate(22 359)"><text y="14">Sonar sensor</text><rect x="192" width="197.8" height="20" fill="#a83126"/><text x="650" y="15">44.44%</text></g>
+<text x="22" y="439" font-size="21" font-weight="bold">Loss over 65 epochs</text>
+<text x="330" y="439" fill="#a83126">Validation</text><text x="460" y="439" fill="#17635b">Training</text>
+<path d="M25 459V654H729" stroke="#aaa" fill="none"/>
+<polyline stroke="#17635b" fill="none" stroke-width="2.7" points="25,466.1 36,504.1 47,521.4 58,533.0 69,539.0 80,545.7 91,548.6 102,553.0 113,556.4 124,556.5 135,564.3 146,568.0 157,567.5 168,570.6 179,572.5 190,569.8 201,573.5 212,577.1 223,578.2 234,577.3 245,578.5 256,583.6 267,580.1 278,583.0 289,588.2 300,589.6 311,588.7 322,590.3 333,593.7 344,593.0 355,592.9 366,592.9 377,592.7 388,593.1 399,595.3 410,595.3 421,594.6 432,595.3 443,595.5 454,597.5 465,595.7 476,596.6 487,598.5 498,600.7 509,598.4 520,598.9 531,601.1 542,599.3 553,599.2 564,601.0 575,599.3 586,601.5 597,600.6 608,600.8 619,601.6 630,601.9 641,602.2 652,599.5 663,602.5 674,600.4 685,600.9 696,601.7 707,602.4 718,601.0 729,602.1"/><polyline stroke="#a83126" fill="none" stroke-width="2.7" points="25,467.7 36,496.4 47,473.2 58,497.2 69,511.3 80,501.1 91,492.3 102,499.6 113,510.9 124,536.4 135,526.3 146,525.5 157,528.0 168,542.2 179,537.8 190,527.6 201,514.7 212,523.7 223,549.8 234,528.3 245,553.2 256,550.8 267,545.8 278,539.7 289,557.1 300,561.0 311,562.7 322,563.5 333,562.0 344,551.0 355,558.2 366,562.2 377,561.9 388,553.6 399,561.7 410,557.5 421,562.5 432,559.9 443,570.1 454,569.4 465,570.2 476,562.9 487,568.4 498,570.1 509,569.5 520,571.4 531,567.1 542,567.8 553,569.8 564,566.2 575,566.1 586,567.7 597,564.5 608,571.8 619,571.5 630,567.9 641,570.4 652,569.4 663,573.9 674,572.1 685,566.0 696,572.6 707,572.0 718,573.3 729,568.1"/>
+<text x="23" y="679">1</text><text x="356" y="679">Epoch</text><text x="710" y="679">65</text>
+</svg>

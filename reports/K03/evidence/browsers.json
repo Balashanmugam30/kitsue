@@ -1,0 +1,74 @@
+{
+  "chromium": {
+    "version": "161.0.8219.4",
+    "errors": [],
+    "filter": "url(\"#rim\") saturate(1.18)",
+    "introAfterInterrupt": "none",
+    "price": "₹724",
+    "overflow": [],
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "focus": true,
+    "back": "#kit",
+    "forward": "privacy",
+    "recommendation": "Ultrasonic range notebook · additional items · ₹100"
+  },
+  "firefox": {
+    "version": "162.0.1",
+    "errors": [],
+    "filter": "blur(9px) saturate(1.18)",
+    "introAfterInterrupt": "none",
+    "price": "₹724",
+    "overflow": [],
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "focus": true,
+    "back": "#kit",
+    "forward": "privacy",
+    "recommendation": "Ultrasonic range notebook · additional items · ₹100"
+  },
+  "webkit": {
+    "version": "27.2",
+    "errors": [],
+    "filter": "blur(9px) saturate(1.18)",
+    "introAfterInterrupt": "none",
+    "price": "₹724",
+    "overflow": [],
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "focus": true,
+    "back": "#kit",
+    "forward": "privacy",
+    "recommendation": "Ultrasonic range notebook · additional items · ₹100"
+  }
+}

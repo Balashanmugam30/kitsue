@@ -1,0 +1,35 @@
+{
+  "release": "ElectroCom61: A Multiclass Dataset for Detection of Electronic Components",
+  "version": 2,
+  "source": "https://data.mendeley.com/datasets/6scy6h8sjz/2",
+  "doi": "https://doi.org/10.17632/6scy6h8sjz.2",
+  "download": "Mendeley Data version 2, Files, YOLO archive. Reused local digest-verified copy.",
+  "authors": "Md Faiyaz Abdullah Sayeedi Faiyaz, Anas Mohammad Ishfaqul Muktadir Osmani, Taimur Rahman and Jannatul Ferdous Deepti",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "terms": "CC BY 4.0. Commercial use and adaptation permitted subject to attribution, licence link and identification of changes. No extra rights implied.",
+  "changes": "Regrouped, labelled square crops, RGB resampling, training augmentation and quantisation. No source images distributed.",
+  "classes": [
+    "Breadboard",
+    "Development board",
+    "Gas sensor",
+    "Keypad",
+    "LCD display",
+    "Motion sensor",
+    "Sonar sensor",
+    "Other"
+  ],
+  "images": 2121,
+  "boxes": 12937,
+  "sourceLabels": 61,
+  "sourceCounts": "../K02/dataset.json",
+  "sha256": "4126bd257c47f4933c7227eea47a29d0a3b6ab1028bec1050a72637f9910202f",
+  "quality": "Human YOLO boxes. Multiple objects, unknown physical IDs and common laboratory backgrounds. No independent phone scenes.",
+  "duplicates": {
+    "exactScene": 0,
+    "nearLinks": 4,
+    "exactSelectedRGB": 0,
+    "groups": 139
+  },
+  "reason": "Licensed, reviewed annotation mapping and direct comparison with historical benchmark",
+  "independentAcquisitions": []
+}

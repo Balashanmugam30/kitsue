@@ -1,142 +1,173 @@
-# KITSUE K02 — CONDITIONAL PASS
+# Kitsue K03 · Conditional pass
 
-29 December 2026 · [Android and website gallery](reports/K02/evidence/README.md) · [Engineering records](reports/K02/README.md) · [Start on Windows](docs/onboarding/RUN-KITSUE.md)
+29 December 2026 · [Evidence gallery](reports/K03/evidence/README.md) · [Regression results](reports/K03/test-results.md) · [Release decision](reports/K03/release-readiness.md) · [Phone and bench checklist](reports/K03/physical-validation-checklist.md)
 
 ## 1. Executive verdict
 
-The local notebook, API and production demo run. The shared rules and tested revision flow work. The classifier misses most known objects. Physical recognition, real marker tracking and bench validation are outstanding. Android frame pacing regressed. These gaps prevent full acceptance.
+**Conditional pass for internal inspection.** The upgraded notebook, student journey and local planner work in the tested environments. Recognition, physical validation and performance gates remain open. No production release.
 
 ## 2. Implementation scope
 
-Extend K01-R in place. Keep the five native destinations, visual system and website sections. Add offline recommendations, supported idea matching, bounded hardware alternatives, seven labs, diagnostics, revision evidence, a single-item vision experiment, optional reference tracking and a local browser planner. [Checkpoint ledger](reports/K02/checkpoints.md).
+K03 covers data recovery, project history, stock validation, offline candidate classification, marker freshness, board-specific compilation, portfolio exports, planner interaction, performance work and regression evidence. The Java Views app remains primary. Today, Explore, Lens, Projects and You retain Porcelain & Ember.
 
 ## 3. Protected baseline
 
-[075c56e9dc65348f731d993d856b3191bd59af61](https://github.com/Balashanmugam30/kitsue/commit/075c56e9dc65348f731d993d856b3191bd59af61) on k01-r/visual-experience. [Baseline audit](reports/K02/baseline-audit.md) · [Previous report](https://github.com/Balashanmugam30/kitsue/blob/075c56e9dc65348f731d993d856b3191bd59af61/report.md). Visual approval remains withheld.
+The [baseline audit](reports/K03/baseline-audit.md) confirmed the expected clean [K02 delivery](https://github.com/Balashanmugam30/kitsue/commit/9eeac18d81a0fa2a5747e38d681a04fd8d9b8201), its [earlier report](https://github.com/Balashanmugam30/kitsue/blob/9eeac18d81a0fa2a5747e38d681a04fd8d9b8201/report.md) and tested implementation 32e75a5. Prior branches are preserved.
 
-## 4. Final branch and implementation commit
+## 4. Branch and commits
 
-[k02/intelligence-engineering](https://github.com/Balashanmugam30/kitsue/tree/k02/intelligence-engineering) · [32e75a519a0f124486375f7a5211d3691cb8bdd7](https://github.com/Balashanmugam30/kitsue/commit/32e75a519a0f124486375f7a5211d3691cb8bdd7) is the final tested implementation. The [report history](https://github.com/Balashanmugam30/kitsue/commits/k02/intelligence-engineering/report.md) identifies the subsequent documentation and evidence delivery. No merge or deployment.
+[Balashanmugam30/kitsue](https://github.com/Balashanmugam30/kitsue) · [k03/reliability-and-completion](https://github.com/Balashanmugam30/kitsue/tree/k03/reliability-and-completion) · [Tested implementation c74cc468a3a47ab1405fc2553c970c317bcff434](https://github.com/Balashanmugam30/kitsue/commit/c74cc468a3a47ab1405fc2553c970c317bcff434). The subsequent delivery commit contains this report, documentation and evidence only. [Delivery history](https://github.com/Balashanmugam30/kitsue/commits/k03/reliability-and-completion/).
 
 ## 5. Tools and skills
 
-[Tool matrix](reports/K02/tool-capability-matrix.md) links CLI, test, browser, Android, profiling, camera, accessibility and dependency evidence. Independent owner review remains pending.
+The [tool record](reports/K03/checkpoints.md) links commands and outputs from Git, Android profiling, CameraX review, Python training, Arduino CLI, security checks, Playwright, axe, Chrome DevTools and Lighthouse. Training used CPU. No physical device session.
 
-## 6. Architecture
+## 6. K02 correction register
 
-Java Views remains primary. One versioned knowledge release feeds Java and Python. Android keeps local notebook schema 2, loads on a worker and refreshes ranked results after inventory or preference changes. The browser optionally calls stateless /v2 routes. The existing SQLite owner contract is unchanged. The app contains the model and never sends camera frames to the API. [Architecture](docs/architecture/intelligence-architecture.md) · [API, storage and evidence](docs/architecture/K02-integration-contracts.md).
+[Defects D01–D15](reports/K03/defect-register.md) distinguish corrections, mitigations, missed targets and blocked checks. The new failure cases included unsupported symptom handling and keyboard activation during page startup.
 
-## 7. Feature status
+## 7. Checkpoints
 
-| Capability | Status | Evidence boundary |
-|---|---|---|
-| Recommendations, quantities and budget | Implemented and verified | Shared fixtures and deterministic rules |
-| Idea Studio, search and offline retrieval | Implemented, limited verification | Finite local patterns, missing facts and manual revisions |
-| Smart Swap | Implemented and verified | Uno R3 and ESP32 tally pair only |
-| Build workspace and code | Implemented, limited verification | Revision flow, Python exercises and AVR compile |
-| Interactive lab | Implemented and verified | Seven bounded ideal models |
-| Troubleshooting | Implemented, limited verification | Twelve trees and UI inspection, no physical repair study |
-| Journal and Showcase | Implemented and verified | Saved notes, simulation and earlier revision evidence |
-| Single-item Lens and ARCore tracking | Experimental | Grouped crops, virtual scene and unavailable-service fallback |
-| Visible checks | Implemented, limited verification | Ten rule cases, manual placement recording |
-| Website | Demonstration only | Browser planner, local calculator and illustrative Lens |
-| Phone and component validation | Blocked | No authorised bench or device session |
-| Product completion and visual redesign | Deferred | K03 and K04 require review and approval |
+[Results for C01 through C12](reports/K03/checkpoints.md) include evidence for each step. A completed software check does not count as physical validation.
 
-## 8. Data provenance
+## 8. Architecture
 
-[Knowledge review](reports/K02/data-quality.md) documents 73 structurally validated identities, 30 plans, 25 relationships, 71 source references, 12 priced entries and zero bench certifications. [ElectroCom61 v2](https://doi.org/10.17632/6scy6h8sjz.2) supplied 2,121 images and 12,937 boxes under CC BY 4.0. [Attribution, split and limitations](reports/K02/dataset-evaluation.md). No owner photos.
+Android retains its private schema and adds a previous-generation store and asynchronous art decode. Java and Python share knowledge v2. A digest-pinned Java RGB reader runs offline. Next.js is a demonstration using stateless FastAPI recommendations. Nothing synchronises the notebook.
 
-## 9. Training
+## 9. Dataset rights
 
-The dense baseline abstained. The CPU convolutional model used 3,550 train and 707 validation crops. Best loss 1.271 at epoch 23, stop at 37. Frozen cutoff 0.85. Export uses int8 weights with floating activations, 48,635 bytes. A [second environment](reports/K02/training-results.md) reproduced the records but yielded different weights and lower precision. The reviewed [registered artefact](packages/vision/registry.json) remains bundled.
+[ElectroCom61 v2](reports/K03/dataset-rights-manifest.json) was reused under CC BY 4.0 with credit and documented changes. The [review](reports/K03/dataset-engineering.md) records 2,121 scenes, 12,937 annotations and the rejected alternatives. No new private data or independent phone corpus.
 
-## 10. Evaluation
+## 10. Split integrity
 
-[640 test crops](reports/K02/model-evaluation.md), 336 known and 304 unknown. Accepted 31, correct 29, false accepts 2, missed known 307. Precision 93.55%, recall 8.63%, F1 15.80%. Four of seven families had any true positives at this cutoff. Manually boxed inputs cannot demonstrate full-frame detection.
+[Grouped evaluation](reports/K03/evaluation-protocol.md) kept 139 groups separate across 3,550 training, 707 validation and 640 historical evaluation crops. Repeated physical components cannot be ruled out. The reused test set is a development benchmark.
 
-## 11. Android inference
+## 11. Competition
 
-[Optional instrumentation](reports/K02/mobile-inference.md) reproduced the counts. Java forward median/p95 was 0.343/0.521 ms on prepared inputs. Virtual camera inference was 0.865/3.040 ms, 1.815/4.703 ms including sampling. One load took 213 ms and first frame 7.21 seconds. No phone measurement.
+[Two measured candidates](reports/K03/model-competition.md) include the K02 grayscale baseline and one RGB challenger. The latter improved coverage and increased false acceptance and compute. No transfer weights or detector were adopted.
 
-## 12. AR and verification
+## 12. Training
 
-The optional ARCore path uses a 120 mm printed target, tracked pose and distinct frames. [Manual fallback and rule checks](reports/K02/ar-validation.md) passed on their respective fixtures. Tracking on a supported phone remains unverified. Only the print can be automatically verified. Human placement reports cannot establish electrical correctness.
+[Reproduction](reports/K03/training-results.md) and [training records](reports/K03/training.json) include the smoke test, seed, CPU configuration and validation sweep. The full run took 124.8 s for 65 epochs. Best validation loss was 0.6164 at epoch 59.
 
-## 13. Recommendation evaluation
+## 13. Selection
 
-Five [predefined profiles](reports/K02/recommendation-evaluation.md) returned expected top choices in both engines. No live student evaluation. Time, budget, missing prerequisites, skill gaps and confirmed inventory affect results.
+Use [rgb-1](reports/K03/model-card.md) as an opt-in experimental aid with a 0.91 cutoff, four stable frames and manual confirmation. No promotion. Retain K02 rollback assets. Size rose from 48,635 to 112,094 bytes.
 
-## 14. Smart Swap
+## 14. Precision, recall and F1
 
-[Compatibility checks](reports/K02/compatibility-validation.md) include ₹210 versus ₹724 with a working Uno and computer. Known difference ₹514. Required Wi-Fi blocks an equivalent downgrade. The confirmed alternative updates code, leads, pins, build instructions, tests and history. Unknown prices stay explicit. All stored amounts use paise.
+[Evaluation](reports/K03/model-evaluation.md) counts 212 true positives, 26 false positives and 124 false negatives. Precision moved from 93.55% to 89.08%, recall from 8.63% to 63.10%, F1 from 15.80% to 73.87%. All three final values miss the 90%, 80% and 84% targets.
 
-## 15. Simulation
+## 15. Per-class results
 
-Logic and adder truth tables, ideal divider, PWM mean, scaled ADC, LED current and invalid input passed their [checks](reports/K02/test-results.md). Recorded simulations remain separate from observations.
+All seven families have true positives. Gas 12/45 and sonar 12/27 miss the 60% recall threshold. [Supports, intervals and per-family scores](reports/K03/model-evaluation.md) · [Confusion matrices](reports/K03/metrics.json).
 
-## 16. Functional results
+## 16. Unknown rejection
 
-44 API tests, 3 knowledge tests, 3 ML smoke tests, portable reference and Ruff passed. 25 Python templates parsed, 19 added demos exercised. Tally, range and heartbeat compiled for Uno, no flashing. [Commands and results](reports/K02/test-results.md).
+[Experimental comparison](reports/K03/model-competition.md) shows 20/304 unknowns accepted (6.58%) versus 2/304 (0.66%) in K02. The limit was 2%. Six further false positives were wrong known families.
 
-## 17. Website results
+## 17. Detection
 
-Lint, typecheck, production build and 14 Playwright cases passed. [Chromium, Firefox and WebKit](reports/K02/evidence/browsers.json) returned no page errors or horizontal overflow across ten widths from 320 to 1,920 px. The final [DevTools trace](reports/K02/evidence/devtools-final.txt) reported 712 ms LCP, zero CLS and no console warnings, issues or errors.
+No localisation, AP, mAP or object count results. This is single-object classification on manually framed crops. No crowded-scene accuracy claim.
 
-## 18. Android results
+## 18. Export and parity
 
-19 unit tests passed. Lint reported 0 errors and 18 warnings. [Espresso](apps/android/app/src/androidTest/java/studio/kitsue/JourneyTest.java) exercised setup, inventory, cost, placement, simulation, substitution, notes and revisions. A separate app process restart on the AVD restored the notebook. The normal install retained the existing tally revision, ₹210 plus unpriced items and ₹650 saved.
+[Android replay](reports/K03/mobile-inference.md) reproduced exported aggregate counts including 294/336 known top-1. Final prepared-input median/p95 rose from 0.343/0.521 ms to 5.443/7.971 ms. The experimental Java reader uses signed int8 weights and floating-point calculations.
 
-## 19. Performance comparison
+## 19. Lens
 
-[Matched scenarios and variation](reports/K02/performance.md). K01-R versus K02 Lighthouse mobile 100 → 92, desktop 98 → 99. Mobile total blocking time 53 → 333 ms. Android cold start 790 → 1,444 ms, frame p95 97 → 150 ms, PSS 94,526 → 91,455 KiB. Late Android values are three-run medians against one baseline. Host load varied.
+[CameraX](reports/K03/lens-integration.md) uses a square shared viewport, frame expiry, rotation-aware sampling and bounded analysis. The [40-sample virtual run](reports/K03/mobile-inference.md) measured 41.786 ms inference p95 and 63.290 ms sampling plus inference p95. Phone end-to-end latency and a positive real camera hand-off remain unverified.
 
-## 20. Security and accessibility
+## 20. ARCore
 
-[Security](reports/K02/security.md) covers runtime checks, training-tool advisories and private data. Production npm, listed API and checked Maven dependencies returned no known matches. [Axe](reports/K02/accessibility.md) reported zero violations in tested states. Lighthouse accessibility 100/100. Physical TalkBack and large-text review remain open.
+[Implementation review](reports/K03/ar-validation.md) covers the 120 mm printed reference, duplicate frame handling and scope of recorded results. [Task boundaries](reports/K03/spatial-task-matrix.md) keep placement manual. The print cannot establish connectivity or safety.
 
-## 21. Defects
+## 21. Physical AR
 
-[Register](reports/K02/defect-register.md) includes out-of-scope placement records, binary transfer truncation, fallback artwork, unnamed fields, web and native latency, classifier misses and research dependencies.
+The [emulator recording](reports/K03/evidence/android-fallback.mp4) shows service unavailable and working manual instructions. No supported phone trials. Acquisition, registration, tracking, false marker decisions and scale remain unmeasured.
 
-## 22. Corrections
+## 22. Engineering knowledge
 
-Guard both placement entry and saving, preserve mission and revision, verify the exact binary fixture, reuse existing board assets, name controls, prioritise the main image, prepare initial ranking on the worker and check cache invalidation. Retain manual review on low-confidence results.
+[Structural validation](reports/K03/knowledge-validation.md) covers 73 parts, 30 plans, 25 directed relationships and 12 troubleshooting flows. Only 12 entries have illustrative prices. Unknown costs remain explicit.
 
-## 23. Retest
+## 23. Uno and ESP32 compilation
 
-[CI](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452), local build, tests, separate Android journey, holdout, performance runs and [screens](reports/K02/evidence/README.md) support the results. Website targets passed on retest. Android speed and reliable recognition remain unresolved.
+[All five builds](reports/K03/code-compilation.md) exited zero with no compiler warnings, three Uno and two ESP32. Core versions are AVR 1.8.8 and Arduino-ESP32 3.3.13. No board was flashed.
 
-## 24. Remaining blockers
+## 24. Smart Swap
 
-[Limits](reports/K02/known-limitations.md) include unsupported substitutions, illustrative pricing, unknown operating conditions, ESP32 compilation, device effects, live positive recognition, tracking accuracy and physical operation.
+[Tally fixture](reports/K03/compatibility-validation.md) changes known due from ₹210 to ₹724 after confirmation. Review covers Wi-Fi constraints, changed parts, D2 versus IO18, cable, code and revision reset. Cancellation leaves the existing plan available.
 
-## 25. Physical requirements
+## 25. Student workflow
 
-[Checklist](reports/K02/physical-validation-checklist.md) covers phone installation, marker printing, minimum parts, independent checks, consent and a grouped field pilot. No physical phone used or purchases made.
+[Workflow map](reports/K03/student-workflow-validation.md) covers discovery, manual ideas, seven ideal labs, troubleshooting and revision-aware Showcase. [Recording](reports/K03/evidence/android-workflow.mp4) shows the actual test journey. Reports distinguish observations from simulations and self-reported completion.
 
-## 26. Startup
+## 26. Storage integrity
 
-Follow [Windows startup](docs/onboarding/RUN-KITSUE.md), [Android Studio](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) and [troubleshooting](docs/onboarding/TROUBLESHOOTING.md). Local [website](http://127.0.0.1:3000/), [API docs](http://127.0.0.1:8000/docs) and [health](http://127.0.0.1:8000/v1/health). Open apps/android in Studio. Android runs independently.
+[Recovery](reports/K03/data-integrity.md) validates snapshots and preserves the previous generation in a separate private store. Synthetic tests cover invalid data and interrupted writes. Recovery requires review. A portfolio cannot restore the notebook.
 
-## 27. APK and runtime evidence
+## 27. Android performance
 
-Standard studio.kitsue debug 0.2.0 (3), min 26, target 36, 6,871,006 bytes. Local SHA-256 `6F8ED4A9DA058AD272C398E229C51D277F683B87C4B691CD5E9A371DE5FCE2BC`. Build signatures and hashes may differ on another machine. [Today](reports/K02/evidence/android-today.webp) on visible Kitsue_K01 API 34, emulator-5562. The installed APK digest matched the local file. The model needs no separate installation.
+[Five runs per build](reports/K03/android-performance.md) on API 34 showed median cold 1,660 → 1,173 ms, hot 256 → 207 ms, frame p95 200 → 150 ms and jank 37.84% → 14.23%. Cold, frame and jank targets remain unmet. First Explore and Today peaks increased.
 
-```powershell
-.\apps\android\gradlew.bat -p apps/android assembleDebug
-adb -s emulator-5562 install -r .\apps\android\app\build\outputs\apk\debug\app-debug.apk
-adb -s emulator-5562 shell am start -W -n studio.kitsue/.MainActivity
-```
+## 28. Website performance
 
-## 28. GitHub and CI
+[Three Lighthouse pairs per build](reports/K03/web-performance.md) showed median mobile performance 98 → 68 and desktop 66 → 92. Mobile TBT 172 → 1,193 ms and desktop 1,672 → 215 ms. Final mobile LCP exceeded 2.5 s twice. Host load differed materially. No field results.
 
-[Contracts and web](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452/job/162235802877) and [native](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452/job/162235803195) succeeded on 32e75a5. Job logs checked. [Workflow](.github/workflows/check.yml) excludes documentation and reports from push triggers. The final evidence commit is checked separately against the remote branch.
+## 29. Backend
 
-## 29. K03
+[54 API tests](reports/K03/api-validation.md) passed including ownership, persistence, incompatible ideas and duplicate input handling. The service is restricted to local mode. Existing valid contract shapes are retained.
 
-[Remaining work](docs/roadmap/K03-REMAINING.md) is recorded only. Await Vesper's independent review and the owner's approval.
+## 30. Accessibility
 
-## 30. K04
+[Automated checks](reports/K03/accessibility.md) covered keyboard, accessible names, 200% root text, mobile reduced motion and axe assertions. All six final Lighthouse runs scored 100 for accessibility, best practices and SEO. Emulator font scale 1.6× was inspected. Physical TalkBack remains pending.
 
-[Final visual redesign and post-redesign verification](docs/roadmap/K04-FINAL-VISUAL-REDESIGN.md) remain deferred. No visual approval is assumed.
+## 31. Security and privacy
+
+[Security checks](reports/K03/security.md) found no matches in scoped runtime dependency checks. One isolated Pillow advisory remains. [Privacy review](reports/K03/privacy-review.md) covers explicit camera permission, private notebook copies, clipboard exposure and optional services.
+
+## 32. Full regression
+
+[Integrated results](reports/K03/test-results.md) include 29 JVM tests, one Espresso journey, one Android model replay, 54 API, three knowledge, four vision and 18 browser tests. Lint has 0 Android errors and 18 warnings. [Browser evidence](reports/K03/evidence/browsers.json) spans Chromium, Firefox and WebKit.
+
+## 33. Physical device
+
+No authorised physical phone session. [Checklist](reports/K03/physical-validation-checklist.md) includes signature protection, persistence, camera, sustained timing, battery, thermal and accessibility checks.
+
+## 34. Electronics
+
+[Bench validation](reports/K03/physical-bench-validation.md) is blocked. Zero observed builds. Compilation and simulations cannot establish hardware performance or safe operation.
+
+## 35. Remaining defects
+
+Highest risks are false acceptance, misses on gas and sonar, slow first interactions, mobile web blocking, imperfect recovery coverage, and real-device behaviour. [Open items](reports/K03/defect-register.md).
+
+## 36. Blockers
+
+Independent licensed data, approved phone access, physical AR support and a supervised hardware setup are unavailable. No physical trial was substituted with a synthetic pass.
+
+## 37. Release boundaries
+
+[Internal inspection build](reports/K03/release-readiness.md) only. No production signing, distribution, merge or deployment. Follow the documented version and rollback policy.
+
+## 38. Android artifact
+
+studio.kitsue 0.3.0 (4), debug, 6,935,873 bytes. [Installed checksum verification](reports/K03/release-readiness.md) matches apps/android/app/build/outputs/apk/debug/app-debug.apk.
+
+SHA-256 `d2a417e5ab39d7b7a8e84b363b11e4cae71a8c8fbf46e35b48893ec10c0860f0`
+
+## 39. Local services
+
+[Website](http://127.0.0.1:3000/) · [API documentation](http://127.0.0.1:8000/docs) · [Health](http://127.0.0.1:8000/v1/health). All returned HTTP 200 on the owner machine. Restart instructions are in the [runbook](docs/onboarding/RUN-KITSUE.md).
+
+## 40. GitHub delivery
+
+[Actions run 52514986353](https://github.com/Balashanmugam30/kitsue/actions/runs/52514986353) passed native and contracts-and-web on the implementation in section 4. The workflow excludes report and Markdown-only pushes. The delivery commit is identified by the branch tip and owner handoff.
+
+## 41. Owner inspection
+
+Open the visible Kitsue_K01 emulator on Today. Check that the tally project is still at revision 1. Explore the workspace without saving changes, or [watch the isolated fixture](reports/K03/evidence/README.md). On the website open Find a project for my kit and compare plans. The [APK guide](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) explains installation and data protection.
+
+## 42. K04 status
+
+K04 final visual redesign has not started. The existing Android and website design remains intentionally preserved. Await Vesper's independent engineering review and the owner's approval before beginning K04.

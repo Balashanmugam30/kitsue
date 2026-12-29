@@ -1,0 +1,13 @@
+# Security review · 29 December 2026
+
+| Surface | Review and disposition |
+|---|---|
+| Android | [Manifest](../../apps/android/app/src/main/AndroidManifest.xml) requests optional camera use. Only MainActivity is exported among product activities. Backup and cleartext are disabled. [Storage recovery](data-integrity.md) stays private. Assets require expected length/shape and pinned SHA. |
+| Backend | Loopback bind, trusted host restrictions, two local demo origins and 64 KiB body gate. Read-only v2 planning separated from owner-specific v1 operations. [Tests](api-validation.md) include attempted invalid access. No public server assessment. |
+| Model and archive | [Preparer](../../tools/vision/prepare.py) checks a pinned archive and image/label bounds. Reuse vetted members without accepting arbitrary upload or user path destinations. RGB replay checks grouped crop correspondence. Only local checkpoints accepted in this workflow. No arbitrary archive import tested. |
+| Firmware | Initial helper accepted an executable argument. [Correction](../../scripts/compile_examples.ps1) enforces CLI digest and reviewed source set in a new directory. Use installed cores from trusted distributions only. No uploads or student-code execution. |
+| Distribution | [Dataset rights](dataset-rights-manifest.json), [asset manifest](../../docs/design/asset-manifest.md), [knowledge citations](knowledge-validation.md), dependency metadata and [AR terms](https://developers.google.com/ar/develop/privacy-requirements) reviewed within this scope. No new production library or third-party asset licence granted. A distribution review of transitive notices remains required. |
+
+npm production audit returned zero findings. pip-audit on listed API requirements with --disable-pip --no-deps returned no known findings. The 54 resolved [Android coordinates](../K02/android-dependencies.txt) were checked against [OSV](https://osv.dev/) without matches. [Ruff, Android lint and file checks](test-results.md) are scoped checks. The tracked-file scan covers prohibited paths and selected credential signatures. No audit proves absence of undiscovered issues.
+
+Isolated training requirements returned one advisory for Pillow 13.0.0, [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). The conversion path does not invoke ImageMath arithmetic. No fixed version was listed by this audit. The package is absent from the Android, API and browser runtime paths. Keep research isolated, avoid untrusted inputs and recheck before further intake. Do not reuse the [historical training environment](../K02/security.md).
