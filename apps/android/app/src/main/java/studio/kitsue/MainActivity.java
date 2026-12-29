@@ -70,8 +70,8 @@ public final class MainActivity extends ComponentActivity {
     if (activity == PlacementActivity.class && "Build".equals(book.route)) {
       JSONObject project = projects.optJSONObject(book.index);
       if (project == null || !VisualRule.supports(pattern(project))) return;
-      request.putExtra("project",project.optString("uuid"));
-      request.putExtra("revision",project.optInt("rev"));
+      request.putExtra("project", project.optString("uuid"));
+      request.putExtra("revision", project.optInt("rev"));
     }
     inspection.launch(request);
   }
@@ -234,13 +234,23 @@ public final class MainActivity extends ComponentActivity {
       }
     );
     book.unsaved.observe(this, failed -> {
-      if (failed) toast("Save failed. Your last saved copy is intact. Retry from You.");
+      if (failed) toast(
+        "Save failed. Your last saved copy is intact. Retry from You."
+      );
     });
     book.status.observe(this, state -> {
       if (state.equals("recover")) {
         scroll.removeAllViews();
-        Button recover = button("Review recovery", R.drawable.ic_retry, false, () ->
-          confirm("The current notebook could not be read. Restore the previous local copy? Recent changes may be missing. Cancel leaves both files unchanged.", book::recover));
+        Button recover = button(
+          "Review recovery",
+          R.drawable.ic_retry,
+          false,
+          () ->
+            confirm(
+              "The current notebook could not be read. Restore the previous local copy? Recent changes may be missing. Cancel leaves both files unchanged.",
+              book::recover
+            )
+        );
         scroll.addView(recover);
         return;
       }
@@ -705,10 +715,9 @@ public final class MainActivity extends ComponentActivity {
       case "Build", "Troubleshoot" -> R.drawable.pulse;
       default -> R.drawable.gears;
     };
-    scene.show(sceneId, animate(), quiet);
+    scene.show(sceneId, animate(), quiet, nav);
     nav.setVisibility(first ? View.GONE : View.VISIBLE);
     reserveDock();
-    nav.scene(scene.photo(sceneId), quiet);
     if (tabIndex != group || firstFrame) {
       nav.select(group, animate() && tabIndex >= 0 && !quiet);
       tabIndex = group;
@@ -767,6 +776,12 @@ public final class MainActivity extends ComponentActivity {
     super.onStop();
   }
 
+  @Override
+  protected void onDestroy() {
+    scene.close();
+    super.onDestroy();
+  }
+
   int asset(String name) {
     return switch (name) {
       case "uno", "board", "range", "heartbeat" -> R.drawable.board;
@@ -789,7 +804,7 @@ public final class MainActivity extends ComponentActivity {
 
   ImageView art(String name, int height) {
     ImageView v = new ImageView(this);
-    v.setImageBitmap(scene.photo(asset(name)));
+    scene.photo(asset(name), v::setImageBitmap);
     v.setScaleType(ImageView.ScaleType.CENTER_CROP);
     v.setBackground(surface(WHITE, 26));
     v.setClipToOutline(true);
@@ -883,7 +898,9 @@ public final class MainActivity extends ComponentActivity {
       options,
       Arrays.asList(options).indexOf(prefs.optString("mode"))
     );
-    CheckBox pc = first ? check("I have a working computer with USB-A", false) : null;
+    CheckBox pc = first
+      ? check("I have a working computer with USB-A", false)
+      : null;
     EditText tech = field(
       "Preferred technology",
       prefs.optString("technology"),
@@ -1225,34 +1242,37 @@ public final class MainActivity extends ComponentActivity {
       }
       String modelId = id;
       Runnable commitItem = () -> {
-      set(
-        kit,
-        modelId,
-        obj(
-          "count",
-          qty,
-          "confirmed",
-          working.isChecked(),
-          "notes",
-          str(note),
-          "condition",
-          working.isChecked()
-            ? "working"
-            : condition.getSelectedItemPosition() == 1
-              ? "broken"
-              : "unknown",
-          "accessories",
-          str(accessories),
-          "source",
-          suggested ? "reviewed " + pendingCategory : "manual"
-        )
-      );
-      pendingCategory = "";
-      book.save("inventory_matched");
-      go("Kit");
-      scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+        set(
+          kit,
+          modelId,
+          obj(
+            "count",
+            qty,
+            "confirmed",
+            working.isChecked(),
+            "notes",
+            str(note),
+            "condition",
+            working.isChecked()
+              ? "working"
+              : condition.getSelectedItemPosition() == 1
+                ? "broken"
+                : "unknown",
+            "accessories",
+            str(accessories),
+            "source",
+            suggested ? "reviewed " + pendingCategory : "manual"
+          )
+        );
+        pendingCategory = "";
+        book.save("inventory_matched");
+        go("Kit");
+        scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
       };
-      if (kit.has(modelId)) confirm("Replace the saved quantity and condition for this model?", commitItem);
+      if (kit.has(modelId)) confirm(
+        "Replace the saved quantity and condition for this model?",
+        commitItem
+      );
       else commitItem.run();
     });
     page = shelf;
@@ -1610,6 +1630,26 @@ public final class MainActivity extends ComponentActivity {
               "\n" +
               h.optString("constraints")
           );
+          String previousId = h.optString("id");
+          if (
+            previousId.equals(id) ||
+            previousId.equals("manual") ||
+            (previousId.equals("uno") && id.equals("esp")) ||
+            (previousId.equals("esp") && id.equals("uno"))
+          ) {
+            action(
+              "Restore revision " + h.optInt("rev"),
+              R.drawable.ic_retry,
+              () ->
+                confirm(
+                  "Restore the earlier plan and saved code as a new revision? Recheck parts, wiring and every build step." +
+                    (previousId.equals("uno") && id.equals("esp")
+                      ? " This removes native Wi-Fi scanning."
+                      : ""),
+                  () -> replace(Engine.restore(x, h, Instant.now().toString()))
+                )
+            );
+          }
         }
       }
       case "Parts" -> {
@@ -1936,7 +1976,20 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Code" -> {
         title("Code Studio");
-        body(p.optString("target"));
+        body(
+          (hardware ? "Arduino C++" : "Python") +
+            " · revision " +
+            x.optInt("rev") +
+            "\n" +
+            p.optString("target")
+        );
+        if (hardware) body(
+          "Compile offline with " +
+            ("esp".equals(p.optString("controller"))
+              ? "esp32:esp32:esp32 · core 3.3.13"
+              : "arduino:avr:uno · core 1.8.8") +
+            ". Verify the exact board before use."
+        );
         body(
           "Editable starter · Review and run externally.\nPins · " +
             Advisor.join(p.optJSONArray("pins")) +
@@ -2078,6 +2131,10 @@ public final class MainActivity extends ComponentActivity {
           "Copy portfolio text",
           R.drawable.ic_showcase,
           () -> {
+            if (summary.length() > 128000) {
+              toast("Portfolio too large for the clipboard.");
+              return;
+            }
             getSystemService(
               android.content.ClipboardManager.class
             ).setPrimaryClip(
@@ -2137,6 +2194,7 @@ public final class MainActivity extends ComponentActivity {
         " → " +
         money(x.optInt("budget"))
     );
+    completed();
     book.save("configuration_changed");
     go("Workspace");
   }

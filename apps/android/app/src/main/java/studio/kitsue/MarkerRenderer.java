@@ -22,6 +22,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 /** Camera texture and one local, marker-relative placement zone. GL thread only. */
 final class MarkerRenderer implements GLSurfaceView.Renderer {
+
   interface Listener {
     void state(String hint, int frames);
     void unavailable();
@@ -41,8 +42,9 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     "precision mediump float; uniform vec4 colour; void main(){gl_FragColor=colour;}";
 
   private static FloatBuffer floats(float... values) {
-    FloatBuffer buffer = ByteBuffer.allocateDirect(values.length*4)
-      .order(ByteOrder.nativeOrder()).asFloatBuffer();
+    FloatBuffer buffer = ByteBuffer.allocateDirect(values.length * 4)
+      .order(ByteOrder.nativeOrder())
+      .asFloatBuffer();
     buffer.put(values).rewind();
     return buffer;
   }
@@ -53,7 +55,9 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     glCompileShader(id);
     int[] status = new int[1];
     glGetShaderiv(id, GL_COMPILE_STATUS, status, 0);
-    if (status[0] == GL_FALSE) throw new IllegalStateException("Shader unavailable");
+    if (status[0] == GL_FALSE) throw new IllegalStateException(
+      "Shader unavailable"
+    );
     return id;
   }
 
@@ -68,26 +72,64 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     glDeleteShader(fs);
     int[] status = new int[1];
     glGetProgramiv(program, GL_LINK_STATUS, status, 0);
-    if (status[0] == GL_FALSE) throw new IllegalStateException("Renderer unavailable");
+    if (status[0] == GL_FALSE) throw new IllegalStateException(
+      "Renderer unavailable"
+    );
     return program;
   }
 
   private final Session session;
   private final Listener listener;
   private final GLSurfaceView surface;
-  private final float[] quad = {-1,-1, 1,-1, -1,1, 1,1};
+  private final float[] quad = { -1, -1, 1, -1, -1, 1, 1, 1 };
   private final float[] uv = new float[8];
   private final FloatBuffer screen = floats(quad);
   private final FloatBuffer texture = floats(new float[8]);
   // x runs right and z down along the paper. The mark is 120 mm wide.
   private final FloatBuffer zone = floats(
-      .070f,0,-.034f, .147f,0,-.034f, .070f,0,.034f, .147f,0,.034f,
-      .070f,0,-.034f, .147f,0,-.034f, .147f,0,.034f, .070f,0,.034f,
-      .070f,0,0, .084f,0,-.010f, .084f,0,.010f);
-  private final float[] projection = new float[16], view = new float[16], model = new float[16],
-      pv = new float[16], mvp = new float[16];
+    .070f,
+    0,
+    -.034f,
+    .147f,
+    0,
+    -.034f,
+    .070f,
+    0,
+    .034f,
+    .147f,
+    0,
+    .034f,
+    .070f,
+    0,
+    -.034f,
+    .147f,
+    0,
+    -.034f,
+    .147f,
+    0,
+    .034f,
+    .070f,
+    0,
+    .034f,
+    .070f,
+    0,
+    0,
+    .084f,
+    0,
+    -.010f,
+    .084f,
+    0,
+    .010f
+  );
+  private final float[] projection = new float[16],
+    view = new float[16],
+    model = new float[16],
+    pv = new float[16],
+    mvp = new float[16];
   private int feed, background, overlay, position, coords, point, transform, colour;
-  private int width, height, rotation = -1;
+  private int width,
+    height,
+    rotation = -1;
   private boolean failed;
   private final VisualRule.Run run = new VisualRule.Run();
   private Anchor anchor;
@@ -102,9 +144,10 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     this.listener = listener;
   }
 
-  @Override public void onSurfaceCreated(GL10 unused, EGLConfig config) {
+  @Override
+  public void onSurfaceCreated(GL10 unused, EGLConfig config) {
     try {
-      glClearColor(.09f,.13f,.14f,1);
+      glClearColor(.09f, .13f, .14f, 1);
       int[] names = new int[1];
       glGenTextures(1, names, 0);
       feed = names[0];
@@ -124,19 +167,25 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
       transform = glGetUniformLocation(overlay, "mvp");
       colour = glGetUniformLocation(overlay, "colour");
       rotation = -1;
-    } catch (RuntimeException | LinkageError error) { fail(); }
+    } catch (RuntimeException | LinkageError error) {
+      fail();
+    }
   }
 
-  @Override public void onSurfaceChanged(GL10 unused, int width, int height) {
+  @Override
+  public void onSurfaceChanged(GL10 unused, int width, int height) {
     this.width = width;
     this.height = height;
     rotation = -1;
     glViewport(0, 0, width, height);
   }
 
-  @Override public void onDrawFrame(GL10 unused) {
+  @Override
+  public void onDrawFrame(GL10 unused) {
     glClear(GL_COLOR_BUFFER_BIT);
-    if (failed || width == 0 || height == 0 || surface.getDisplay() == null) return;
+    if (
+      failed || width == 0 || height == 0 || surface.getDisplay() == null
+    ) return;
     try {
       int displayRotation = surface.getDisplay().getRotation();
       boolean changed = rotation != displayRotation;
@@ -146,13 +195,19 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
         session.setDisplayGeometry(rotation, width, height);
       }
       Frame frame = session.update();
-      if (!stream.current(frame.getTimestamp(), SystemClock.elapsedRealtime())) {
+      if (
+        !stream.current(frame.getTimestamp(), SystemClock.elapsedRealtime())
+      ) {
         lost("No fresh camera frame. Hold still or restart AR.");
         return;
       }
       if (changed || frame.hasDisplayGeometryChanged()) {
-        frame.transformCoordinates2d(Coordinates2d.OPENGL_NORMALIZED_DEVICE_COORDINATES,
-          quad, Coordinates2d.TEXTURE_NORMALIZED, uv);
+        frame.transformCoordinates2d(
+          Coordinates2d.OPENGL_NORMALIZED_DEVICE_COORDINATES,
+          quad,
+          Coordinates2d.TEXTURE_NORMALIZED,
+          uv
+        );
         texture.rewind();
         texture.put(uv).rewind();
       }
@@ -168,28 +223,40 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
       glDisableVertexAttribArray(coords);
       track(frame);
       if (glGetError() != GL_NO_ERROR) fail();
-    } catch (Exception | LinkageError unavailable) { fail(); }
+    } catch (Exception | LinkageError unavailable) {
+      fail();
+    }
   }
 
   private void track(Frame frame) {
     Camera camera = frame.getCamera();
     if (camera.getTrackingState() != TrackingState.TRACKING) {
-      lost(switch (camera.getTrackingFailureReason()) {
-        case INSUFFICIENT_LIGHT -> "Increase diffuse light. Avoid glare.";
-        case EXCESSIVE_MOTION -> "Move more slowly and steady the camera.";
-        case INSUFFICIENT_FEATURES -> "Include a textured surface around the marker.";
-        case CAMERA_UNAVAILABLE -> "Camera unavailable. Close other camera apps.";
-        default -> "Finding camera pose. Move slowly across the desk.";
-      });
+      lost(
+        switch (camera.getTrackingFailureReason()) {
+          case INSUFFICIENT_LIGHT -> "Increase diffuse light. Avoid glare.";
+          case EXCESSIVE_MOTION -> "Move more slowly and steady the camera.";
+          case INSUFFICIENT_FEATURES -> "Include a textured surface around the marker.";
+          case CAMERA_UNAVAILABLE -> "Camera unavailable. Close other camera apps.";
+          default -> "Finding camera pose. Move slowly across the desk.";
+        }
+      );
       return;
     }
-    for (AugmentedImage image : frame.getUpdatedTrackables(AugmentedImage.class)) {
+    for (AugmentedImage image : frame.getUpdatedTrackables(
+      AugmentedImage.class
+    )) {
       if (VisualRule.MARKER.equals(image.getName())) marker = image;
     }
-    if (marker == null || marker.getTrackingState() != TrackingState.TRACKING
-        || marker.getTrackingMethod() != AugmentedImage.TrackingMethod.FULL_TRACKING) {
-      lost(marker == null ? "Fill half the view with the flat tray print." :
-        "Reference lost. Show the entire print again.");
+    if (
+      marker == null ||
+      marker.getTrackingState() != TrackingState.TRACKING ||
+      marker.getTrackingMethod() != AugmentedImage.TrackingMethod.FULL_TRACKING
+    ) {
+      lost(
+        marker == null
+          ? "Fill half the view with the flat tray print."
+          : "Reference lost. Show the entire print again."
+      );
       return;
     }
     Pose centre = marker.getCenterPose();
@@ -200,8 +267,12 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     }
     Pose anchored = anchor.getPose();
     Pose delta = anchored.inverse().compose(centre);
-    if (Math.abs(delta.tx()) > .018f || Math.abs(delta.ty()) > .018f
-        || Math.abs(delta.tz()) > .018f || Math.abs(delta.qw()) < .995f) {
+    if (
+      Math.abs(delta.tx()) > .018f ||
+      Math.abs(delta.ty()) > .018f ||
+      Math.abs(delta.tz()) > .018f ||
+      Math.abs(delta.qw()) < .995f
+    ) {
       lost("Reference shifted. Hold the print still and rescan.");
       return;
     }
@@ -229,7 +300,10 @@ final class MarkerRenderer implements GLSurfaceView.Renderer {
     glDrawArrays(GL_TRIANGLES, 8, 3);
     glDisable(GL_BLEND);
     glDisableVertexAttribArray(point);
-    if (stream.advanced) publish("Reference visible. Align the loose board with the zone, USB toward the triangle.", frames);
+    if (stream.advanced) publish(
+      "Reference visible. Align the loose board with the zone, USB toward the triangle.",
+      frames
+    );
   }
 
   private void lost(String hint) {

@@ -85,7 +85,12 @@ final class OrbitDock extends LinearLayout {
     super.onDraw(c);
     int w = getWidth(),
       h = getHeight();
-    if (source == null || w == 0) return;
+    if (w == 0) return;
+    if (source == null) {
+      brush.setColor(0xfff7f7f4);
+      c.drawRect(0, 0, w, h, brush);
+      return;
+    }
     float scale = Math.max(
       (float) w / photo.getWidth(),
       (float) h / photo.getHeight()

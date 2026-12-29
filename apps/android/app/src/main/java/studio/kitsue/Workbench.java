@@ -6,6 +6,8 @@ import android.graphics.drawable.GradientDrawable;
 import android.util.LruCache;
 import android.view.*;
 import android.widget.*;
+import java.util.concurrent.*;
+import java.util.function.Consumer;
 
 // A shallow light field plus two independent planes. No per-frame bitmap capture.
 final class Workbench extends FrameLayout {
@@ -14,6 +16,8 @@ final class Workbench extends FrameLayout {
   final ImageView rear, front;
   final View light;
   int current;
+  private volatile int generation;
+  private final ExecutorService decoder = Executors.newSingleThreadExecutor();
 
   Workbench(Context context) {
     super(context);
@@ -37,21 +41,49 @@ final class Workbench extends FrameLayout {
     addView(light);
   }
 
-  Bitmap photo(int id) {
-    Bitmap found = photos.get(id);
-    if (found == null) {
-      found = BitmapFactory.decodeResource(getResources(), id);
-      photos.put(id, found);
+  // The screen can change before decode completes. Never deliver an old route's image.
+  void photo(int id, Consumer<Bitmap> show) {
+    Bitmap hit = photos.get(id);
+    if (hit != null) {
+      show.accept(hit);
+      return;
     }
-    return found;
+    int token = generation;
+    decoder.execute(() -> {
+      if (token != generation) return;
+      Bitmap decoded = photos.get(id);
+      if (decoded == null) {
+        decoded = BitmapFactory.decodeResource(getResources(), id);
+        if (decoded == null) return;
+        decoded.prepareToDraw();
+        photos.put(id, decoded);
+      }
+      Bitmap image = decoded;
+      post(() -> {
+        if (generation == token && !decoder.isShutdown()) show.accept(image);
+      });
+    });
   }
 
-  void show(int id, boolean animate, boolean plain) {
+  void close() {
+    generation++;
+    decoder.shutdownNow();
+    photos.evictAll();
+  }
+
+  void show(int id, boolean animate, boolean plain, OrbitDock dock) {
+    generation++;
     setVisibility(plain ? GONE : VISIBLE);
-    if (plain || id == current) return;
+    photo(id, image -> {
+      dock.scene(image, plain);
+      if (!plain && current != id) transition(id, image, animate && isShown());
+    });
+  }
+
+  private void transition(int id, Bitmap image, boolean animate) {
     stop();
-    rear.setImageBitmap(current == 0 ? null : photo(current));
-    front.setImageBitmap(photo(id));
+    rear.setImageDrawable(front.getDrawable());
+    front.setImageBitmap(image);
     current = id;
     if (!animate) return;
     rear.setAlpha(1f);

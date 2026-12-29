@@ -202,7 +202,8 @@ final class Advisor {
   static Draft draft(Engine e, String description) {
     String query = description
       .toLowerCase(Locale.ROOT)
-      .replace("wi-fi", "wifi");
+      .replaceAll("wi[ -]?fi", "wifi")
+      .replaceAll("high[ -]?voltage|(?:220|230)\\s*(?:volts?|v)\\b", "mains");
     if (
       query.matches(
         "(?s).*\\b(mains|230v|drone|medical|weapon|220v|battery)\\b.*"
@@ -252,7 +253,9 @@ final class Advisor {
       ids.subList(0, Math.min(3, ids.size())),
       (ids.isEmpty()
         ? "No matching pattern. Keep a manual plan."
-        : "Possible patterns. Verify the target and test conditions.") +
+        : unknown.isEmpty()
+          ? "Matching patterns. Verify the exact target and test conditions."
+          : "Partial match. Resolve unmatched requirements before building.") +
         (unknown.isEmpty()
           ? ""
           : "\nUnmatched words · " + String.join(", ", unknown))
@@ -270,7 +273,57 @@ final class Advisor {
     for (int i = 0; i < all.length(); i++) if (
       !"photo".equals(all.optJSONObject(i).optString("format"))
     ) notes.put(all.optJSONObject(i));
+    JSONArray revisions = new JSONArray();
+    JSONArray history = x.optJSONArray("history");
+    if (history != null) for (int i = 0; i < history.length(); i++) {
+      JSONObject item = history.optJSONObject(i);
+      revisions.put(
+        obj(
+          "revision",
+          item.optInt("rev"),
+          "target",
+          item.optString("id"),
+          "objective",
+          item.optString("goal"),
+          "reportedSteps",
+          item.optInt("done"),
+          "savedSnippet",
+          !item.optString("code").isEmpty()
+        )
+      );
+    }
+    JSONArray references = new JSONArray();
+    JSONArray refs = p.optJSONArray("refs");
+    if (refs != null) for (int i = 0; i < refs.length(); i++) {
+      String url = e.catalog
+        .optJSONObject("sources")
+        .optString(refs.optString(i));
+      if (!url.isEmpty()) references.put(url);
+    }
     return obj(
+      "format",
+      "kitsue-portfolio-3",
+      "problem",
+      x.optString("original"),
+      "requirements",
+      x.optString("constraints"),
+      "history",
+      revisions,
+      "references",
+      references,
+      "codeReference",
+      p.has("bom")
+        ? p.optString("id") +
+            " · revision " +
+            x.optInt("rev") +
+            (x.has("code") ? " · edited locally" : " · template")
+        : "Manual",
+      "provenance",
+      "Simulation is idealised. Diagnostics, steps and notes are student reports. A tracked print never verifies wiring.",
+      "path",
+      p.optString("path"),
+      "expectedTests",
+      p.optJSONArray("tests"),
       "objective",
       x.optString("goal"),
       "revision",

@@ -21,10 +21,16 @@ public final class Notebook extends AndroidViewModel {
 
   private static Snapshots.Slot slot(SharedPreferences prefs) {
     return new Snapshots.Slot() {
-      public String read() { return prefs.getString("v1", null); }
-      public boolean write(String value) { return prefs.edit().putString("v1", value).commit(); }
+      public String read() {
+        return prefs.getString("v1", null);
+      }
+
+      public boolean write(String value) {
+        return prefs.edit().putString("v1", value).commit();
+      }
     };
   }
+
   String route = "",
     preview = "uno";
   int index = -1;
@@ -38,8 +44,11 @@ public final class Notebook extends AndroidViewModel {
         int n;
         while ((n = in.read(chunk)) != -1) buffer.write(chunk, 0, n);
         engine = new Engine(buffer.toString("UTF-8"));
-        snapshots = new Snapshots(slot(app.getSharedPreferences("workshop", 0)),
-            slot(app.getSharedPreferences("workshop_previous", 0)), engine);
+        snapshots = new Snapshots(
+          slot(app.getSharedPreferences("workshop", 0)),
+          slot(app.getSharedPreferences("workshop_previous", 0)),
+          engine
+        );
         state = snapshots.load();
         JSONObject kit = state.getJSONObject("kit");
         JSONObject profile = state.getJSONObject("profile");
@@ -68,7 +77,9 @@ public final class Notebook extends AndroidViewModel {
   void recover() {
     if (!"recover".equals(status.getValue())) return;
     status.setValue("loading");
-    io.execute(() -> status.postValue(snapshots.save(state.toString()) ? "ready" : "recover"));
+    io.execute(() ->
+      status.postValue(snapshots.save(state.toString()) ? "ready" : "recover")
+    );
   }
 
   void save(String event) {
@@ -79,7 +90,6 @@ public final class Notebook extends AndroidViewModel {
       unsaved.postValue(!success);
       if (!success) {
         log("write_error");
-
       }
     });
   }

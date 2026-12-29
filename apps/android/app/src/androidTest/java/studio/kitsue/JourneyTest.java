@@ -66,6 +66,7 @@ public class JourneyTest {
         .check(matches(isDisplayed()));
       tap("Back");
       tap("Interactive lab");
+      tap("Reset inputs");
       tap("Record simulation");
       onView(withText(containsString("AND 0")))
         .perform(scrollTo())
@@ -127,6 +128,8 @@ public class JourneyTest {
       onView(withText("Fixture manual idea"))
         .perform(scrollTo())
         .check(matches(isDisplayed()));
+      tap("Restore revision 1");
+      onView(withText("Cancel")).perform(click());
       onView(withText(startsWith("A narrower goal")))
         .perform(scrollTo())
         .check(matches(isDisplayed()));

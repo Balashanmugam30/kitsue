@@ -43,12 +43,13 @@ final class WorkshopTools {
           View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
         String[] captions = new String[v.length];
+        SeekBar[] controls = new SeekBar[v.length];
         for (int j = 0; j < v.length; j++) {
           int index = j;
           String name = lab.labels()[j];
           TextView label = a.text("", 16, MainActivity.INK);
           a.add(label, 8);
-          SeekBar bar = new SeekBar(a);
+          SeekBar bar = (controls[j] = new SeekBar(a));
           bar.setMin(lab.min()[j]);
           bar.setMax(lab.max()[j]);
           bar.setProgress(v[j]);
@@ -79,6 +80,11 @@ final class WorkshopTools {
           update.run();
         }
         a.add(output, 10);
+        a.action("Reset inputs", R.drawable.ic_retry, () -> {
+          for (int j = 0; j < controls.length; j++) controls[j].setProgress(
+            lab.start()[j]
+          );
+        });
         a.primary("Record simulation", () ->
           a.addNote(
             "Simulation",
@@ -114,7 +120,8 @@ final class WorkshopTools {
 
   void diagnose() {
     JSONArray trees = a.e.catalog.optJSONArray("diagnostics");
-    String[] names = new String[trees.length()];
+    String[] names = new String[trees.length() + 1];
+    names[trees.length()] = "Other or unknown";
     for (int i = 0; i < names.length; i++) names[i] = trees
       .optJSONObject(i)
       .optString("symptom");
@@ -131,6 +138,12 @@ final class WorkshopTools {
     a.add(next, 10);
     a.action("Suggest next check", R.drawable.ic_trouble, () -> {
       JSONObject t = trees.optJSONObject(symptom.getSelectedItemPosition());
+      if (t == null) {
+        next.setText(
+          R.string.symptom_unsupported
+        );
+        return;
+      }
       int i = answer.getSelectedItemPosition();
       if (i == 0) {
         next.setText(t.optString("question"));
@@ -149,7 +162,11 @@ final class WorkshopTools {
     );
     symptom.setOnItemSelectedListener(
       onSelect(i -> {
-        ask.setText(trees.optJSONObject(i).optString("question"));
+        ask.setText(
+          i == trees.length()
+            ? "Describe the symptom in your journal."
+            : trees.optJSONObject(i).optString("question")
+        );
         answer.setSelection(0);
         retest.setSelection(0);
         next.setText("");
@@ -162,6 +179,12 @@ final class WorkshopTools {
       })
     );
     a.action("Record diagnostic", R.drawable.ic_journal, () -> {
+      if (symptom.getSelectedItemPosition() == trees.length()) {
+        a.toast(
+          "Record an observation in Journal. This symptom is unsupported."
+        );
+        return;
+      }
       if (answer.getSelectedItemPosition() == 0 || next.length() == 0) {
         a.toast("Choose an observation and request a check.");
         return;
@@ -197,7 +220,10 @@ final class WorkshopTools {
       LinearLayout parent = a.page;
       a.page = suggestions;
       suggestions.removeAllViews();
-      Advisor.Draft draft = Advisor.draft(a.e, a.str(input));
+      Advisor.Draft draft = Advisor.draft(
+        a.e,
+        a.str(input) + " " + a.str(tools) + " " + a.str(output)
+      );
       a.body(draft.message());
       if (a.str(tools).isEmpty()) a.body("Which board and tools do you have?");
       if (a.str(output).isEmpty()) a.body("What should the result look like?");
@@ -367,8 +393,15 @@ final class WorkshopTools {
       return;
     }
     JSONObject x = a.projects.optJSONObject(a.book.index);
-    if (!VisualRule.supports(a.pattern(x)) || !"Build".equals(a.book.route)
-        || !VisualRule.sameRevision(x, result.getStringExtra("project"), result.getIntExtra("revision",-1))) {
+    if (
+      !VisualRule.supports(a.pattern(x)) ||
+      !"Build".equals(a.book.route) ||
+      !VisualRule.sameRevision(
+        x,
+        result.getStringExtra("project"),
+        result.getIntExtra("revision", -1)
+      )
+    ) {
       a.toast("Open Build in an Uno R3 project to attach this practice check.");
       return;
     }
@@ -395,8 +428,14 @@ final class WorkshopTools {
           "?\n" +
           summary,
         () -> {
-          if (a.projects.optJSONObject(a.book.index) != x || !VisualRule.sameRevision(x,
-              result.getStringExtra("project"), result.getIntExtra("revision",-1))) {
+          if (
+            a.projects.optJSONObject(a.book.index) != x ||
+            !VisualRule.sameRevision(
+              x,
+              result.getStringExtra("project"),
+              result.getIntExtra("revision", -1)
+            )
+          ) {
             a.toast("The project changed. Repeat the check.");
             return;
           }

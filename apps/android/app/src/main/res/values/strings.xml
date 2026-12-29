@@ -9,4 +9,7 @@
   <string name="camera_state_8">AR is available. Camera permission is needed to see the marker.</string>
   <string name="camera_state_9">After setup, check availability again.</string>
   <string name="camera_state_10">Preparing the tray reference…</string>
+  <string name="uncertain">Uncertain</string>
+  <string name="tracking_paused">Tracking paused. Disregard the previous guide until the reference returns.</string>
+  <string name="symptom_unsupported">No supported check for this symptom. Stop and ask a qualified person to review your setup.</string>
 </resources>

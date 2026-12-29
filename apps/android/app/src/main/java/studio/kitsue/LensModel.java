@@ -31,7 +31,8 @@ final class LensModel {
   private final float[] hidden;
   private final Layer first, second, third, output;
   private final float[] one, two;
-  private static final String RGB_DIGEST = "65082ce948734ecc074b9f9902ff6f6e5af9d89b2a472aa504d21ec619c7f7bb";
+  private static final String RGB_DIGEST =
+    "65082ce948734ecc074b9f9902ff6f6e5af9d89b2a472aa504d21ec619c7f7bb";
 
   static LensModel load(InputStream src) throws IOException, JSONException {
     return read(src, false);
@@ -41,7 +42,9 @@ final class LensModel {
     return read(src, true);
   }
 
-  private static LensModel read(InputStream src,boolean rgb) throws IOException, JSONException {
+  private static LensModel read(InputStream src, boolean rgb)
+    throws IOException, JSONException
+  {
     ByteArrayOutputStream buffer = new ByteArrayOutputStream();
     byte[] bytes = new byte[8192];
     int n;
@@ -56,14 +59,15 @@ final class LensModel {
       StringBuilder hex = new StringBuilder();
       for (byte value : MessageDigest.getInstance("SHA-256").digest(bytes))
         hex.append(Integer.toHexString(256 + (value & 255)), 1, 3);
-      if (!(rgb ? RGB_DIGEST : EXPECTED).contentEquals(hex)) throw new IOException(
-        "Model integrity check failed"
-      );
+      if (
+        !(rgb ? RGB_DIGEST : EXPECTED).contentEquals(hex)
+      ) throw new IOException("Model integrity check failed");
     } catch (GeneralSecurityException failure) {
       throw new IOException("Cannot check model", failure);
     }
     return new LensModel(
-      new JSONObject(new String(bytes, StandardCharsets.UTF_8)), rgb
+      new JSONObject(new String(bytes, StandardCharsets.UTF_8)),
+      rgb
     );
   }
 
@@ -80,8 +84,11 @@ final class LensModel {
     JSONArray layers = data.getJSONArray("layers");
     if (
       !version.matches("[a-zA-Z0-9_.-]{1,32}") ||
-      (rgb ? !version.equals("rgb-1") || names.length()!=8 :
-      !data.getBoolean("experimental") || width != 192 || data.getInt("size") != SIZE) ||
+      (rgb
+        ? !version.equals("rgb-1") || names.length() != 8
+        : !data.getBoolean("experimental") ||
+          width != 192 ||
+          data.getInt("size") != SIZE) ||
       layers.length() != 4 ||
       names.length() < 2 ||
       names.length() > 10 ||
@@ -98,9 +105,9 @@ final class LensModel {
     }
     hidden = new float[width];
     scores = new float[labels.length];
-    pixels = new float[rgb ? 3072 : SIZE*SIZE];
-    one = new float[rgb ? 24*15*15 : 12*11*11];
-    two = new float[rgb ? 40*6*6 : 24*4*4];
+    pixels = new float[rgb ? 3072 : SIZE * SIZE];
+    one = new float[rgb ? 24 * 15 * 15 : 12 * 11 * 11];
+    two = new float[rgb ? 40 * 6 * 6 : 24 * 4 * 4];
     first = new Layer(layers.getJSONObject(0), rgb ? 27 : 9, rgb ? 24 : 12);
     second = new Layer(layers.getJSONObject(1), rgb ? 216 : 108, rgb ? 40 : 24);
     third = new Layer(layers.getJSONObject(2), rgb ? 360 : 216, rgb ? 64 : 48);
@@ -196,7 +203,7 @@ final class LensModel {
     int side = Math.min(w, h);
     if (
       (!color && dst.length != SIZE * SIZE) ||
-      color && pitch != 4 ||
+      (color && pitch != 4) ||
       side < size ||
       side > 16384 ||
       rotation % 90 != 0 ||
@@ -234,20 +241,20 @@ final class LensModel {
           case 270 -> a;
           default -> b;
         };
-        int index = offset + sy*stride + sx*pitch;
-        int v = y.get(index)&255;
-        int pixel = j*size+i;
-        dst[pixel] = (v-127.5f)/127.5f;
+        int index = offset + sy * stride + sx * pitch;
+        int v = y.get(index) & 255;
+        int pixel = j * size + i;
+        dst[pixel] = (v - 127.5f) / 127.5f;
         if (color) {
-          int green = y.get(index+1)&255, blue=y.get(index+2)&255;
-          dst[1024+pixel] = (green-127.5f)/127.5f;
-          dst[2048+pixel] = (blue-127.5f)/127.5f;
-          v=(77*v+150*green+29*blue)>>8;
+          int green = y.get(index + 1) & 255,
+            blue = y.get(index + 2) & 255;
+          dst[1024 + pixel] = (green - 127.5f) / 127.5f;
+          dst[2048 + pixel] = (blue - 127.5f) / 127.5f;
+          v = (77 * v + 150 * green + 29 * blue) >> 8;
         }
         min = Math.min(min, v);
         max = Math.max(max, v);
         sum += v;
-
       }
     }
     return max - min >= 32 && sum > size * size * 25 && sum < size * size * 235;
@@ -289,10 +296,8 @@ final class LensModel {
         candidate = null;
         return null;
       }
-      if (
-        !label.equals(candidate) ||
-        timeNs - previous > 800_000_000L
-      ) count = 0;
+      if (!label.equals(candidate) || timeNs - previous > 800_000_000L) count =
+        0;
       candidate = label;
       previous = timeNs;
       return ++count >= 4 ? candidate : null;

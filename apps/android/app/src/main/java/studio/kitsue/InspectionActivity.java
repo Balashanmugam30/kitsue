@@ -20,20 +20,27 @@ import androidx.core.view.WindowInsetsCompat;
 
 /** Private, scrollable instrument pages that inherit the host's palette and body font. */
 abstract class InspectionActivity extends ComponentActivity {
+
   LinearLayout page;
   TextView status;
   private final androidx.activity.result.ActivityResultLauncher<String> permission =
-    registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-      if (granted) onCameraGranted();
-      else status.setText(R.string.camera_state_1);
-    });
+    registerForActivityResult(
+      new ActivityResultContracts.RequestPermission(),
+      granted -> {
+        if (granted) onCameraGranted();
+        else status.setText(R.string.camera_state_1);
+      }
+    );
 
-  @Override protected void onCreate(Bundle saved) {
+  @Override
+  protected void onCreate(Bundle saved) {
     super.onCreate(saved);
     ScrollView scroll = new ScrollView(this);
     ViewCompat.setOnApplyWindowInsetsListener(scroll, (v, insets) -> {
-      var pad = insets.getInsets(WindowInsetsCompat.Type.systemBars() |
-        WindowInsetsCompat.Type.displayCutout());
+      var pad = insets.getInsets(
+        WindowInsetsCompat.Type.systemBars() |
+          WindowInsetsCompat.Type.displayCutout()
+      );
       v.setPadding(pad.left, pad.top, pad.right, pad.bottom);
       return insets;
     });
@@ -45,10 +52,14 @@ abstract class InspectionActivity extends ComponentActivity {
   }
 
   void camera() {
-    if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+    if (
+      checkSelfPermission(Manifest.permission.CAMERA) ==
+      PackageManager.PERMISSION_GRANTED
+    ) {
       onCameraGranted();
     } else permission.launch(Manifest.permission.CAMERA);
   }
+
   abstract void onCameraGranted();
 
   int dp(int value) {
@@ -56,7 +67,10 @@ abstract class InspectionActivity extends ComponentActivity {
   }
 
   <T extends View> T add(T view, int height) {
-    var params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height);
+    var params = new LinearLayout.LayoutParams(
+      ViewGroup.LayoutParams.MATCH_PARENT,
+      height
+    );
     params.topMargin = dp(10);
     page.addView(view, params);
     return view;
@@ -86,20 +100,33 @@ abstract class InspectionActivity extends ComponentActivity {
     button.setTextColor(getColor(primary ? R.color.white : R.color.ink));
     GradientDrawable shape = new GradientDrawable();
     shape.setCornerRadius(dp(26));
-    shape.setColor(new ColorStateList(
-      new int[][]{{android.R.attr.state_focused}, {android.R.attr.state_pressed}, {}},
-      new int[]{getColor(primary ? R.color.ink : R.color.silver),
-        getColor(primary ? R.color.ink : R.color.silver),
-        getColor(primary ? R.color.action : R.color.white)}));
+    shape.setColor(
+      new ColorStateList(
+        new int[][] {
+          { android.R.attr.state_focused },
+          { android.R.attr.state_pressed },
+          {},
+        },
+        new int[] {
+          getColor(primary ? R.color.ink : R.color.silver),
+          getColor(primary ? R.color.ink : R.color.silver),
+          getColor(primary ? R.color.action : R.color.white),
+        }
+      )
+    );
     button.setBackground(shape);
     button.setOnClickListener(v -> run.run());
     return button;
   }
 
   void returnObservation(String json) {
-    setResult(RESULT_OK, new Intent().putExtra("observation", json)
-      .putExtra("project", getIntent().getStringExtra("project"))
-      .putExtra("revision", getIntent().getIntExtra("revision", -1)));
+    setResult(
+      RESULT_OK,
+      new Intent()
+        .putExtra("observation", json)
+        .putExtra("project", getIntent().getStringExtra("project"))
+        .putExtra("revision", getIntent().getIntExtra("revision", -1))
+    );
     finish();
   }
 }

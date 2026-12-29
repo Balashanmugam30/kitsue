@@ -145,6 +145,28 @@ final class Engine {
     return matches;
   }
 
+  static JSONObject restore(
+    JSONObject active,
+    JSONObject earlier,
+    String stamp
+  ) {
+    JSONObject next = revision(
+      active,
+      earlier.optString("id"),
+      earlier.optString("goal"),
+      earlier.optString("constraints"),
+      stamp
+    );
+    if (earlier.has("budget")) set(next, "budget", earlier.optInt("budget"));
+    else next.remove("budget");
+    if (!earlier.optString("code").isEmpty()) set(
+      next,
+      "code",
+      earlier.optString("code")
+    );
+    return next;
+  }
+
   static JSONObject revision(
     JSONObject old,
     String id,

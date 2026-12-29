@@ -5,19 +5,27 @@ import org.json.JSONObject;
 
 /** Checks visibility of the printed reference alone. No image can certify a circuit. */
 final class VisualRule {
+
   static final String MARKER = "tray-v1";
   static final String VERSION = "reference-1";
 
   static boolean sameRevision(JSONObject project, String id, int revision) {
-    return id != null && !id.isEmpty() && id.equals(project.optString("uuid"))
-        && revision > 0 && revision == project.optInt("rev");
+    return (
+      id != null &&
+      !id.isEmpty() &&
+      id.equals(project.optString("uuid")) &&
+      revision > 0 &&
+      revision == project.optInt("rev")
+    );
   }
 
   // Sensor timestamps and elapsed real time need not share a clock origin.
   // A repeated texture can be drawn briefly but must never renew evidence.
   static final class Freshness {
+
     private long latest, received;
     boolean advanced;
+
     boolean current(long timestamp, long nowMs) {
       advanced = timestamp > latest;
       if (advanced) {
@@ -29,13 +37,27 @@ final class VisualRule {
   }
 
   static boolean supports(JSONObject plan) {
-    return plan != null && "uno".equals(plan.optString("controller"))
-        && plan.optJSONObject("bom") != null && plan.optJSONObject("bom").optInt("uno") == 1;
+    return (
+      plan != null &&
+      "uno".equals(plan.optString("controller")) &&
+      plan.optJSONObject("bom") != null &&
+      plan.optJSONObject("bom").optInt("uno") == 1
+    );
   }
 
-  static String decide(String task, boolean visible, String marker, int frames, boolean confirmed) {
-    if (!"marker".equals(task) && !"placement".equals(task)) return "unsupported";
-    if (!visible || marker == null || marker.isEmpty()) return "insufficient_visibility";
+  static String decide(
+    String task,
+    boolean visible,
+    String marker,
+    int frames,
+    boolean confirmed
+  ) {
+    if (
+      !"marker".equals(task) && !"placement".equals(task)
+    ) return "unsupported";
+    if (
+      !visible || marker == null || marker.isEmpty()
+    ) return "insufficient_visibility";
     if (frames < 5 || frames > 10000) return "uncertain";
     if (!MARKER.equals(marker)) return "mismatch";
     // A person's decision is a separate field and never promotes an automatic outcome.
@@ -55,11 +77,19 @@ final class VisualRule {
     };
     try {
       return new JSONObject()
-        .put("task", task).put("model", observed ? "ARCore SDK 1.58.0" : "none")
-        .put("rule", VERSION).put("source", observed ? "arcore" : "manual")
-        .put("result", result).put("reason", reason).put("confirmed", confirmed)
-        .put("timestamp", System.currentTimeMillis()).put("confidence", JSONObject.NULL)
-        .put("visible", observed).put("marker", marker).put("frames", frames).toString();
+        .put("task", task)
+        .put("model", observed ? "ARCore SDK 1.58.0" : "none")
+        .put("rule", VERSION)
+        .put("source", observed ? "arcore" : "manual")
+        .put("result", result)
+        .put("reason", reason)
+        .put("confirmed", confirmed)
+        .put("timestamp", System.currentTimeMillis())
+        .put("confidence", JSONObject.NULL)
+        .put("visible", observed)
+        .put("marker", marker)
+        .put("frames", frames)
+        .toString();
     } catch (JSONException unexpected) {
       throw new IllegalStateException(unexpected);
     }
@@ -67,8 +97,10 @@ final class VisualRule {
 
   /** Requires distinct, consecutive frames. A pause or a stale observation invalidates the run. */
   static final class Run {
+
     private long last;
     private int count;
+
     int observe(long timestampNs, boolean fullTracking) {
       if (!fullTracking || timestampNs <= 0) {
         last = 0;
