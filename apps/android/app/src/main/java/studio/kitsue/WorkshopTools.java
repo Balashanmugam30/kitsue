@@ -122,7 +122,7 @@ final class WorkshopTools {
     JSONArray trees = a.e.catalog.optJSONArray("diagnostics");
     String[] names = new String[trees.length() + 1];
     names[trees.length()] = "Other or unknown";
-    for (int i = 0; i < names.length; i++) names[i] = trees
+    for (int i = 0; i < trees.length(); i++) names[i] = trees
       .optJSONObject(i)
       .optString("symptom");
     Spinner symptom = a.choice("Symptom", names, 0);
@@ -139,9 +139,7 @@ final class WorkshopTools {
     a.action("Suggest next check", R.drawable.ic_trouble, () -> {
       JSONObject t = trees.optJSONObject(symptom.getSelectedItemPosition());
       if (t == null) {
-        next.setText(
-          R.string.symptom_unsupported
-        );
+        next.setText(R.string.symptom_unsupported);
         return;
       }
       int i = answer.getSelectedItemPosition();

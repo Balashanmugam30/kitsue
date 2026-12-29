@@ -3,6 +3,7 @@ package studio.kitsue;
 import static androidx.test.espresso.Espresso.*;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.*;
 
@@ -60,7 +61,7 @@ public class JourneyTest {
       tap("Placement guide");
       tap("I checked placement by hand");
       onView(withText("Record check")).perform(click());
-      onView(withText("Confirm")).perform(click());
+      onView(withText("Confirm")).inRoot(isDialog()).perform(click());
       onView(withText(containsString("insufficient_visibility")))
         .perform(scrollTo())
         .check(matches(isDisplayed()));
@@ -74,9 +75,9 @@ public class JourneyTest {
       tap("Back");
       tap("Smart Swap");
       tap("Switch to ESP32");
-      onView(withText("Cancel")).perform(click());
+      onView(withText("Cancel")).inRoot(isDialog()).perform(click());
       tap("Switch to ESP32");
-      onView(withText("Confirm")).perform(click());
+      onView(withText("Confirm")).inRoot(isDialog()).perform(click());
       onView(withText("Wi-Fi tally counter")).check(matches(isDisplayed()));
       onView(withText("Parts · ₹724")).check(matches(isDisplayed()));
       tap("Continue build");
@@ -123,13 +124,13 @@ public class JourneyTest {
         androidx.test.espresso.action.ViewActions.closeSoftKeyboard()
       );
       tap("Save revision");
-      onView(withText("Confirm")).perform(click());
+      onView(withText("Confirm")).inRoot(isDialog()).perform(click());
       tap("Project tools");
       onView(withText("Fixture manual idea"))
         .perform(scrollTo())
         .check(matches(isDisplayed()));
       tap("Restore revision 1");
-      onView(withText("Cancel")).perform(click());
+      onView(withText("Cancel")).inRoot(isDialog()).perform(click());
       onView(withText(startsWith("A narrower goal")))
         .perform(scrollTo())
         .check(matches(isDisplayed()));
