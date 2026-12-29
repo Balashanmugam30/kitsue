@@ -224,10 +224,15 @@ test("Local planner uses the loopback API and recovers", async ({ page }) => {
 test("K03 prevents unsupported matches and preserves keyboard retry", async ({
   page,
 }) => {
-  await page.goto("/#ideas");
+  // Fragment navigation can move focus during a key press. Direct links are
+  // covered above. Start this keyboard journey after navigation has settled.
+  await page.goto("/");
+  await page.waitForFunction(() => sessionStorage.getItem("kitsue-intro"));
   const planner = page.locator(".planner");
   const summary = planner.locator("summary").first();
-  await summary.press("Enter");
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(planner).toHaveAttribute("open", "");
   const idea = planner.getByLabel("Optional idea");
   await idea.fill("230 V counter");
@@ -267,11 +272,18 @@ test("planner honours a keyboard open before hydration", async ({ page }) => {
   });
   const planner = page.locator(".planner");
   try {
-    await page.goto("/#ideas", { waitUntil: "commit" });
-    await planner.locator("summary").first().press("Enter");
+    await page.goto("/", { waitUntil: "commit" });
+    await page.waitForFunction(() => document.readyState !== "loading");
+    const summary = planner.locator("summary").first();
+    await expect(summary).toBeVisible();
+    await summary.scrollIntoViewIfNeeded();
+    await summary.focus();
+    await expect(summary).toBeFocused();
+    await page.keyboard.press("Enter");
     await expect(planner).toHaveAttribute("open", "");
   } finally {
     release();
   }
+  await page.waitForLoadState("load");
   await expect(planner.getByLabel("Optional idea")).toBeVisible();
 });
