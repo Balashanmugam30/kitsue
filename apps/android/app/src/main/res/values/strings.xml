@@ -1,1 +1,12 @@
-<resources><string name="outputs">Sum %1$d · Carry %2$d</string></resources>
+<resources><string name="outputs">Sum %1$d · Carry %2$d</string>
+  <string name="camera_state_1">Camera permission denied. Retry or continue without a camera.</string>
+  <string name="camera_state_2">One item only</string>
+  <string name="camera_state_3">Suggestion expired. Hold one item steady.</string>
+  <string name="camera_state_4">Loading local model…</string>
+  <string name="camera_state_5">Opening rear camera…</string>
+  <string name="camera_state_6">Tracking expired. Show the reference again.</string>
+  <string name="camera_state_7">Checking AR service…</string>
+  <string name="camera_state_8">AR is available. Camera permission is needed to see the marker.</string>
+  <string name="camera_state_9">After setup, check availability again.</string>
+  <string name="camera_state_10">Preparing the tray reference…</string>
+</resources>

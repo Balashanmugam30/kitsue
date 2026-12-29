@@ -47,6 +47,56 @@ public final class MainActivity extends ComponentActivity {
     R.drawable.ic_you,
   };
   Notebook book;
+  String pendingCategory = "";
+  final WorkshopTools tools = new WorkshopTools(this);
+  final ActivityResultLauncher<Intent> inspection = registerForActivityResult(
+    new ActivityResultContracts.StartActivityForResult(),
+    result -> {
+      if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+        if (this.e == null) deferred = result.getData();
+        else tools.inspection(result.getData());
+      }
+    }
+  );
+  Intent deferred;
+
+  void inspect(Class<?> activity) {
+    ticket++;
+    if (provider != null) {
+      provider.unbindAll();
+      provider = null;
+    }
+    inspection.launch(new Intent(this, activity));
+  }
+
+  void milestone(JSONObject x, String kind, String text) {
+    x.optJSONArray("notes").put(
+      obj(
+        "kind",
+        kind,
+        "format",
+        "text",
+        "body",
+        text,
+        "rev",
+        x.optInt("rev"),
+        "at",
+        Instant.now().toString()
+      )
+    );
+  }
+
+  void completed() {
+    StringJoiner ids = new StringJoiner(",");
+    for (int i = 0; i < projects.length(); i++) {
+      JSONObject x = projects.optJSONObject(i);
+      if (
+        x.optInt("done") >= pattern(x).optJSONArray("steps").length()
+      ) ids.add(x.optString("pattern"));
+    }
+    set(prefs, "completed", ids.toString());
+  }
+
   Engine e;
   JSONObject prefs, kit;
   JSONArray projects;
@@ -160,6 +210,8 @@ public final class MainActivity extends ComponentActivity {
             case "Kit" -> go(kitParent);
             case "Preferences" -> go("You");
             case "Workspace" -> go("Projects");
+            case "Lab" -> go("Workspace");
+            case "Search" -> go("Explore");
             case "Code", "Troubleshoot" -> go("Build");
             case
               "Parts",
@@ -202,6 +254,7 @@ public final class MainActivity extends ComponentActivity {
       prefs = book.state.optJSONObject("profile");
       kit = book.state.optJSONObject("kit");
       projects = book.state.optJSONArray("projects");
+      if (saved != null) pendingCategory = saved.getString("candidate", "");
       if (saved != null) {
         kitParent = saved.getString("kitParent", "You");
         book.preview = saved.getString("preview", "uno");
@@ -220,12 +273,17 @@ public final class MainActivity extends ComponentActivity {
             : "Welcome"
           : book.route
       );
+      if (deferred != null) {
+        tools.inspection(deferred);
+        deferred = null;
+      }
     });
   }
 
   @Override
   protected void onSaveInstanceState(Bundle out) {
     super.onSaveInstanceState(out);
+    out.putString("candidate", pendingCategory);
     out.putString("kitParent", kitParent);
     out.putString("route", book.route);
     out.putInt("index", book.index);
@@ -602,6 +660,7 @@ public final class MainActivity extends ComponentActivity {
     if (
       route.equals("Kit") && !book.route.equals("Kit") && restore == null
     ) kitParent = book.route.equals("Parts") ? "Parts" : "You";
+    if (!route.equals("Kit")) pendingCategory = "";
     book.route = route;
     viewId = 0;
     sectionId = 10000;
@@ -616,7 +675,7 @@ public final class MainActivity extends ComponentActivity {
       quiet = prefs.optBoolean("plain");
     int group = switch (route) {
       case "Today", "Welcome" -> 0;
-      case "Explore", "Idea", "Blueprint" -> 1;
+      case "Explore", "Search", "Idea", "Blueprint" -> 1;
       case "Lens" -> 2;
       case "Kit", "Preferences", "You" -> 4;
       default -> 3;
@@ -663,8 +722,16 @@ public final class MainActivity extends ComponentActivity {
     }
     switch (route) {
       case "Welcome", "Preferences" -> profile(route.equals("Welcome"));
-      case "Today" -> today();
-      case "Explore" -> explore();
+      case "Today" -> {
+        completed();
+        today();
+      }
+      case "Lab" -> tools.lab();
+      case "Search" -> tools.search();
+      case "Explore" -> {
+        completed();
+        explore();
+      }
       case "Idea" -> idea();
       case "Kit" -> inventory();
       case "Blueprint" -> blueprint(e.plans.get(book.preview), true);
@@ -802,6 +869,16 @@ public final class MainActivity extends ComponentActivity {
       Arrays.asList(options).indexOf(prefs.optString("mode"))
     );
     CheckBox pc = first ? check("I have a computer with USB-A", false) : null;
+    EditText tech = field(
+      "Preferred technology",
+      prefs.optString("technology"),
+      false
+    );
+    Spinner network = choice(
+      "Internet for projects",
+      new String[] { "Unknown", "Available", "Offline" },
+      !prefs.has("internet") ? 0 : prefs.optBoolean("internet") ? 1 : 2
+    );
     sub("Appearance");
     CheckBox plain = check("Reduce glass effects", prefs.optBoolean("plain"));
     CheckBox reduce = check("Reduce motion", prefs.optBoolean("reduce"));
@@ -828,6 +905,9 @@ public final class MainActivity extends ComponentActivity {
       set(prefs, "mode", pick(mode));
       set(prefs, "hours", number(hours, 8));
       set(prefs, "team", number(team, 1));
+      set(prefs, "technology", str(tech));
+      if (network.getSelectedItemPosition() == 0) prefs.remove("internet");
+      else set(prefs, "internet", network.getSelectedItemPosition() == 1);
       set(prefs, "plain", plain.isChecked());
       set(prefs, "reduce", reduce.isChecked());
       book.save("budget_recalculated");
@@ -955,6 +1035,7 @@ public final class MainActivity extends ComponentActivity {
 
   void explore() {
     title("Explore");
+    link("Workshop search", R.drawable.ic_explore, "Search");
     link("I have an idea", R.drawable.ic_idea, "Idea");
     EditText input = field("Search by subject or skill", "", false);
     LinearLayout filters = column();
@@ -1003,9 +1084,12 @@ public final class MainActivity extends ComponentActivity {
       )
     );
     LinearLayout results = column();
+    int[] limit = { 6 };
+    Runnable[] refresh = new Runnable[1];
     Runnable update = () -> {
       page = results;
       results.removeAllViews();
+      int seen = 0;
       for (var m : e.rank(prefs, kit)) {
         var p = m.plan();
         var q = m.quote();
@@ -1041,6 +1125,13 @@ public final class MainActivity extends ComponentActivity {
           (solo.isChecked() && p.optInt("team") > 1) ||
           (time.isChecked() && p.optInt("hours") > prefs.optInt("hours", 8))
         ) continue;
+        if (++seen > limit[0]) {
+          action("More projects", R.drawable.ic_add, () -> {
+            limit[0] += 6;
+            refresh[0].run();
+          });
+          break;
+        }
         card(m);
       }
       if (results.getChildCount() == 0) body(
@@ -1053,7 +1144,9 @@ public final class MainActivity extends ComponentActivity {
       page = outer;
       book.log("recommendation_evaluated");
     };
+    refresh[0] = update;
     primary("Show projects", () -> {
+      limit[0] = 6;
       filters.setVisibility(View.GONE);
       update.run();
     });
@@ -1063,10 +1156,16 @@ public final class MainActivity extends ComponentActivity {
 
   void inventory() {
     title("My Kit");
+    boolean suggested = !pendingCategory.isEmpty();
+    if (suggested) body(
+      "Lens suggestion · " +
+        pendingCategory +
+        " · Confirm markings before saving."
+    );
     body("Only exact, confirmed working models count toward a build.");
     art("tray", 135);
     LinearLayout shelf = page,
-      editor = fold("Add component", R.drawable.ic_add, false);
+      editor = fold("Add component", R.drawable.ic_add, suggested);
     page = editor;
     List<String> ids = new ArrayList<>(),
       names = new ArrayList<>();
@@ -1077,11 +1176,24 @@ public final class MainActivity extends ComponentActivity {
     }
     ids.add("");
     names.add("Other equipment");
-    Spinner type = choice("Model", names.toArray(new String[0]), 0);
+    Spinner type = choice(
+      "Model",
+      names.toArray(new String[0]),
+      suggested ? ids.size() - 1 : 0
+    );
     EditText other = field("Other equipment name or variant", "", false);
     EditText count = field("Quantity", "1", true),
       note = field("Condition and notes", "", false);
-    CheckBox working = check("Confirmed working", true);
+    CheckBox working = check("Confirmed working", !suggested);
+    Spinner condition = choice(
+      "If unconfirmed",
+      new String[] { "Unknown condition", "Broken" },
+      0
+    );
+    EditText accessories = field("Accessories or missing cables", "", false);
+    body(
+      "Add accessories separately to count them. Saving a model replaces its quantity."
+    );
     primary("Save item", () -> {
       String id = ids.get(type.getSelectedItemPosition());
       if (id.isEmpty()) {
@@ -1106,10 +1218,19 @@ public final class MainActivity extends ComponentActivity {
           working.isChecked(),
           "notes",
           str(note),
+          "condition",
+          working.isChecked()
+            ? "working"
+            : condition.getSelectedItemPosition() == 1
+              ? "broken"
+              : "unknown",
+          "accessories",
+          str(accessories),
           "source",
-          "manual"
+          suggested ? "reviewed " + pendingCategory : "manual"
         )
       );
+      pendingCategory = "";
       book.save("inventory_matched");
       go("Kit");
       scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
@@ -1133,7 +1254,16 @@ public final class MainActivity extends ComponentActivity {
           "\n" +
           (owned(kit, id) > 0 ? "Confirmed" : "Not counted") +
           " · " +
-          item.optString("notes")
+          item.optString("notes") +
+          " · " +
+          item.optString(
+            "condition",
+            item.optBoolean("confirmed") ? "working" : "unknown"
+          ) +
+          " " +
+          item.optString("accessories") +
+          " " +
+          item.optString("source")
       );
       action("Edit quantity or condition", R.drawable.ic_edit, () -> {
         editor.setVisibility(View.VISIBLE);
@@ -1142,8 +1272,19 @@ public final class MainActivity extends ComponentActivity {
         count.setText(item.optString("count"));
         note.setText(item.optString("notes"));
         working.setChecked(item.optBoolean("confirmed"));
+        condition.setSelection(
+          "broken".equals(item.optString("condition")) ? 1 : 0
+        );
+        accessories.setText(item.optString("accessories"));
         scroll.scrollTo(0, 0);
       });
+      action("Remove item", R.drawable.ic_remove, () ->
+        confirm("Remove this item and recalculate estimates?", () -> {
+          kit.remove(id);
+          book.save("inventory_removed");
+          go("Kit");
+        })
+      );
     }
   }
 
@@ -1187,6 +1328,7 @@ public final class MainActivity extends ComponentActivity {
       patterns.toArray(new String[0]),
       0
     );
+    this.tools.idea(original, tools, output, pattern, ids);
     primary("Create plan", () -> {
       if (
         str(original).isEmpty() ||
@@ -1198,7 +1340,13 @@ public final class MainActivity extends ComponentActivity {
         return;
       }
       String id = ids.get(pattern.getSelectedItemPosition());
-      if (id.equals("uno") && contains(str(caps).replace("-", ""), "wifi")) {
+      if (
+        id.equals("uno") &&
+        contains(
+          (str(caps) + " " + str(original) + " " + str(goal)).replace("-", ""),
+          "wifi"
+        )
+      ) {
         toast("Built-in Wi-Fi needs the ESP32 pattern.");
         return;
       }
@@ -1250,6 +1398,7 @@ public final class MainActivity extends ComponentActivity {
       "created",
       Instant.now().toString()
     );
+    set(x, "uuid", UUID.randomUUID().toString());
     if (budget >= 0) set(x, "budget", budget);
     projects.put(x);
     book.save("project_created");
@@ -1327,6 +1476,7 @@ public final class MainActivity extends ComponentActivity {
         )
       );
     }
+    if (preview) tools.feedback(p.optString("id"));
     sub("Blueprint");
     body(p.optString("goal"));
     if (!p.has("bom")) return;
@@ -1339,6 +1489,13 @@ public final class MainActivity extends ComponentActivity {
         q.summary()
     );
     sheet(p.optString("path"));
+    body(
+      "Learn · " +
+        Advisor.join(p.optJSONArray("outcomes")) +
+        "\nTests · " +
+        Advisor.join(p.optJSONArray("tests")) +
+        "\nSourced plan · no bench sign-off"
+    );
     LinearLayout drafting = page;
     page = fold("System and dependencies", R.drawable.ic_parts, false);
     body("Target · " + p.optString("target"));
@@ -1400,6 +1557,7 @@ public final class MainActivity extends ComponentActivity {
           R.drawable.ic_parts,
           "Parts"
         );
+        link("Interactive lab", R.drawable.ic_lab, "Lab");
         if (hardware) link("Smart Swap", R.drawable.ic_swap, "Swap");
         if (id.equals("adder")) link(
           "Logic sandbox",
@@ -1526,6 +1684,22 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Swap" -> {
         title("Smart Swap");
+        if (!id.equals("uno") && !id.equals("esp")) {
+          body(
+            id.equals("wifi")
+              ? "Native Wi-Fi is required. Uno R3 lacks this radio. Keep the ESP32."
+              : "No reviewed replacement build for this plan. Keep the selected target."
+          );
+          JSONArray rules = e.catalog.optJSONArray("relations");
+          for (int i = 0; i < rules.length(); i++) {
+            JSONObject rule = rules.optJSONObject(i);
+            if (id.equals(rule.optString("scope"))) sheet(
+              rule.optString("outcome") + " · " + rule.optString("reason")
+            );
+          }
+          link("Keep my component", R.drawable.ic_confirm, "Workspace");
+          break;
+        }
         body(
           "Compare tally builds. Wiring and firmware change with the board."
         );
@@ -1560,7 +1734,36 @@ public final class MainActivity extends ComponentActivity {
           body(key.equals("esp") ? "Wi-Fi scan" : "USB only");
         }
         page = surface;
-        body("Known cost change · " + money(e.quote(other, kit).due - q.due));
+        var candidate = e.quote(other, kit);
+        int delta = candidate.due - q.due;
+        body(
+          "Known cost change · " +
+            money(delta) +
+            (q.unknown || candidate.unknown
+              ? " · Some items unpriced. Compare before buying."
+              : delta < 0
+                ? " · Lower purchase cost with the alternative"
+                : delta > 0
+                  ? " · Current build costs less"
+                  : " · Equal estimates")
+        );
+        boolean requiresWifi =
+          id.equals("esp") &&
+          contains(
+            (x.optString("constraints") + " " + x.optString("goal")).replace(
+              "-",
+              ""
+            ),
+            "wifi"
+          );
+        if (id.equals("esp")) body(
+          "Uno supports local counting only. Native Wi-Fi requires ESP32. Reuse Uno only if scanning is optional."
+        );
+        if (!Advisor.compatibility(e, id, to, requiresWifi).equals("changes")) {
+          body("Your requirements retain Wi-Fi. Revise the goal first.");
+          link("Keep my component", R.drawable.ic_confirm, "Workspace");
+          break;
+        }
         page = fold("Wiring, tools and risks", R.drawable.ic_warning, false);
         for (JSONObject option : new JSONObject[] { p, other }) {
           String key = option.optString("id");
@@ -1602,6 +1805,20 @@ public final class MainActivity extends ComponentActivity {
                   other.optString("title") +
                   ". Review original requirements.",
                 Instant.now().toString()
+              );
+              milestone(
+                changed,
+                "Substitution",
+                id +
+                  " → " +
+                  to +
+                  " · " +
+                  q.summary() +
+                  " → " +
+                  candidate.summary() +
+                  " · " +
+                  other.optString("path") +
+                  " · Previous snippet superseded."
               );
               replace(changed);
             }
@@ -1656,10 +1873,24 @@ public final class MainActivity extends ComponentActivity {
         );
         sheet(next(x, p));
         if (!manual) link("Check required parts", R.drawable.ic_parts, "Parts");
-        if (!manual) body(p.optString("risk"));
+        if (!manual) {
+          body(p.optString("risk"));
+          body(
+            "Prerequisites · " +
+              Advisor.join(p.optJSONArray("prerequisites")) +
+              "\nTarget · " +
+              p.optString("target") +
+              "\nTest · " +
+              Advisor.join(p.optJSONArray("tests"))
+          );
+        }
+        action("Placement guide", R.drawable.ic_lens, () ->
+          inspect(PlacementActivity.class)
+        );
         if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
           "Mark step complete",
           () -> {
+            milestone(x, "Student marked complete", next(x, p));
             set(x, "done", x.optInt("done") + 1);
             book.save("progress");
             go("Build");
@@ -1670,6 +1901,7 @@ public final class MainActivity extends ComponentActivity {
           R.drawable.ic_back,
           () -> {
             set(x, "done", x.optInt("done") - 1);
+            milestone(x, "Student reopened", next(x, p));
             book.save("progress");
             go("Build");
           }
@@ -1683,7 +1915,14 @@ public final class MainActivity extends ComponentActivity {
       case "Code" -> {
         title("Code Studio");
         body(p.optString("target"));
-        body("Editable starter · Review and run externally.");
+        body(
+          "Editable starter · Review and run externally.\nPins · " +
+            Advisor.join(p.optJSONArray("pins")) +
+            "\nLibraries · " +
+            Advisor.join(p.optJSONArray("libraries")) +
+            "\nExpected · " +
+            Advisor.join(p.optJSONArray("tests"))
+        );
         EditText code = field(
           p.optString("path"),
           x.optString("code", p.optString("code")),
@@ -1732,6 +1971,7 @@ public final class MainActivity extends ComponentActivity {
         );
         link("Review parts", R.drawable.ic_kit, "Parts");
         page = diagnostics;
+        tools.diagnose();
         primary("Retest", () -> go("Build"));
         link("Record results", R.drawable.ic_journal, "Journal");
       }
@@ -1771,7 +2011,10 @@ public final class MainActivity extends ComponentActivity {
           body(
             "Images stay with their provider. Kitsue saves only a read reference."
           );
-        } else sheet(summary.toString());
+        } else {
+          sheet(summary.toString());
+          tools.export(x, p);
+        }
         sub("Your evidence");
         JSONArray notes = x.optJSONArray("notes");
         if (notes.length() == 0) body(
@@ -1858,6 +2101,20 @@ public final class MainActivity extends ComponentActivity {
     } catch (JSONException ex) {
       throw new IllegalStateException(ex);
     }
+    JSONObject old = x
+      .optJSONArray("history")
+      .optJSONObject(x.optInt("rev") - 2);
+    if (
+      old != null &&
+      old.optInt("budget", prefs.optInt("budget", 100000)) !=
+        x.optInt("budget", prefs.optInt("budget", 100000))
+    ) milestone(
+      x,
+      "Budget revised",
+      money(old.optInt("budget", prefs.optInt("budget", 100000))) +
+        " → " +
+        money(x.optInt("budget"))
+    );
     book.save("configuration_changed");
     go("Workspace");
   }
@@ -1928,7 +2185,11 @@ public final class MainActivity extends ComponentActivity {
       optic.animate().scaleX(1f).scaleY(1f).setDuration(290);
     }
     body(
-      "Camera access enables a local preview. Nothing is recorded. Recognition and AR unavailable."
+      "Single-item analysis is experimental. If AR is unavailable, use the manual guide. No frames saved."
+    );
+    action("Lens lab", R.drawable.ic_camera, () -> inspect(LensActivity.class));
+    action("Placement guide", R.drawable.ic_lens, () ->
+      inspect(PlacementActivity.class)
     );
     if (
       !getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
@@ -1970,7 +2231,7 @@ public final class MainActivity extends ComponentActivity {
         );
         page.removeAllViews();
         title("Camera preview");
-        body("Recognition and AR unavailable");
+        body("Preview only · return to Lens for analysis");
         image.setForeground(new Brackets());
         add(image, 10);
         image.getLayoutParams().height = dp(320);

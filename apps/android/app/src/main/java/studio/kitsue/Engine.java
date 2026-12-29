@@ -41,13 +41,18 @@ final class Engine {
     return (
       (paise < 0 ? "−" : "") +
       "₹" +
-      String.format(Locale.US, "%,d", Math.abs(paise) / 100)
+      String.format(Locale.US, "%,d", Math.abs(paise) / 100) +
+      (paise % 100 == 0
+        ? ""
+        : String.format(Locale.US, ".%02d", Math.abs(paise) % 100))
     );
   }
 
   static int owned(JSONObject kit, String key) {
     JSONObject item = kit.optJSONObject(key);
-    return item != null && item.optBoolean("confirmed")
+    return item != null &&
+      item.optBoolean("confirmed") &&
+      "working".equals(item.optString("condition", "working"))
       ? Math.max(0, item.optInt("count"))
       : 0;
   }
@@ -123,49 +128,7 @@ final class Engine {
   record Match(JSONObject plan, int score, String why, Quote quote) {}
 
   List<Match> rank(JSONObject prefs, JSONObject kit) {
-    List<Match> results = new ArrayList<>();
-    for (JSONObject p : plans.values()) {
-      Quote q = quote(p, kit);
-      boolean interest = anyMatch(
-        p.optString("domain") + " " + p.optString("goal"),
-        prefs.optString("interests")
-      );
-      int level = p.optInt("level"),
-        budget = prefs.optInt("budget", 100000);
-      boolean time = p.optInt("hours") <= prefs.optInt("hours", 8);
-      int score =
-        (interest ? 18 : 0) +
-        8 -
-        4 * Math.abs(prefs.optInt("level", 1) - level) +
-        (level <= prefs.optInt("experience", 1) ? 4 : -4) +
-        (time ? 6 : -8) +
-        (p.optInt("team") <= prefs.optInt("team", 1) ? 4 : -6) +
-        (p.optString("stage").equals(prefs.optString("stage")) ? 4 : 0) +
-        (anyMatch(p.optString("skill"), prefs.optString("skills")) ? 7 : 0) +
-        (p.optString("mode").equals(prefs.optString("mode")) ? 6 : 0) +
-        (contains(p.optString("goal"), prefs.optString("objective")) ? 6 : 0) +
-        q.matched * 3 +
-        (q.due > budget ? -18 : q.unknown ? 0 : 12);
-      results.add(
-        new Match(
-          p,
-          score,
-          (interest ? "Your interest · " : "") +
-            (time ? "Fits your time" : "Longer build") +
-            " · " +
-            q.matched +
-            (q.matched == 1 ? " kit match · " : " kit matches · ") +
-            (q.due > budget
-              ? "over budget"
-              : q.unknown
-                ? "cost incomplete"
-                : "within budget"),
-          q
-        )
-      );
-    }
-    results.sort((x, y) -> Integer.compare(y.score(), x.score()));
-    return results;
+    return Advisor.rank(this, prefs, kit);
   }
 
   static JSONObject revision(
@@ -194,7 +157,9 @@ final class Engine {
             "done",
             old.optInt("done"),
             "code",
-            old.optString("code")
+            old.optString("code"),
+            "budget",
+            old.opt("budget")
           )
         );
       set(next, "pattern", id);

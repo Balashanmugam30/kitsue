@@ -24,7 +24,7 @@ public final class Notebook extends AndroidViewModel {
   public Notebook(Application app) {
     super(app);
     io.execute(() -> {
-      try (var in = app.getAssets().open("catalog.json")) {
+      try (var in = app.getAssets().open("knowledge.json")) {
         var buffer = new java.io.ByteArrayOutputStream();
         byte[] chunk = new byte[4096];
         int n;
@@ -34,7 +34,7 @@ public final class Notebook extends AndroidViewModel {
         state = new JSONObject(
           disk.getString("v1", "{\"profile\":{},\"projects\":[],\"kit\":{}}")
         );
-        state.getJSONArray("projects");
+        migrate(state);
         state.getJSONObject("kit");
         state.getJSONObject("profile");
         status.postValue("ready");
@@ -43,6 +43,18 @@ public final class Notebook extends AndroidViewModel {
         status.postValue("error");
       }
     });
+  }
+
+  static void migrate(JSONObject data) throws JSONException {
+    if (data.optInt("schema", 1) > 2) throw new JSONException("Newer notebook");
+    JSONArray rows = data.getJSONArray("projects");
+    for (int i = 0; i < rows.length(); i++) {
+      JSONObject p = rows.getJSONObject(i);
+      if (!p.has("uuid")) p.put("uuid", UUID.randomUUID().toString());
+      if (!p.has("history")) p.put("history", new JSONArray());
+      if (!p.has("notes")) p.put("notes", new JSONArray());
+    }
+    data.put("schema", 2);
   }
 
   void save(String event) {
