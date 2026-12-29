@@ -55,6 +55,21 @@ public class JourneyTest {
         matches(isDisplayed())
       );
       tap("Back");
+      tap("Continue build");
+      tap("Placement guide");
+      tap("I checked placement by hand");
+      onView(withText("Record check")).perform(click());
+      onView(withText("Confirm")).perform(click());
+      onView(withText(containsString("insufficient_visibility")))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+      tap("Back");
+      tap("Interactive lab");
+      tap("Record simulation");
+      onView(withText(containsString("AND 0")))
+        .perform(scrollTo())
+        .check(matches(isDisplayed()));
+      tap("Back");
       tap("Smart Swap");
       tap("Switch to ESP32");
       onView(withText("Cancel")).perform(click());
@@ -63,6 +78,7 @@ public class JourneyTest {
       onView(withText("Wi-Fi tally counter")).check(matches(isDisplayed()));
       onView(withText("Parts · ₹724")).check(matches(isDisplayed()));
       tap("Continue build");
+      onView(withText("Placement guide")).check(doesNotExist());
       tap("Mark step complete");
       tap("Undo last step");
       tap("Code Studio");

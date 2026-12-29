@@ -8,6 +8,11 @@ final class VisualRule {
   static final String MARKER = "tray-v1";
   static final String VERSION = "reference-1";
 
+  static boolean supports(JSONObject plan) {
+    return plan != null && "uno".equals(plan.optString("controller"))
+        && plan.optJSONObject("bom") != null && plan.optJSONObject("bom").optInt("uno") == 1;
+  }
+
   static String decide(String task, boolean visible, String marker, int frames, boolean confirmed) {
     if (!"marker".equals(task) && !"placement".equals(task)) return "unsupported";
     if (!visible || marker == null || marker.isEmpty()) return "insufficient_visibility";

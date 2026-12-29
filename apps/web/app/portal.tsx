@@ -57,6 +57,7 @@ export function Portal() {
               width={410}
               height={410}
               loading="eager"
+              fetchPriority="low"
             />
           </div>
         ))}
@@ -67,6 +68,7 @@ export function Portal() {
             fill
             priority
             fetchPriority="high"
+            decoding="sync"
           />
         </div>
         <h1>

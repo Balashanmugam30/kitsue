@@ -9,6 +9,15 @@ import org.junit.*;
 
 public class WorkshopTest {
 
+  @Test
+  public void placementScope() {
+    assertTrue(VisualRule.supports(e.plans.get("uno")));
+    assertFalse(VisualRule.supports(e.plans.get("esp")));
+    assertFalse(VisualRule.supports(e.plans.get("wifi")));
+    assertFalse(VisualRule.supports(e.plans.get("rover")));
+    assertFalse(VisualRule.supports(null));
+  }
+
   Engine e;
   JSONObject gold;
 

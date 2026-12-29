@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-28",
-  "scope": "Publisher metadata only. No images, model weights or training acquired.",
+  "reviewed": "2026-12-29",
+  "scope": "The seven earlier metadata records are retained as historical candidates. K02 acquired only ElectroCom61 v2 for the experimental classifier.",
   "records": [
     {
       "name": "Arduino Uno- ESP32",
@@ -162,6 +162,25 @@
       "download": "Resolve dataset agreement with publisher first",
       "overlap_and_leakage": "Same subject, object or session across views. Preserve official holdouts.",
       "verdict": "Reject for product use"
+    },
+    {
+      "name": "ElectroCom61 v2",
+      "publisher": "Faiyaz, Osmani, Rahman and Deepti · Mendeley Data",
+      "url": "https://data.mendeley.com/datasets/6scy6h8sjz/2",
+      "count": 2121,
+      "classes": 61,
+      "annotation": "12,937 YOLO boxes",
+      "licence": "CC BY 4.0, publisher release and archive data.yaml",
+      "training": "Allowed with attribution. Experimental classifier trained.",
+      "redistribution": "Preserve credit, licence and notice of changes. Raw photos excluded.",
+      "commercial": "Attribution and other applicable rights required",
+      "download": "Acquired locally, checksum pinned",
+      "sha256": "4126bd257c47f4933c7227eea47a29d0a3b6ab1028bec1050a72637f9910202f",
+      "relevance": "Seven visual families plus distractors",
+      "limitations": "No independent device or physical-instance split",
+      "overlap_and_leakage": "Duplicate, dHash, filename and capture burst grouping before augmentation",
+      "preprocessing": "24x24 greyscale human-box crops. See reports/K02/dataset.json",
+      "verdict": "Experimental, very low recall"
     }
   ]
 }

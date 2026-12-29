@@ -367,8 +367,13 @@ final class WorkshopTools {
       return;
     }
     JSONObject x = a.projects.optJSONObject(a.book.index);
+    if (!VisualRule.supports(a.pattern(x)) || !"Build".equals(a.book.route)) {
+      a.toast("Open Build in an Uno R3 project to attach this practice check.");
+      return;
+    }
     try {
       JSONObject evidence = new JSONObject(value);
+      set(evidence, "mission", "uno-disconnected-v1");
       set(evidence, "project", x.optString("uuid"));
       set(evidence, "revision", x.optInt("rev"));
       String summary =

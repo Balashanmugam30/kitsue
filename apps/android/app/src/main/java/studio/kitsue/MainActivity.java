@@ -756,8 +756,8 @@ public final class MainActivity extends ComponentActivity {
 
   int asset(String name) {
     return switch (name) {
-      case "uno", "board" -> R.drawable.board;
-      case "esp" -> R.drawable.esp;
+      case "uno", "board", "range", "heartbeat" -> R.drawable.board;
+      case "esp", "wifi" -> R.drawable.esp;
       case "adder", "pulse" -> R.drawable.pulse;
       case "iris", "grow" -> R.drawable.grow;
       case "spectrum", "optic" -> R.drawable.optic;
@@ -768,7 +768,9 @@ public final class MainActivity extends ComponentActivity {
       case "rain" -> R.drawable.rain;
       case "studio" -> R.drawable.studio;
       case "gears" -> R.drawable.gears;
-      default -> R.drawable.arm;
+      default -> e != null && e.plans.containsKey(name)
+        ? R.drawable.code
+        : R.drawable.arm;
     };
   }
 
@@ -1884,8 +1886,10 @@ public final class MainActivity extends ComponentActivity {
               Advisor.join(p.optJSONArray("tests"))
           );
         }
-        action("Placement guide", R.drawable.ic_lens, () ->
-          inspect(PlacementActivity.class)
+        if (VisualRule.supports(p)) action(
+          "Placement guide",
+          R.drawable.ic_lens,
+          () -> inspect(PlacementActivity.class)
         );
         if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
           "Mark step complete",
