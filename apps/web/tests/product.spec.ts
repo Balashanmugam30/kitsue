@@ -227,8 +227,8 @@ test("K03 prevents unsupported matches and preserves keyboard retry", async ({
   await page.goto("/#ideas");
   const planner = page.locator(".planner");
   const summary = planner.locator("summary").first();
-  await summary.focus();
-  await page.keyboard.press("Enter");
+  await summary.press("Enter");
+  await expect(planner).toHaveAttribute("open", "");
   const idea = planner.getByLabel("Optional idea");
   await idea.fill("230 V counter");
   const compare = planner.getByRole("button", { name: "Compare plans" });
@@ -253,4 +253,25 @@ test("K03 prevents unsupported matches and preserves keyboard retry", async ({
       ),
     )
     .toBe(true);
+});
+
+
+test("planner honours a keyboard open before hydration", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const planner = page.locator(".planner");
+  try {
+    await page.goto("/#ideas", { waitUntil: "commit" });
+    await planner.locator("summary").first().press("Enter");
+    await expect(planner).toHaveAttribute("open", "");
+  } finally {
+    release();
+  }
+  await expect(planner.getByLabel("Optional idea")).toBeVisible();
 });

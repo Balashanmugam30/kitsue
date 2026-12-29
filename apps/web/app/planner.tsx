@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { FormEvent } from "react";
 
 type Pick = {
@@ -37,6 +37,10 @@ async function read<T>(path: string, body: unknown): Promise<T> {
 }
 export function Planner({ owned }: { owned: boolean }) {
   const [opened, setOpened] = useState(false);
+  // The browser can open a native disclosure before React handles toggle.
+  const syncDisclosure = useCallback((node: HTMLDetailsElement | null) => {
+    if (node?.open) setOpened(true);
+  }, []);
   const [pending, setPending] = useState(false),
     [failed, setFailed] = useState(false),
     [results, setResults] = useState<Results | null>(null);
@@ -88,9 +92,8 @@ export function Planner({ owned }: { owned: boolean }) {
   return (
     <details
       className="planner"
-      onToggle={(event) => {
-        if (event.currentTarget.open) setOpened(true);
-      }}
+      ref={syncDisclosure}
+      onToggle={(event) => syncDisclosure(event.currentTarget)}
     >
       <summary>Find a project for my kit</summary>
       {opened && (
