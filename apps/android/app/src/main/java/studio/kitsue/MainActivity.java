@@ -226,9 +226,15 @@ public final class MainActivity extends ComponentActivity {
         }
       }
     );
+    book.unsaved.observe(this, failed -> {
+      if (failed) toast("Save failed. Your last saved copy is intact. Retry from You.");
+    });
     book.status.observe(this, state -> {
-      if (state.equals("unsaved")) {
-        toast("Save failed. Retry from You.");
+      if (state.equals("recover")) {
+        scroll.removeAllViews();
+        Button recover = button("Review recovery", R.drawable.ic_retry, false, () ->
+          confirm("The current notebook could not be read. Restore the previous local copy? Recent changes may be missing. Cancel leaves both files unchanged.", book::recover));
+        scroll.addView(recover);
         return;
       }
       if (!state.equals("ready")) {
@@ -870,7 +876,7 @@ public final class MainActivity extends ComponentActivity {
       options,
       Arrays.asList(options).indexOf(prefs.optString("mode"))
     );
-    CheckBox pc = first ? check("I have a computer with USB-A", false) : null;
+    CheckBox pc = first ? check("I have a working computer with USB-A", false) : null;
     EditText tech = field(
       "Preferred technology",
       prefs.optString("technology"),
@@ -894,7 +900,7 @@ public final class MainActivity extends ComponentActivity {
       if (pc != null && pc.isChecked()) set(
         kit,
         "pc",
-        obj("count", 1, "confirmed", true)
+        obj("count", 1, "confirmed", true, "condition", "working")
       );
       set(prefs, "started", true);
       set(prefs, "interests", str(interests));
@@ -1184,9 +1190,9 @@ public final class MainActivity extends ComponentActivity {
       suggested ? ids.size() - 1 : 0
     );
     EditText other = field("Other equipment name or variant", "", false);
-    EditText count = field("Quantity", "1", true),
+    EditText count = field("Quantity", suggested ? "" : "1", true),
       note = field("Condition and notes", "", false);
-    CheckBox working = check("Confirmed working", !suggested);
+    CheckBox working = check("Confirmed working", false);
     Spinner condition = choice(
       "If unconfirmed",
       new String[] { "Unknown condition", "Broken" },
@@ -1210,9 +1216,11 @@ public final class MainActivity extends ComponentActivity {
         toast("Enter 1 to 999 items.");
         return;
       }
+      String modelId = id;
+      Runnable commitItem = () -> {
       set(
         kit,
-        id,
+        modelId,
         obj(
           "count",
           qty,
@@ -1236,6 +1244,9 @@ public final class MainActivity extends ComponentActivity {
       book.save("inventory_matched");
       go("Kit");
       scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+      };
+      if (kit.has(modelId)) confirm("Replace the saved quantity and condition for this model?", commitItem);
+      else commitItem.run();
     });
     page = shelf;
     sub("On your bench");

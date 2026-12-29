@@ -112,6 +112,12 @@ class Request(Record):
     query: Text = ""
     within_budget: bool = False
 
+    @model_validator(mode="after")
+    def unique_stock(self):
+        if len({row.model for row in self.inventory}) != len(self.inventory):
+            raise ValueError("Combine quantities into one row for each exact model")
+        return self
+
 
 class Idea(Record):
     original: Annotated[str, StringConstraints(min_length=1, max_length=2000)]

@@ -16,7 +16,15 @@ public final class Notebook extends AndroidViewModel {
   final String session = UUID.randomUUID().toString();
   Engine engine;
   JSONObject state;
-  private SharedPreferences disk;
+  private Snapshots snapshots;
+  final MutableLiveData<Boolean> unsaved = new MutableLiveData<>(false);
+
+  private static Snapshots.Slot slot(SharedPreferences prefs) {
+    return new Snapshots.Slot() {
+      public String read() { return prefs.getString("v1", null); }
+      public boolean write(String value) { return prefs.edit().putString("v1", value).commit(); }
+    };
+  }
   String route = "",
     preview = "uno";
   int index = -1;
@@ -30,16 +38,14 @@ public final class Notebook extends AndroidViewModel {
         int n;
         while ((n = in.read(chunk)) != -1) buffer.write(chunk, 0, n);
         engine = new Engine(buffer.toString("UTF-8"));
-        disk = app.getSharedPreferences("workshop", 0);
-        state = new JSONObject(
-          disk.getString("v1", "{\"profile\":{},\"projects\":[],\"kit\":{}}")
-        );
-        migrate(state);
+        snapshots = new Snapshots(slot(app.getSharedPreferences("workshop", 0)),
+            slot(app.getSharedPreferences("workshop_previous", 0)), engine);
+        state = snapshots.load();
         JSONObject kit = state.getJSONObject("kit");
         JSONObject profile = state.getJSONObject("profile");
         // Prepare Today on this worker before publishing the loaded notebook.
         if (profile.has("started")) engine.rank(profile, kit);
-        status.postValue("ready");
+        status.postValue(snapshots.recovery ? "recover" : "ready");
       } catch (Exception e) {
         log("read_error");
         status.postValue("error");
@@ -59,13 +65,21 @@ public final class Notebook extends AndroidViewModel {
     data.put("schema", 2);
   }
 
+  void recover() {
+    if (!"recover".equals(status.getValue())) return;
+    status.setValue("loading");
+    io.execute(() -> status.postValue(snapshots.save(state.toString()) ? "ready" : "recover"));
+  }
+
   void save(String event) {
     String copy = state.toString();
     log(event);
     io.execute(() -> {
-      if (!disk.edit().putString("v1", copy).commit()) {
+      boolean success = snapshots.save(copy);
+      unsaved.postValue(!success);
+      if (!success) {
         log("write_error");
-        status.postValue("unsaved");
+
       }
     });
   }

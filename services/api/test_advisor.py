@@ -148,3 +148,13 @@ def test_v2_and_migration(tmp_path, monkeypatch):
             reopened.get(url, headers=headers).json()["history"][0]["idea"]["template"]
             == r["before"]
         )
+
+
+@pytest.mark.parametrize("count", [0, -1, 1000, True, 1.5, "1"])
+def test_reject_stock_and_duplicates(count):
+    item = {"model": "uno", "confirmed": True, "count": count}
+    with pytest.raises(ValueError):
+        Advice(inventory=[item])
+    item["count"] = 1
+    with pytest.raises(ValueError):
+        Advice(inventory=[item, dict(item, condition="broken")])

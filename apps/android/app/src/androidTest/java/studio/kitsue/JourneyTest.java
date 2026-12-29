@@ -37,11 +37,12 @@ public class JourneyTest {
         }
       }
       tap("Set up my workshop");
-      tap("I have a computer with USB-A");
+      tap("I have a working computer with USB-A");
       tap("Save preferences");
       onView(withText("You")).perform(click());
       onView(withText(startsWith("My Kit"))).perform(scrollTo(), click());
       tap("Add component");
+      tap("Confirmed working");
       tap("Save item");
       onView(withText(containsString("Arduino Uno R3 · board × 1")))
         .perform(scrollTo())

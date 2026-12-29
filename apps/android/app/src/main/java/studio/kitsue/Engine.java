@@ -51,7 +51,9 @@ final class Engine {
   static int owned(JSONObject kit, String key) {
     JSONObject item = kit.optJSONObject(key);
     return item != null &&
-      item.optBoolean("confirmed") &&
+      Boolean.TRUE.equals(item.opt("confirmed")) &&
+      item.opt("count") instanceof Integer &&
+      item.optInt("count") <= 999 &&
       "working".equals(item.optString("condition", "working"))
       ? Math.max(0, item.optInt("count"))
       : 0;
