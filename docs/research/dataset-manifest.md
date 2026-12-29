@@ -1,5 +1,7 @@
 # Acquisition register · 28 December 2026
 
+> K02 update · [Release manifest](dataset-manifest.json) · [Rights, attribution, intake and split](../../reports/K02/dataset-evaluation.md). The material below records the earlier assessment.
+
 Publisher-level review. Counts describe published collections, never samples inspected or accepted. Zero training assets acquired. See [structured records](dataset-manifest.json) for the class lists or task groupings, limitations, access, rights and split controls. Broad assembly taxonomies are summarised, not independently enumerated.
 
 | Candidate | Publisher count | Licence | Decision |

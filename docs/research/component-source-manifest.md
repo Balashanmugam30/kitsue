@@ -1,5 +1,7 @@
 # Parts knowledge · 28 December 2026
 
+> K02 update · The 73 identities and source keys are in [knowledge.json](../../packages/project-knowledge/knowledge.json). [Source review and reuse limits](../../reports/K02/data-quality.md). The material below records the earlier assessment.
+
 [Catalogue](../../packages/project-knowledge/catalog.json) contains thirteen purchasing identities. Only two are controller-specific. Prices are illustrative integer paise. An unknown price remains null. No supplier quotes, stock checks or observed prices were stored.
 
 | Model | Inputs and limitations | Source |

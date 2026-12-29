@@ -1,0 +1,16 @@
+# Defect review
+
+Review compared shared rules, code paths, generated artefacts, device output and hosted logs. This is an engineering self-review with automated cross-checks. Vesper's independent acceptance is pending.
+
+| ID / severity | Reproduction and expectation | Finding and cause | Applied correction and retest | Residual risk |
+|---|---|---|---|---|
+| K2-01 High · evidence | Switch to ESP32, then try to attach an Uno placement report. Only eligible builds should accept one. | The guidance entry point and return path lacked a complete scope check. | Gate both by Uno BOM, controller and Build route. Tag the mission. [Unit and Espresso coverage](test-results.md) passed after the change. | Physical tracking remains untested. |
+| K2-02 Medium · inference test | Stream the fixed-size holdout to the test sandbox. Expect 369,280 bytes. | Direct piping truncated binary data. | Stage with binary redirection, push, copy under run-as, verify length. [640 cases](mobile-inference.md) passed. | Requires dedicated fixture and compatible shell. |
+| K2-03 Medium · discovery | Open Board heartbeat. Expect a board illustration. | The generic fallback was a robotic arm. | Reuse board assets and a code fallback for other catalogued patterns. [Retest](evidence/android-rank.webp). | Artwork remains illustrative. |
+| K2-04 Medium · web | Inspect planner controls and run the browser audit. Expect named form fields. | DevTools reported missing form names. | Name the affected controls. [Console](evidence/devtools-final.txt) and axe checks clean. | Manual accessibility pass remains. |
+| K2-05 Medium · web speed | Load the homepage cold. Target 90+. | Pre-fix mobile median 89. Six eager decorative assets competed with the main image. | Lower decoration priority and request sync hero decode. [Retest](performance.md) 92/99. | Mobile blocking time and variance remain high. |
+| K2-06 Medium · Android speed | Repeat dock route. Aim to retain baseline latency. | Large variation, late runs slower. Ranking recomputed all plans on UI, draw work also expensive. No single cause proven. | Precompute first list on worker, snapshot inputs and retest invalidation. [Three final runs](performance.md) still slower. | Open performance regression. Profile stable hardware before acceptance. |
+| K2-07 High · recognition coverage | Evaluate unsupported and supported crops. Expect useful recognition without silent additions. | Dense baseline abstained. CNN still misses 307/336 known samples. Source crops lack field diversity. | Retain experimental, voluntary lab, rejection and manual confirmation. [Thresholded evaluation](model-evaluation.md) and [repeat](training-results.md). | Reliable recognition blocked. Independent captures and new training needed. |
+| K2-08 Medium · research dependencies | Audit original trainer before reuse. | Advisory matches on the historical torch and Pillow versions. | [Fresh isolated training environment](security.md) ran successfully. Preserve old predictions with pinned exported weights. | One ImageMath advisory outside called code. Recheck before new intake. |
+
+Native performance, limited recognition and missing physical evidence preclude unconditional acceptance. No demonstrated critical issue remains in the scoped tested paths. This is not a guarantee of safety.

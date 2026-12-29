@@ -1,5 +1,13 @@
 # Troubleshooting
 
+## K02 checks
+
+- **Planner cannot connect.** Check [health](http://127.0.0.1:8000/v1/health) and /v2 in [API docs](http://127.0.0.1:8000/docs). Retry via [Run Kitsue](RUN-KITSUE.md). Keep the API on loopback.
+- **Unexpected price.** Confirm quantities, exact board, working condition, cable, software and computer. Unknown totals require a quote. Prices are illustrative.
+- **No suggestion.** Check Android camera permission and tap Start analysis again after returning. Even a well-framed supported item can be missed. Rebuild from the reviewed branch for a model integrity error. Never side-load replacement weights. Use My Kit directly.
+- **Placement unavailable.** Use Build on a supported Uno revision. Service absence, denied permission or an unstable print can prevent tracking. Use manual guidance and record only what you observed.
+- **Blank notebook.** The .qa.r package has separate fixtures. Start studio.kitsue/.MainActivity explicitly. Preserve data on signing, schema or write errors. Keep the app open on an unsaved warning and address storage before retrying.
+
 | Symptom | Check | Recovery |
 |---|---|---|
 | Site cannot check cost | Open http://127.0.0.1:8000/v1/health on the same machine. | Start Uvicorn from the repo root. Retry the demo. It retains a built-in estimate during outages. |

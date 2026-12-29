@@ -1,5 +1,7 @@
 # Lens and spatial boundary
 
+> K02 update · [Optional ARCore implementation, uncertainty and field limits](../../reports/K02/ar-validation.md). The material below records the earlier assessment.
+
 K01 uses CameraX with an activity lifecycle, explicit permission request, off/denied/unavailable states, optional camera hardware and a stop control. Leaving Lens unbinds preview and invalidates late callbacks. No recording, inference, frame transport or overlaid detection. Device preview uses the real CameraX pipeline even when the sensor feed comes from an emulator.
 
 A 3D viewer renders geometry. A camera preview displays pixels. Recognition predicts identity. AR requires a tracked relationship with the world. Spatial verification additionally requires a validated procedure, measurements, tracking quality and evidence. None of the last three is implemented.

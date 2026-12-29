@@ -1,5 +1,7 @@
 # Catalogue provenance · 28 December 2026
 
+> K02 update · The 30 project records, original examples and refs are in [knowledge.json](../../packages/project-knowledge/knowledge.json). [Compatibility review](../../reports/K02/compatibility-validation.md). The material below records the earlier assessment.
+
 Eight pattern records, seven underlying topics. Two related builds share a counting goal. One record is an academic experiment. All briefs, step lists, estimates and snippets are original planning material. None has been validated on a physical bench.
 
 | ID | Project | Starting reference | Adaptation |

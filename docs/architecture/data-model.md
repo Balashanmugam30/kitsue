@@ -1,5 +1,7 @@
 # Data model
 
+> K02 update · [Notebook schema 2, evidence and preserved fields](K02-integration-contracts.md). The material below records the earlier assessment.
+
 | Entity | Source of truth and invariants |
 |---|---|
 | Local owner | One installation or one API key per database. No student identity collected. |

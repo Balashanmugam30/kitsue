@@ -1,0 +1,952 @@
+{
+  "epochs": 50,
+  "best": [
+    36,
+    0.8504079067874962,
+    1.2651439905166626,
+    0.5629420280456543
+  ],
+  "initial": [
+    1,
+    1.8907817170317744,
+    1.9022661447525024,
+    0.44978782534599304
+  ],
+  "validation": {
+    "precision": 0.9183673469387755,
+    "recall": 0.1125,
+    "f1": 0.20044543429844097,
+    "tp": 45,
+    "fp": 4,
+    "fn": 355,
+    "n": 707,
+    "top1": 0.5875,
+    "ece10": 0.02971126904244806,
+    "accepted": 49,
+    "unknownHits": 2,
+    "unknownCount": 307,
+    "perClass": {
+      "Breadboard": {
+        "support": 15,
+        "precision": 0.3333333333333333,
+        "recall": 0.06666666666666667,
+        "f1": 0.1111111111111111
+      },
+      "Development board": {
+        "support": 176,
+        "precision": 0.875,
+        "recall": 0.03977272727272727,
+        "f1": 0.07608695652173914
+      },
+      "Gas sensor": {
+        "support": 46,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "Keypad": {
+        "support": 32,
+        "precision": 1,
+        "recall": 0.46875,
+        "f1": 0.6382978723404256
+      },
+      "LCD display": {
+        "support": 41,
+        "precision": 1,
+        "recall": 0.04878048780487805,
+        "f1": 0.09302325581395349
+      },
+      "Motion sensor": {
+        "support": 49,
+        "precision": 1,
+        "recall": 0.40816326530612246,
+        "f1": 0.5797101449275363
+      },
+      "Sonar sensor": {
+        "support": 41,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "confusion": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14
+      ],
+      [
+        2,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        167
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        46
+      ],
+      [
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        39
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        0,
+        29
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        305
+      ]
+    ],
+    "falsePositive": [
+      {
+        "sample": "fdfbd41becf2a538-0",
+        "expected": "Other",
+        "guess": "Development board",
+        "score": 0.908728301525116,
+        "outcome": "Development board"
+      },
+      {
+        "sample": "1ca06a53a3792ea9-2",
+        "expected": "Development board",
+        "guess": "Breadboard",
+        "score": 0.9360722899436951,
+        "outcome": "Breadboard"
+      },
+      {
+        "sample": "04541e1b783da56a-0",
+        "expected": "Development board",
+        "guess": "Breadboard",
+        "score": 0.9096946120262146,
+        "outcome": "Breadboard"
+      },
+      {
+        "sample": "e79e545e0a70071a-1",
+        "expected": "Other",
+        "guess": "Sonar sensor",
+        "score": 0.9073461890220642,
+        "outcome": "Sonar sensor"
+      }
+    ],
+    "falseNegative": [
+      {
+        "sample": "8ceead3d9e03cbd9-6",
+        "expected": "Development board",
+        "guess": "Gas sensor",
+        "score": 0.294620156288147,
+        "outcome": "Other"
+      },
+      {
+        "sample": "4b8d877bf3e43d21-5",
+        "expected": "Development board",
+        "guess": "Development board",
+        "score": 0.35860735177993774,
+        "outcome": "Other"
+      },
+      {
+        "sample": "4b8d877bf3e43d21-8",
+        "expected": "Keypad",
+        "guess": "Gas sensor",
+        "score": 0.2863727807998657,
+        "outcome": "Other"
+      },
+      {
+        "sample": "085448f44365835b-0",
+        "expected": "Keypad",
+        "guess": "Keypad",
+        "score": 0.8019693493843079,
+        "outcome": "Other"
+      }
+    ]
+  },
+  "sweep": {
+    "0.5": {
+      "precision": 0.6309963099630996,
+      "recall": 0.4275,
+      "f1": 0.5096870342771982,
+      "tp": 171,
+      "fp": 100,
+      "fn": 229,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 271,
+      "unknownHits": 47,
+      "unknownCount": 307
+    },
+    "0.6": {
+      "precision": 0.6931216931216931,
+      "recall": 0.3275,
+      "f1": 0.44482173174872663,
+      "tp": 131,
+      "fp": 58,
+      "fn": 269,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 189,
+      "unknownHits": 22,
+      "unknownCount": 307
+    },
+    "0.7": {
+      "precision": 0.7744360902255639,
+      "recall": 0.2575,
+      "f1": 0.38649155722326456,
+      "tp": 103,
+      "fp": 30,
+      "fn": 297,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 133,
+      "unknownHits": 10,
+      "unknownCount": 307
+    },
+    "0.8": {
+      "precision": 0.8111111111111111,
+      "recall": 0.1825,
+      "f1": 0.2979591836734694,
+      "tp": 73,
+      "fp": 17,
+      "fn": 327,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 90,
+      "unknownHits": 5,
+      "unknownCount": 307
+    },
+    "0.85": {
+      "precision": 0.8656716417910447,
+      "recall": 0.145,
+      "f1": 0.24839400428265523,
+      "tp": 58,
+      "fp": 9,
+      "fn": 342,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 67,
+      "unknownHits": 3,
+      "unknownCount": 307
+    },
+    "0.9": {
+      "precision": 0.9183673469387755,
+      "recall": 0.1125,
+      "f1": 0.20044543429844097,
+      "tp": 45,
+      "fp": 4,
+      "fn": 355,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 49,
+      "unknownHits": 2,
+      "unknownCount": 307
+    },
+    "0.95": {
+      "precision": 1,
+      "recall": 0.07,
+      "f1": 0.1308411214953271,
+      "tp": 28,
+      "fp": 0,
+      "fn": 372,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 28,
+      "unknownHits": 0,
+      "unknownCount": 307
+    },
+    "0.975": {
+      "precision": 1,
+      "recall": 0.0325,
+      "f1": 0.06295399515738499,
+      "tp": 13,
+      "fp": 0,
+      "fn": 387,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 13,
+      "unknownHits": 0,
+      "unknownCount": 307
+    },
+    "0.99": {
+      "precision": 1,
+      "recall": 0.005,
+      "f1": 0.009950248756218905,
+      "tp": 2,
+      "fp": 0,
+      "fn": 398,
+      "n": 707,
+      "top1": 0.5875,
+      "ece10": 0.02971126904244806,
+      "accepted": 2,
+      "unknownHits": 0,
+      "unknownCount": 307
+    }
+  },
+  "temperature": 1.25,
+  "threshold": 0.9,
+  "policyMet": true,
+  "test": {
+    "float32": {
+      "precision": 0.8055555555555556,
+      "recall": 0.08630952380952381,
+      "f1": 0.15591397849462366,
+      "tp": 29,
+      "fp": 7,
+      "fn": 307,
+      "n": 640,
+      "top1": 0.5744047619047619,
+      "ece10": 0.05077677555382251,
+      "accepted": 36,
+      "unknownHits": 3,
+      "unknownCount": 304,
+      "perClass": {
+        "Breadboard": {
+          "support": 31,
+          "precision": 0.875,
+          "recall": 0.22580645161290322,
+          "f1": 0.358974358974359
+        },
+        "Development board": {
+          "support": 146,
+          "precision": 0.8333333333333334,
+          "recall": 0.03424657534246575,
+          "f1": 0.06578947368421052
+        },
+        "Gas sensor": {
+          "support": 45,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "Keypad": {
+          "support": 28,
+          "precision": 0.9090909090909091,
+          "recall": 0.35714285714285715,
+          "f1": 0.5128205128205128
+        },
+        "LCD display": {
+          "support": 35,
+          "precision": 1,
+          "recall": 0.02857142857142857,
+          "f1": 0.05555555555555555
+        },
+        "Motion sensor": {
+          "support": 24,
+          "precision": 0.6,
+          "recall": 0.25,
+          "f1": 0.35294117647058826
+        },
+        "Sonar sensor": {
+          "support": 27,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          0,
+          3,
+          0,
+          137
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          301
+        ]
+      ],
+      "falsePositive": [
+        {
+          "sample": "9d9e5376badae642-3",
+          "expected": "Other",
+          "guess": "Keypad",
+          "score": 0.9173510074615479,
+          "outcome": "Keypad"
+        },
+        {
+          "sample": "18866d204b9b788f-6",
+          "expected": "Other",
+          "guess": "Motion sensor",
+          "score": 0.9411231279373169,
+          "outcome": "Motion sensor"
+        },
+        {
+          "sample": "3727f07909967bc1-1",
+          "expected": "Other",
+          "guess": "Development board",
+          "score": 0.9143250584602356,
+          "outcome": "Development board"
+        },
+        {
+          "sample": "efc8b3c9143144a0-4",
+          "expected": "Development board",
+          "guess": "Motion sensor",
+          "score": 0.9346193671226501,
+          "outcome": "Motion sensor"
+        }
+      ],
+      "falseNegative": [
+        {
+          "sample": "08c91ea87aab2415-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.7757673859596252,
+          "outcome": "Other"
+        },
+        {
+          "sample": "a74b25fb63129aee-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.8277543187141418,
+          "outcome": "Other"
+        },
+        {
+          "sample": "5f38dfa82930cfe2-4",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.506865918636322,
+          "outcome": "Other"
+        },
+        {
+          "sample": "fa79e215da367c78-0",
+          "expected": "Development board",
+          "guess": "Sonar sensor",
+          "score": 0.5755653977394104,
+          "outcome": "Other"
+        }
+      ]
+    },
+    "float16": {
+      "precision": 0.8055555555555556,
+      "recall": 0.08630952380952381,
+      "f1": 0.15591397849462366,
+      "tp": 29,
+      "fp": 7,
+      "fn": 307,
+      "n": 640,
+      "top1": 0.5744047619047619,
+      "ece10": 0.04952659090049565,
+      "accepted": 36,
+      "unknownHits": 3,
+      "unknownCount": 304,
+      "perClass": {
+        "Breadboard": {
+          "support": 31,
+          "precision": 0.875,
+          "recall": 0.22580645161290322,
+          "f1": 0.358974358974359
+        },
+        "Development board": {
+          "support": 146,
+          "precision": 0.8333333333333334,
+          "recall": 0.03424657534246575,
+          "f1": 0.06578947368421052
+        },
+        "Gas sensor": {
+          "support": 45,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "Keypad": {
+          "support": 28,
+          "precision": 0.9090909090909091,
+          "recall": 0.35714285714285715,
+          "f1": 0.5128205128205128
+        },
+        "LCD display": {
+          "support": 35,
+          "precision": 1,
+          "recall": 0.02857142857142857,
+          "f1": 0.05555555555555555
+        },
+        "Motion sensor": {
+          "support": 24,
+          "precision": 0.6,
+          "recall": 0.25,
+          "f1": 0.35294117647058826
+        },
+        "Sonar sensor": {
+          "support": 27,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          0,
+          3,
+          0,
+          137
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          301
+        ]
+      ],
+      "falsePositive": [
+        {
+          "sample": "9d9e5376badae642-3",
+          "expected": "Other",
+          "guess": "Keypad",
+          "score": 0.917397677898407,
+          "outcome": "Keypad"
+        },
+        {
+          "sample": "18866d204b9b788f-6",
+          "expected": "Other",
+          "guess": "Motion sensor",
+          "score": 0.941122829914093,
+          "outcome": "Motion sensor"
+        },
+        {
+          "sample": "3727f07909967bc1-1",
+          "expected": "Other",
+          "guess": "Development board",
+          "score": 0.9143893718719482,
+          "outcome": "Development board"
+        },
+        {
+          "sample": "efc8b3c9143144a0-4",
+          "expected": "Development board",
+          "guess": "Motion sensor",
+          "score": 0.9346266388893127,
+          "outcome": "Motion sensor"
+        }
+      ],
+      "falseNegative": [
+        {
+          "sample": "08c91ea87aab2415-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.7759087681770325,
+          "outcome": "Other"
+        },
+        {
+          "sample": "a74b25fb63129aee-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.8278200030326843,
+          "outcome": "Other"
+        },
+        {
+          "sample": "5f38dfa82930cfe2-4",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.5067592263221741,
+          "outcome": "Other"
+        },
+        {
+          "sample": "fa79e215da367c78-0",
+          "expected": "Development board",
+          "guess": "Sonar sensor",
+          "score": 0.5756571888923645,
+          "outcome": "Other"
+        }
+      ]
+    },
+    "int8": {
+      "precision": 0.8,
+      "recall": 0.08333333333333333,
+      "f1": 0.1509433962264151,
+      "tp": 28,
+      "fp": 7,
+      "fn": 308,
+      "n": 640,
+      "top1": 0.5803571428571429,
+      "ece10": 0.049379486776888366,
+      "accepted": 35,
+      "unknownHits": 3,
+      "unknownCount": 304,
+      "perClass": {
+        "Breadboard": {
+          "support": 31,
+          "precision": 0.875,
+          "recall": 0.22580645161290322,
+          "f1": 0.358974358974359
+        },
+        "Development board": {
+          "support": 146,
+          "precision": 0.8333333333333334,
+          "recall": 0.03424657534246575,
+          "f1": 0.06578947368421052
+        },
+        "Gas sensor": {
+          "support": 45,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "Keypad": {
+          "support": 28,
+          "precision": 0.9090909090909091,
+          "recall": 0.35714285714285715,
+          "f1": 0.5128205128205128
+        },
+        "LCD display": {
+          "support": 35,
+          "precision": 1,
+          "recall": 0.02857142857142857,
+          "f1": 0.05555555555555555
+        },
+        "Motion sensor": {
+          "support": 24,
+          "precision": 0.5555555555555556,
+          "recall": 0.20833333333333334,
+          "f1": 0.30303030303030304
+        },
+        "Sonar sensor": {
+          "support": 27,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          0,
+          3,
+          0,
+          137
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          301
+        ]
+      ],
+      "falsePositive": [
+        {
+          "sample": "9d9e5376badae642-3",
+          "expected": "Other",
+          "guess": "Keypad",
+          "score": 0.9170549511909485,
+          "outcome": "Keypad"
+        },
+        {
+          "sample": "18866d204b9b788f-6",
+          "expected": "Other",
+          "guess": "Motion sensor",
+          "score": 0.9397234916687012,
+          "outcome": "Motion sensor"
+        },
+        {
+          "sample": "3727f07909967bc1-1",
+          "expected": "Other",
+          "guess": "Development board",
+          "score": 0.915437638759613,
+          "outcome": "Development board"
+        },
+        {
+          "sample": "efc8b3c9143144a0-4",
+          "expected": "Development board",
+          "guess": "Motion sensor",
+          "score": 0.9326910972595215,
+          "outcome": "Motion sensor"
+        }
+      ],
+      "falseNegative": [
+        {
+          "sample": "08c91ea87aab2415-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.7800413370132446,
+          "outcome": "Other"
+        },
+        {
+          "sample": "a74b25fb63129aee-5",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.8276687860488892,
+          "outcome": "Other"
+        },
+        {
+          "sample": "5f38dfa82930cfe2-4",
+          "expected": "Development board",
+          "guess": "Development board",
+          "score": 0.5081942081451416,
+          "outcome": "Other"
+        },
+        {
+          "sample": "fa79e215da367c78-0",
+          "expected": "Development board",
+          "guess": "Sonar sensor",
+          "score": 0.5793323516845703,
+          "outcome": "Other"
+        }
+      ]
+    }
+  },
+  "pythonMs": [
+    72.51170000017737,
+    95.11578999972701
+  ]
+}

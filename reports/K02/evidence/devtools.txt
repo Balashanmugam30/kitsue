@@ -1,0 +1,8 @@
+URL: http://127.0.0.1:3000/
+CPU throttling: 1x
+Network throttling: none
+URL: http://127.0.0.1:3000/
+  - LCP: 502 ms, event: (eventKey: r-6125, ts: 8625333672), nodeId: 63
+  - CLS: 0.00, event: (eventKey: c-5884, ts: 8625318584)
+## Console messages
+<no console messages found>

@@ -1,162 +1,142 @@
-# Kitsue K01-R · Engineering review
+# KITSUE K02 — CONDITIONAL PASS
 
-28 December 2026 · [Inspect Android and browser evidence](reports/K01-R/evidence/README.md) · [Run locally](docs/onboarding/RUN-KITSUE.md)
+29 December 2026 · [Android and website gallery](reports/K02/evidence/README.md) · [Engineering records](reports/K02/README.md) · [Start on Windows](docs/onboarding/RUN-KITSUE.md)
 
 ## 1. Executive verdict
 
-**CONDITIONAL PASS.** The redesigned Java app upgrades the existing installation, the browser demo serves all eight sections and the API contract is unchanged. Ready for Vesper's independent review. Owner visual approval, physical-device and bench verification remain open.
+The local notebook, API and production demo run. The shared rules and tested revision flow work. The classifier misses most known objects. Physical recognition, real marker tracking and bench validation are outstanding. Android frame pacing regressed. These gaps prevent full acceptance.
 
-## 2. Repository and revisions
+## 2. Implementation scope
 
-[Balashanmugam30/kitsue · k01-r/visual-experience](https://github.com/Balashanmugam30/kitsue/tree/k01-r/visual-experience) branches from [a79ff4b](https://github.com/Balashanmugam30/kitsue/commit/a79ff4bc9bc8e7b0062f647f191fd3fc13d09110). The [identity and Android work](https://github.com/Balashanmugam30/kitsue/commit/18e02ce88b40e6540a439a8c604f0cde0edb86e6) precedes the [website](https://github.com/Balashanmugam30/kitsue/commit/61d1f4effb98189c5a614a67280390dadcf8a1a5), [deep link fix](https://github.com/Balashanmugam30/kitsue/commit/55258abf5209ee97fd23eed9332b23c4aadde5af) and [contrast and scroll regression fix](https://github.com/Balashanmugam30/kitsue/commit/8a6021fbf67166ddead48bc391932422b52c850c). The report and evidence follow the tested implementation.
+Extend K01-R in place. Keep the five native destinations, visual system and website sections. Add offline recommendations, supported idea matching, bounded hardware alternatives, seven labs, diagnostics, revision evidence, a single-item vision experiment, optional reference tracking and a local browser planner. [Checkpoint ledger](reports/K02/checkpoints.md).
 
-## 3. Baseline comparison
+## 3. Protected baseline
 
-| Surface | K01 | K01-R |
+[075c56e9dc65348f731d993d856b3191bd59af61](https://github.com/Balashanmugam30/kitsue/commit/075c56e9dc65348f731d993d856b3191bd59af61) on k01-r/visual-experience. [Baseline audit](reports/K02/baseline-audit.md) · [Previous report](https://github.com/Balashanmugam30/kitsue/blob/075c56e9dc65348f731d993d856b3191bd59af61/report.md). Visual approval remains withheld.
+
+## 4. Final branch and implementation commit
+
+[k02/intelligence-engineering](https://github.com/Balashanmugam30/kitsue/tree/k02/intelligence-engineering) · [32e75a519a0f124486375f7a5211d3691cb8bdd7](https://github.com/Balashanmugam30/kitsue/commit/32e75a519a0f124486375f7a5211d3691cb8bdd7) is the final tested implementation. The [report history](https://github.com/Balashanmugam30/kitsue/commits/k02/intelligence-engineering/report.md) identifies the subsequent documentation and evidence delivery. No merge or deployment.
+
+## 5. Tools and skills
+
+[Tool matrix](reports/K02/tool-capability-matrix.md) links CLI, test, browser, Android, profiling, camera, accessibility and dependency evidence. Independent owner review remains pending.
+
+## 6. Architecture
+
+Java Views remains primary. One versioned knowledge release feeds Java and Python. Android keeps local notebook schema 2, loads on a worker and refreshes ranked results after inventory or preference changes. The browser optionally calls stateless /v2 routes. The existing SQLite owner contract is unchanged. The app contains the model and never sends camera frames to the API. [Architecture](docs/architecture/intelligence-architecture.md) · [API, storage and evidence](docs/architecture/K02-integration-contracts.md).
+
+## 7. Feature status
+
+| Capability | Status | Evidence boundary |
 |---|---|---|
-| Website | [Rover beside the headline](reports/K01/evidence/desktop.png) | [Centred type and studio portal](reports/K01-R/evidence/desktop-portal.webp) |
-| Native | [Text-heavy workspace](reports/K01/evidence/android-workspace.png) | [Project image, next step and tucked-away tools](reports/K01-R/evidence/android-workspace.webp) |
-| Identity | Cube and purple gradient | Interlocking shells, centre pin and Porcelain & Ember |
-| Android lint | 26 warnings | 19 warnings, no errors |
-| Data | K01 notebook, integer paise, local API | Unchanged Engine, Notebook, catalogue and API source verified by diff |
+| Recommendations, quantities and budget | Implemented and verified | Shared fixtures and deterministic rules |
+| Idea Studio, search and offline retrieval | Implemented, limited verification | Finite local patterns, missing facts and manual revisions |
+| Smart Swap | Implemented and verified | Uno R3 and ESP32 tally pair only |
+| Build workspace and code | Implemented, limited verification | Revision flow, Python exercises and AVR compile |
+| Interactive lab | Implemented and verified | Seven bounded ideal models |
+| Troubleshooting | Implemented, limited verification | Twelve trees and UI inspection, no physical repair study |
+| Journal and Showcase | Implemented and verified | Saved notes, simulation and earlier revision evidence |
+| Single-item Lens and ARCore tracking | Experimental | Grouped crops, virtual scene and unavailable-service fallback |
+| Visible checks | Implemented, limited verification | Ten rule cases, manual placement recording |
+| Website | Demonstration only | Browser planner, local calculator and illustrative Lens |
+| Phone and component validation | Blocked | No authorised bench or device session |
+| Product completion and visual redesign | Deferred | K03 and K04 require review and approval |
 
-## 4. Skills and tools
+## 8. Data provenance
 
-Impeccable, Unslop and the anti-slop guidance informed the reading order, removal of repeated labels and progressive disclosure. Logo-design informed the three-way silhouette and monochrome comparison. Motion-engineering and scroll-storytelling informed the reversible mask, interrupted entrance and reduced-motion path. Android profiling and permissions guidance informed frame sampling, the isolated package and camera checks. Playwright and accessibility guidance informed the keyboard, resize, touch and axe cases.
+[Knowledge review](reports/K02/data-quality.md) documents 73 structurally validated identities, 30 plans, 25 relationships, 71 source references, 12 priced entries and zero bench certifications. [ElectroCom61 v2](https://doi.org/10.17632/6scy6h8sjz.2) supplied 2,121 images and 12,937 boxes under CC BY 4.0. [Attribution, split and limitations](reports/K02/dataset-evaluation.md). No owner photos.
 
-Graphify and source inspection established the protected data boundary. GitHub provided the Namma benchmark and workflow results. Inspo, 21st, shadcn and Motion were reference inputs. Context7 and Android documentation informed the optical tiers. ImageGen supplied explicitly illustrative editorial imagery. FFmpeg and Sharp prepared assets and evidence. Gradle, ADB, Espresso, DevTools and Lighthouse measured builds and rendered behaviour. No Figma handoff or imported component library is claimed.
+## 9. Training
 
-## 5. Identity decision
+The dense baseline abstained. The CPU convolutional model used 3,550 train and 707 validation crops. Best loss 1.271 at epoch 23, stop at 37. Frozen cutoff 0.85. Export uses int8 weights with floating activations, 48,635 bytes. A [second environment](reports/K02/training-results.md) reproduced the records but yielded different weights and lower precision. The reviewed [registered artefact](packages/vision/registry.json) remains bundled.
 
-From Parts to Whole won the small-size comparison. Opposed shells and a pin retain the gap and assembly gesture in one ink. [Three explorations](assets/brand/directions.svg) · [Usage and similarity limits](docs/design/brand-identity.md) · [Horizontal lockup](assets/brand/lockup-primary.svg). No trademark clearance is claimed.
+## 10. Evaluation
 
-## 6. Design system
+[640 test crops](reports/K02/model-evaluation.md), 336 known and 304 unknown. Accepted 31, correct 29, false accepts 2, missed known 307. Precision 93.55%, recall 8.63%, F1 15.80%. Four of seven families had any true positives at this cutoff. Manually boxed inputs cannot demonstrate full-frame detection.
 
-Porcelain, optical white, ink, steel, silver and restrained Ember carry both products. Small white action text uses a darker interaction colour. Sora and Inter ship locally. The favicon, Android adaptive and themed launcher, splash and animated assembly share the mark. [Tokens](docs/design/design-system.md) · [42 paired glyphs](docs/design/icon-system.md) · [Asset rights](docs/design/asset-manifest.md)
+## 11. Android inference
 
-## 7. Reference adaptation
+[Optional instrumentation](reports/K02/mobile-inference.md) reproduced the counts. Java forward median/p95 was 0.343/0.521 ms on prepared inputs. Virtual camera inference was 0.865/3.040 ms, 1.815/4.703 ms including sampling. One load took 213 ms and first frame 7.21 seconds. No phone measurement.
 
-Namma informed lighting and the measured brand landing. Telescope informed split typography and zoom. The expansion, scattered gallery, component morph, pixel reveal, depth and Solaris studies informed the remaining transitions and optical material. [Reference-by-reference decisions and access limits](docs/design/reference-adaptation.md) distinguish inspected previews from demos that presented browser challenges.
+## 12. AR and verification
 
-## 8. Website sections
+The optional ARCore path uses a 120 mm printed target, tracked pose and distinct frames. [Manual fallback and rule checks](reports/K02/ar-validation.md) passed on their respective fixtures. Tracking on a supported phone remains unverified. Only the print can be automatically verified. Human placement reports cannot establish electrical correctness.
 
-| Section | Rendered implementation |
-|---|---|
-| W01 | [Opening](reports/K01-R/evidence/desktop-portal.webp) → [midpoint](reports/K01-R/evidence/desktop-mid.webp) → [full media](reports/K01-R/evidence/desktop-expanded.webp) → [gallery entrance](reports/K01-R/evidence/desktop-arrival.webp). The same arm illustration remains mounted. |
-| W02 | [Finite gallery](reports/K01-R/evidence/desktop-ideas.webp), catalogue filters and thumbnail-to-dialog expansion. |
-| W03 | [Idea Studio](reports/K01-R/evidence/desktop-studio.webp) with selectable planning nodes and an editable tab-local draft. |
-| W04 | [Regrouped kit](reports/K01-R/evidence/phone-grouped.webp) and [board comparison](reports/K01-R/evidence/desktop-esp.webp). |
-| W05 | [Simulated viewport](reports/K01-R/evidence/phone-lens.webp), clearly labelled as a concept. |
-| W06 | [Six selectable stages](reports/K01-R/evidence/desktop-journey.webp) tied to one tally build. |
-| W07 | [Expandable component inspection](reports/K01-R/evidence/desktop-interactive.webp) linked to the [API check](reports/K01-R/evidence/desktop-retry.webp) in My Kit. |
-| W08 | [Brand close and footer](reports/K01-R/evidence/desktop-footer.webp), documentation, privacy and demo links. |
+## 13. Recommendation evaluation
 
-## 9. Android workspaces
+Five [predefined profiles](reports/K02/recommendation-evaluation.md) returned expected top choices in both engines. No live student evaluation. Time, budget, missing prerequisites, skill gaps and confirmed inventory affect results.
 
-All 16 workspaces are reachable. Today, Explore, Lens, Projects and You anchor navigation. Idea Studio and Blueprint feed projects. My Kit, Parts and Smart Swap govern the bill of materials. Workspace leads to Build, Code Studio, Troubleshoot, the half-adder lab, Journal and Showcase. The lab appears on the One-bit adder plan. [Route map](docs/design/android-scene-map.md) · [Every major screen](reports/K01-R/evidence/README.md#android)
+## 14. Smart Swap
 
-## 10. Optical glass
+[Compatibility checks](reports/K02/compatibility-validation.md) include ₹210 versus ₹724 with a working Uno and computer. Known difference ₹514. Required Wi-Fi blocks an equivalent downgrade. The confirmed alternative updates code, leads, pins, build instructions, tests and history. Unknown prices stay explicit. All stored amounts use paise.
 
-[Architecture and source evaluation](docs/design/liquid-glass-architecture.md). Chromium uses two displacement fields. Firefox and WebKit selected the reflective blur fallback. Android 33+ supports AGSL scene sampling. API 31–32 uses a RenderEffect approximation and API 26–30 a tint and highlight. API 34 rendered the [dock](reports/K01-R/evidence/android-dock.png). The sampled strip comes from the current scene texture. It contains no camera or private screen capture. [Reduced effects](reports/K01-R/evidence/android-reduced.webp) are selectable separately from motion.
+## 15. Simulation
 
-## 11. Motion and navigation
+Logic and adder truth tables, ideal divider, PWM mean, scaled ADC, LED current and invalid input passed their [checks](reports/K02/test-results.md). Recorded simulations remain separate from observations.
 
-The browser intro is session-aware, interruptible and bypassed for fragments or reduced motion. Native scroll controls the portal in either direction. Project dialogs support Escape, history and touch dismissal. The Orbit Dock tracks the selected tab with a short stretching oval. Scene planes recede and enter under a light layer. On stop the animations settle. [Motion rules](docs/design/motion-system.md)
+## 16. Functional results
 
-## 12. Functional regression
+44 API tests, 3 knowledge tests, 3 ML smoke tests, portable reference and Ruff passed. 25 Python templates parsed, 19 added demos exercised. Tally, range and heartbeat compiled for Uno, no flashing. [Commands and results](reports/K02/test-results.md).
 
-[Results](reports/K01-R/test-results.md) cover 13 API tests, 4 Android unit tests, the connected Espresso journey and 12 Playwright tests. The Uno estimate falls from ₹860 to ₹210 when owned. ESP32 changes it to ₹724 for the illustrated scenario. Missing prices remain unknown. Confirmed revisions preserve labelled history. The tested camera starts and stops on request.
+## 17. Website results
 
-## 13. Website performance
+Lint, typecheck, production build and 14 Playwright cases passed. [Chromium, Firefox and WebKit](reports/K02/evidence/browsers.json) returned no page errors or horizontal overflow across ten widths from 320 to 1,920 px. The final [DevTools trace](reports/K02/evidence/devtools-final.txt) reported 712 ms LCP, zero CLS and no console warnings, issues or errors.
 
-[Lighthouse](reports/K01-R/evidence/lighthouse.json) scored 100 mobile and 98 desktop performance. Both recorded 100 accessibility, best practices and SEO. LCP was 0.76 s and 0.83 s, CLS 0.0032 and 0.0016. Desktop transferred more bytes than K01. [Trace](reports/K01-R/evidence/devtools.txt) · [Conditions and comparison](reports/K01-R/performance.md)
+## 18. Android results
 
-## 14. Android performance
+19 unit tests passed. Lint reported 0 errors and 18 warnings. [Espresso](apps/android/app/src/androidTest/java/studio/kitsue/JourneyTest.java) exercised setup, inventory, cost, placement, simulation, substitution, notes and revisions. A separate app process restart on the AVD restored the notebook. The normal install retained the existing tally revision, ₹210 plus unpriced items and ₹650 saved.
 
-On the same host GPU the standard jank proportion fell from 26/147 to 27/215. Median frame time rose from 18 to 23 ms and p95 from 81 to 125 ms. PSS rose from 75,488 to 101,481 KiB. The measured redesign cold start took 770 ms. [Performance report](reports/K01-R/performance.md) separates the original software-rendered baseline, optical prototype and application comparison. Physical smoothness remains open.
+## 19. Performance comparison
 
-## 15. Accessibility
+[Matched scenarios and variation](reports/K02/performance.md). K01-R versus K02 Lighthouse mobile 100 → 92, desktop 98 → 99. Mobile total blocking time 53 → 333 ms. Android cold start 790 → 1,444 ms, frame p95 97 → 150 ms, PSS 94,526 → 91,455 KiB. Late Android values are three-run medians against one baseline. Host load varied.
 
-[Access checks](reports/K01-R/accessibility.md) cover both display sizes, keyboard return, TalkBack-oriented labels, larger type, landscape, motion, glass and system navigation variants. Axe found no violations on the tested home and reference routes in the final suite. Full conformance remains unverified.
+## 20. Security and accessibility
 
-## 16. Security and dependencies
+[Security](reports/K02/security.md) covers runtime checks, training-tool advisories and private data. Production npm, listed API and checked Maven dependencies returned no known matches. [Axe](reports/K02/accessibility.md) reported zero violations in tested states. Lighthouse accessibility 100/100. Physical TalkBack and large-text review remain open.
 
-[Review and scope](reports/K01-R/security.md). Production npm audit and the explicit Python requirement audit reported no known findings. OSV returned no matching advisories for 53 resolved Android runtime coordinates. No broad storage access, added telemetry, external API binding or new runtime dependency. Debug credentials, APK, local database and signing material are excluded from Git.
+## 21. Defects
 
-## 17. Defects discovered
+[Register](reports/K02/defect-register.md) includes out-of-scope placement records, binary transfer truncation, fallback artwork, unnamed fields, web and native latency, classifier misses and research dependencies.
 
-| ID | Severity | How to reproduce | Cause |
-|---|---|---|---|
-| W1 | High | Inspect the opening heading bounds and run axe on the early build. | Positioned children left the heading with no height. Some controls used invalid ARIA combinations. |
-| W2 | Medium | At 320 px inspect the component tray, then scroll through the last panel. | Minimum widths and the sticky media boundary exceeded the space available. |
-| W3 | High | Open the site directly at /#kit during streamed loading. | Native fragment resolution ran before the target had meaningful dimensions. |
-| W4 | Medium | Open a project, dismiss with Escape on mobile, then use Back. | Dialog dismissal and history processing competed for focus. |
-| W5 | Medium | In Firefox open Privacy and navigate back and forward. | The old document could be hidden before a transition snapshot was possible. |
-| W6 | High | Run axe on /reference at the start of the route transition. | The page faded through a low-contrast state. |
-| W7 | Medium | Run the desktop scroll test on a cold GitHub runner. | The previous test assumed a bounding box existed immediately and sampled after a fixed delay. |
-| A1 | Medium | Lint the native resources and controls against the minimum SDK. | A style used a newer platform attribute, IDs were compared as ordinary values and signal labels were assembled in code. |
-| A2 | High | Follow the adaptive icon lint suggestion and build the merged resources. | AAPT rejected the icon after its API 26 resource qualifier was removed. |
-| A3 | Medium | Exercise the animated dock with software graphics under load. | Emulator rendering stalled, including System UI. The contribution of host load versus app work is unresolved. |
+## 22. Corrections
 
-## 18. Corrections and retests
+Guard both placement entry and saving, preserve mission and revision, verify the exact binary fixture, reuse existing board assets, name controls, prioritise the main image, prepare initial ranking on the worker and check cache invalidation. Retain manual review on low-confidence results.
 
-| ID | Change | Retest | Status |
-|---|---|---|---|
-| W1 | Restored heading layout and appropriate control semantics. | [Heading visibility and axe](apps/web/tests/product.spec.ts) on phone and desktop. | Fixed |
-| W2 | Let actions wrap, constrain the tray and clip outgoing media. | [Nine widths per engine](reports/K01-R/evidence/browsers.json) and [footer](reports/K01-R/evidence/phone-footer.webp). | Fixed |
-| W3 | Resolve the requested location when content is ready, skip intro on deep links. | Direct visit selects My Kit before interacting in both Playwright projects. | Fixed |
-| W4 | Coordinate history with dismissal and return focus to the triggering card. | Escape, touch, history and [three-engine focus checks](reports/K01-R/evidence/browsers.json). | Fixed |
-| W5 | Move entry motion to the incoming route. | Firefox returned to My Kit and forward to Privacy without page errors. | Fixed |
-| W6 | Keep text opaque throughout entry. | The [corrected CI run](https://github.com/Balashanmugam30/kitsue/actions/runs/52320088600) passed the original contrast check. | Fixed |
-| W7 | Wait for visible dimensions and poll for expansion and reversal. | Desktop assertion passed locally and on the Linux runner. | Fixed |
-| A1 | Guard newer styling, use resource-aware checks and localisable signal labels. | [Build, lint and Espresso](reports/K01-R/test-results.md). | Fixed |
-| A2 | Restore mipmap-anydpi-v26. | Debug linking and install succeeded. | Build fixed, lint advisory retained |
-| A3 | Use host graphics for both builds and isolate measurements. Keep reduced effects available. | [Timing and memory](reports/K01-R/performance.md). | Host run completed. Physical performance remains open. |
+## 23. Retest
 
-## 19. Remaining limitations
+[CI](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452), local build, tests, separate Android journey, holdout, performance runs and [screens](reports/K02/evidence/README.md) support the results. Website targets passed on retest. Android speed and reliable recognition remain unresolved.
 
-[Full list](reports/K01-R/known-limitations.md). The API 34 emulator cannot settle physical camera, battery, thermal, lower-tier graphics or performance questions. Frame-time and memory regressions need device measurements. Android lint retains 19 warnings. Manual TalkBack, switch navigation, electrical bench checks and owner visual review remain open. A few earlier captures show previous action icons. The browser Lens is illustrative and the Android Lens is a manual preview.
+## 24. Remaining blockers
 
-## 20. Runtime screenshots and recordings
+[Limits](reports/K02/known-limitations.md) include unsupported substitutions, illustrative pricing, unknown operating conditions, ESP32 compilation, device effects, live positive recognition, tracking accuracy and physical operation.
 
-[Open the Android and website gallery](reports/K01-R/evidence/README.md) for the workspaces, both viewport sizes, permission states, error recovery, optical comparisons and reduced effects. The QA projects and emulator room are synthetic.
+## 25. Physical requirements
 
-[Android launch](reports/K01-R/evidence/android-launch.mp4) · [Orbit Dock and scene changes](reports/K01-R/evidence/android-navigation.mp4) · [Project navigation](reports/K01-R/evidence/android-project.mp4) · [Website tour](reports/K01-R/evidence/web-tour.mp4)
+[Checklist](reports/K02/physical-validation-checklist.md) covers phone installation, marker printing, minimum parts, independent checks, consent and a grouped field pilot. No physical phone used or purchases made.
 
-## 21. Startup and APK
+## 26. Startup
 
-From the repository root in PowerShell, use separate terminals for the two services. [First-time setup](docs/onboarding/RUN-KITSUE.md) includes dependencies. If the services are already running, open [the site](http://127.0.0.1:3000/) and [API documentation](http://127.0.0.1:8000/docs) directly.
+Follow [Windows startup](docs/onboarding/RUN-KITSUE.md), [Android Studio](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) and [troubleshooting](docs/onboarding/TROUBLESHOOTING.md). Local [website](http://127.0.0.1:3000/), [API docs](http://127.0.0.1:8000/docs) and [health](http://127.0.0.1:8000/v1/health). Open apps/android in Studio. Android runs independently.
 
-```powershell
-.\.venv\Scripts\python -m uvicorn main:app --app-dir services/api --host 127.0.0.1 --port 8000 --no-access-log
-```
+## 27. APK and runtime evidence
 
-```powershell
-npm --prefix apps/web run build
-npm --prefix apps/web start
-```
-
-In Android Studio open `apps/android`. Use Device Manager to start Kitsue_K01, or run the emulator command in its own terminal. Wait for the phone to finish starting. Use the actual serial shown by adb devices.
-
-```powershell
-emulator -avd Kitsue_K01 -port 5562 -no-snapshot -gpu host -camera-back virtualscene
-```
+Standard studio.kitsue debug 0.2.0 (3), min 26, target 36, 6,871,006 bytes. Local SHA-256 `6F8ED4A9DA058AD272C398E229C51D277F683B87C4B691CD5E9A371DE5FCE2BC`. Build signatures and hashes may differ on another machine. [Today](reports/K02/evidence/android-today.webp) on visible Kitsue_K01 API 34, emulator-5562. The installed APK digest matched the local file. The model needs no separate installation.
 
 ```powershell
 .\apps\android\gradlew.bat -p apps/android assembleDebug
-adb devices
 adb -s emulator-5562 install -r .\apps\android\app\build\outputs\apk\debug\app-debug.apk
 adb -s emulator-5562 shell am start -W -n studio.kitsue/.MainActivity
 ```
 
-For USB use a data cable, enable USB debugging on your own handset, accept the computer prompt and replace `emulator-5562` with the authorised serial. Disable debugging when finished. An update needs a compatible signing key. Uninstalling can erase the notebook. If signatures differ, keep the original installation and use its key or a separate emulator. [Android setup and USB steps](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) · [Troubleshooting](docs/onboarding/TROUBLESHOOTING.md)
+## 28. GitHub and CI
 
-Local debug APK for `studio.kitsue` 0.1.1 (2) at `apps/android/app/build/outputs/apk/debug/app-debug.apk`. Size 5,915,517 bytes. SHA-256 `654F28E7B1D0CCFA31F34D659122A691F64F3809C26E22BE5849A77BE82E3CA7`. A rebuild may change the digest. This binary stays local.
+[Contracts and web](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452/job/162235802877) and [native](https://github.com/Balashanmugam30/kitsue/actions/runs/52444629452/job/162235803195) succeeded on 32e75a5. Job logs checked. [Workflow](.github/workflows/check.yml) excludes documentation and reports from push triggers. The final evidence commit is checked separately against the remote branch.
 
-## 22. GitHub and CI verification
+## 29. K03
 
-[Initial web and native checks](https://github.com/Balashanmugam30/kitsue/actions/runs/52276449842) passed. The [next run](https://github.com/Balashanmugam30/kitsue/actions/runs/52319609271) exposed W6 and W7. [Both jobs passed](https://github.com/Balashanmugam30/kitsue/actions/runs/52320088600) on 8a6021fbf67166ddead48bc391932422b52c850c, verified on the remote correction branch. Connected Android testing ran locally. The [workflow](.github/workflows/check.yml) ignores evidence-only pushes. Use [branch history](https://github.com/Balashanmugam30/kitsue/commits/k01-r/visual-experience/) for the subsequent report commit and [Actions](https://github.com/Balashanmugam30/kitsue/actions/workflows/check.yml?query=branch%3Ak01-r%2Fvisual-experience) for manual runs. [Checkpoints](reports/K01-R/checkpoints.md)
+[Remaining work](docs/roadmap/K03-REMAINING.md) is recorded only. Await Vesper's independent review and the owner's approval.
 
-## 23. Final acceptance status
+## 30. K04
 
-**CONDITIONAL PASS · Ready for Vesper’s independent review.** The implemented scope covers the new identity, eight web sections, native workspaces, optical tiers, Orbit Dock, persistence, budget and Smart Swap, camera preview, accessibility controls and runtime evidence. Physical testing and visual approval remain outstanding. The correction is isolated on its branch. No merge, deployment, release or K02 work.
+[Final visual redesign and post-redesign verification](docs/roadmap/K04-FINAL-VISUAL-REDESIGN.md) remain deferred. No visual approval is assumed.

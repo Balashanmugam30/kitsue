@@ -11,4 +11,4 @@
 | Vision | Seven dataset leads only. No accepted production detector or tracked mission. | Check dataset-level rights, hold out independent groups and gate experimental inference. |
 | Physical checks | No authorised board bench or phone used. | Only the dedicated API 34 emulator targeted by serial. Physical evidence remains separate. |
 
-[Old results](../K01-R/test-results.md) · [Old measurements](../K01-R/performance.md) · [Old dataset leads](../../docs/research/dataset-manifest.json) · [Model candidates](../../docs/research/model-candidate-evaluation.md). The visual direction remains frozen pending K04.
+[Old results](../K01-R/test-results.md) · [Old measurements](../K01-R/performance.md) · [Old dataset leads](https://github.com/Balashanmugam30/kitsue/blob/075c56e9dc65348f731d993d856b3191bd59af61/docs/research/dataset-manifest.json) · [Model candidates](../../docs/research/model-candidate-evaluation.md). The visual direction remains frozen pending K04.

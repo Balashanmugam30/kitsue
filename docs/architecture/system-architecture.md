@@ -1,5 +1,7 @@
 # System architecture
 
+> K02 update · [Local intelligence and offline operation](intelligence-architecture.md) · [Integration](K02-integration-contracts.md). The material below records the earlier assessment.
+
 ```mermaid
 flowchart LR
  C[Versioned JSON] --> J[Java Engine]

@@ -1,26 +1,25 @@
-# Your first Android run with K01-R
+# Your first Android run with K02
 
 On an existing installation, update with the same signing key and adb install -r. If the key differs, Android refuses the update. Uninstalling removes local projects, inventory and journal history. Preserve the existing install and restore the original debug keystore or use a separate emulator. Copying a portfolio only saves text.
 
 1. Android Studio is the editor. Click Open and pick **apps/android**, which contains settings.gradle. Let Gradle sync. The wrapper downloads the pinned build tool if the system cache is empty. Choose JDK 21 in Settings → Build Tools → Gradle.
 2. In Tools → Device Manager create a phone, choose a Pixel 6 and the Android 14 API 34 Google APIs x86_64 image. Call it Kitsue_K01 or select the existing one. The app compiles against API 36 and can run from API 26. Only API 34 was exercised here.
-3. The existing verification emulator may be headless. To use Studio's visible emulator, first close just the dedicated test instance if you no longer need it. Never shut down another development device.
+3. Reuse the visible Kitsue_K01 emulator if it is already running. Otherwise check Device Manager and start that AVD. The shell alternative follows.
 
 ```powershell
 adb devices
 adb -s emulator-5562 emu avd name
-# Only if this says Kitsue_K01 and you want to stop that instance
-adb -s emulator-5562 emu kill
 # In a separate terminal, when that AVD is stopped
 emulator -avd Kitsue_K01 -port 5562 -no-snapshot -camera-back virtualscene
 ```
 
 4. Wait for the home screen. Click the green Run triangle in Studio, or follow the build/install commands in [Run Kitsue](RUN-KITSUE.md). A debug APK is signed for local development. A release APK needs separately protected release signing and review. No release key or release download was created.
-5. Lens asks only when you tap Start preview. Denial is a valid state. A virtual room or test scene is an emulator camera feed. Stop preview before leaving. No AR is running.
+5. Choose Explore → Workshop search or select a project. In a workspace try Interactive lab and Project tools → Journal or Showcase. In Lens → Lens lab tap Start analysis to request the camera. The model is bundled. Centre one item. If it abstains, use manual entry. Check the exact model and condition before confirming. A virtual room is only an emulator test.
+6. For the disconnected placement exercise, open the Uno tally → Continue build → Placement guide. Follow the manual path if Google Play Services for AR is unavailable. A tracked print cannot verify wiring. [Full protocol](../../reports/K02/physical-validation-checklist.md).
 
 ## Optional physical device
 
-Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and substitute it for emulator-5562 in the runbook. Revoke access when finished. No physical phone was connected during K01.
+Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and substitute it for emulator-5562 in the runbook. Revoke access when finished. No phone was used for K02 testing.
 
 ## Localhost
 

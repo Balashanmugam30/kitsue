@@ -1,0 +1,16 @@
+# Knowledge and source review
+
+[Validation counts](data-quality.json) · [Release and per-record URLs](../../packages/project-knowledge/knowledge.json) · [Rules](../../scripts/knowledge.py)
+
+73 structurally checked identities, 30 plans across 17 domain labels, 25 directed relationships and 12 diagnostic workflows. The base 13 parts and 8 plans retain their original values. 12 entries have prices, including zero-cost software. All are dated examples for comparing plans. The additional ₹90 HC-SR04 price is an illustrative planning assumption dated 28 December 2026. No vendor quote or live availability was checked. All unknown prices, operating limits, mechanical details and current margins stay unknown. Zero bench-verified builds.
+
+Each part has model, variant, aliases, family, provenance, interfaces, dependencies and nullable measurements in mV/mA. A board input voltage never implies a GPIO rating. The validator rejects duplicate object keys, duplicate names, missing references, contradictory supply ranges, invalid quantities and costs, unsupported controller capabilities, unknown dependencies, invalid relationship endpoints and revisions that drop K01 fields. It checks reference structure offline. It cannot validate the electrical correctness of all facts or permanent availability of every external URL.
+
+## Use of sources
+
+These are original summaries, calculations and small programs. No publisher text, tutorials, diagrams, proprietary manuals or third-party firmware bundles were imported. The JSON sources map is the component and project URL manifest. refs supplies the supporting keys. Links are for human verification. The conservative reuse boundary is attribution and factual reference only unless a specific licence is stated.
+
+- [Uno R3](https://docs.arduino.cc/hardware/uno-rev3/), [Espressif DevKitC V4](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html), [Pi and Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html) and [Pi cameras](https://www.raspberrypi.com/documentation/accessories/camera.html) distinguish board names, GPIO, connectors and variants.
+- [HC-SR04 datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf), [Adafruit sonar](https://learn.adafruit.com/ultrasonic-sonar-distance-sensors?view=all) and [breadboard guide](https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard) inform the range pattern. Do not move this wiring to 3.3 V GPIO.
+- [SparkFun divider](https://learn.sparkfun.com/tutorials/voltage-dividers/all), [PWM](https://learn.sparkfun.com/tutorials/pulse-width-modulation/all) and [Python reference and licensing](https://docs.python.org/3/license.html) inform the ideal labs and Python exercises. The Python docs' sample-code terms are separate from hardware vendor rights.
+- [KiCad](https://docs.kicad.org/9.0/en/eeschema/eeschema.html) and [Arduino examples](https://github.com/arduino/arduino-examples) remain references. No simulator binary, board design or external sketch is embedded. The seven interactive mathematical models need no circuit solver. Per-page reuse permission has not been established for every linked document. No linked documents were used to train the model.

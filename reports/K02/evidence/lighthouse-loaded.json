@@ -1,0 +1,52 @@
+{
+  "mobile": {
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "fetchTime": "2026-12-29T03:31:48.707Z",
+    "categories": {
+      "performance": 56,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "values": {
+      "first-contentful-paint": 826.2719999999999,
+      "largest-contentful-paint": 3301.2719999999995,
+      "total-blocking-time": 6725,
+      "cumulative-layout-shift": 0.001078912868804618,
+      "speed-index": 6383.9073267956865,
+      "mainthread-work-breakdown": 9711.003999999997,
+      "total-byte-weight": 772140
+    },
+    "warnings": [
+      "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about [calibrating an appropriate CPU slowdown multiplier](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#cpu-throttling)."
+    ]
+  },
+  "desktop": {
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "formFactor": "desktop",
+    "throttling": "simulate",
+    "fetchTime": "2026-12-29T03:32:46.633Z",
+    "categories": {
+      "performance": 67,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "values": {
+      "first-contentful-paint": 304.9037,
+      "largest-contentful-paint": 1102.3555500000002,
+      "total-blocking-time": 1149.0481500000003,
+      "cumulative-layout-shift": 0.001636747713009945,
+      "speed-index": 1673.1087693998857,
+      "mainthread-work-breakdown": 2057.271999999999,
+      "total-byte-weight": 885625
+    },
+    "warnings": []
+  }
+}

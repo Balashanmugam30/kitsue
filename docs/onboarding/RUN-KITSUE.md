@@ -1,4 +1,4 @@
-# Run Kitsue K01-R on Windows
+# Run Kitsue K02 on Windows
 
 Use PowerShell from the cloned Kitsue folder. The website, service and app are independent. The website is a browser demonstration. The backend is an HTTP process. Android runs an installed APK inside a virtual or real phone.
 
@@ -42,7 +42,7 @@ npm --prefix apps/web run build
 npm --prefix apps/web start
 ```
 
-Visit [Kitsue](http://127.0.0.1:3000/). Select My Kit, then Check with local API. Try demo opens the separate browser inspection example. The initial total is ₹210 in illustrative prices. The web demo clears drafts on refresh. For development use `npm --prefix apps/web run dev` after stopping the production server with Ctrl+C. Never run two processes on the same port.
+Visit [Kitsue](http://127.0.0.1:3000/). Select My Kit, then Check with local API. Try demo opens the separate browser inspection example. The initial total is ₹210 in illustrative prices. Open the planner in Explore to rank 30 projects through /v2. Try the range kit, then review the source and test instructions. Use demo inputs. The web demo clears drafts on refresh. For development use `npm --prefix apps/web run dev` after stopping the production server with Ctrl+C. Never run two processes on the same port.
 
 ## 4 · Compile and install the native app
 
@@ -67,15 +67,20 @@ Run the web tests with both services running. Local tests use installed Chrome. 
 
 ```powershell
 python scripts/validate.py
-.\.venv\Scripts\ruff check services/api scripts
+python scripts/knowledge.py
+python -m unittest discover -s scripts -p knowledge_test.py
+python -m unittest discover -s tools/vision
+python tools/vision/portable.py
+.\.venv\Scripts\ruff check services/api scripts tools/vision
 .\.venv\Scripts\python -m pytest services/api -q
 npm --prefix apps/web run lint
 npm --prefix apps/web run typecheck
 npm --prefix apps/web test
 npm --prefix apps/web audit --omit=dev
 .\apps\android\gradlew.bat -p apps/android assembleDebug testDebugUnitTest lintDebug
-# Use one isolated test emulator. The test package is studio.kitsue.qa.r
-.\apps\android\gradlew.bat -p apps/android -PisolatedTest connectedDebugAndroidTest
+# Use the dedicated serial and isolated test APK commands linked below.
 ```
 
 Rebuild without the isolated flag for normal use. The debug output is `apps/android/app/build/outputs/apk/debug/app-debug.apk`. Use `Get-FileHash apps/android/app/build/outputs/apk/debug/app-debug.apk -Algorithm SHA256` to compare the delivered binary with the engineering report. A new local build can have a different hash. See [troubleshooting](TROUBLESHOOTING.md).
+
+[Isolated emulator tests](../../reports/K02/test-results.md) · [Physical validation](../../reports/K02/physical-validation-checklist.md) · [Local ML setup](../../reports/K02/training-results.md). The APK already includes the model. No Python training environment is needed to run Android.

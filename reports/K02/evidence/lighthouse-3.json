@@ -1,0 +1,50 @@
+{
+  "mobile": {
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "fetchTime": "2026-12-29T03:42:51.816Z",
+    "categories": {
+      "performance": 89,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "values": {
+      "first-contentful-paint": 769.7152000000001,
+      "largest-contentful-paint": 3448.5728,
+      "total-blocking-time": 144,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2615.0414743686224,
+      "mainthread-work-breakdown": 1665.0280000000012,
+      "total-byte-weight": 772140
+    },
+    "warnings": []
+  },
+  "desktop": {
+    "url": "http://127.0.0.1:3000/",
+    "version": "13.9.1",
+    "formFactor": "desktop",
+    "throttling": "simulate",
+    "fetchTime": "2026-12-29T03:43:31.781Z",
+    "categories": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "values": {
+      "first-contentful-paint": 266.425,
+      "largest-contentful-paint": 1036.24375,
+      "total-blocking-time": 58.287499999999966,
+      "cumulative-layout-shift": 0.001636747713009945,
+      "speed-index": 940.4700943932207,
+      "mainthread-work-breakdown": 565.9219999999998,
+      "total-byte-weight": 885625
+    },
+    "warnings": []
+  }
+}

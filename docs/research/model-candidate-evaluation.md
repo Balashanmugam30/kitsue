@@ -1,5 +1,7 @@
 # Intelligence candidates · desk review, 28 December 2026
 
+> K02 update · [Model selection](../../reports/K02/model-selection.md) · [Mobile registry and licence](../../packages/vision/registry.json) · [Evaluation](../../reports/K02/model-evaluation.md). The material below records the earlier assessment.
+
 | Candidate | Reason to evaluate | Constraints and decision |
 |---|---|---|
 | [Qwen2.5 1.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | Draft requirements from a local prompt. Model card lists Apache 2.0. | Compare a reproducibly quantised 4-bit copy with a full precision reference. Verify the exact checkpoint, notices, context memory, hallucinations and refusal to bypass rules. No weights downloaded. |
