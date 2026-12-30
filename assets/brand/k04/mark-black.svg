@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-labelledby="name" fill-rule="evenodd">
+  <title id="name">Kitsue · Assembly mark</title>
+  <path fill="#000000" d="M17 8H40V38L37 41A32.527 32.527 0 0 0 37 87L40 90V120H17Q8 120 8 111V17Q8 8 17 8Z"/>
+  <path fill="#000000" d="M93 8H124L68 64L124 120H93Q84 120 78 114L44 80Q28 64 44 48L78 14Q84 8 93 8ZM63 64A9 9 0 1 0 45 64A9 9 0 1 0 63 64Z"/>
+</svg>

@@ -1,231 +1,151 @@
 package studio.kitsue;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.animation.*;
+import android.content.*;
 import android.graphics.*;
-import android.os.Build;
+import android.graphics.drawable.*;
 import android.view.*;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
-import androidx.annotation.RequiresApi;
+import android.view.animation.*;
+import android.widget.*;
 
-// The workbench and the glass sample the same immutable texture in local coordinates.
-// Draw only the shallow bottom strip. Camera and app contents never enter the shader.
+/** A floating control strip with one interruptible selection animation. */
 final class OrbitDock extends LinearLayout {
 
-  final float dip = getResources().getDisplayMetrics().density;
-  final Paint brush = new Paint(Paint.ANTI_ALIAS_FLAG);
-  final RectF box = new RectF();
-  final Matrix mapping = new Matrix();
-  Bitmap photo;
-  BitmapShader source;
-  private Optics optics;
-  ValueAnimator flight;
-  float selected, stretch;
-  boolean reduced;
+  private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+  private final RectF capsule = new RectF(),
+    rim = new RectF();
+  private float index = 0,
+    stretch;
+  private ValueAnimator move;
+  private Shader shell, glint, lens;
+  private int accent = Pulse.PINK;
 
   OrbitDock(Context c) {
     super(c);
-    setWillNotDraw(false);
+    setOrientation(HORIZONTAL);
     setGravity(Gravity.CENTER_VERTICAL);
-    setPadding(dp(17), dp(19), dp(17), dp(15));
-    setMinimumHeight(dp(96));
-    if (Build.VERSION.SDK_INT >= 33) try {
-      optics = new Optics();
-    } catch (IllegalArgumentException e) {
-      android.util.Log.w("Kitsue", "Optical tier unavailable", e);
-    }
+    setPadding(d(9), d(12), d(9), d(12));
+    setClipChildren(false);
+    setWillNotDraw(false);
   }
 
-  int dp(int x) {
-    return Math.round(x * dip);
+  private int d(int n) {
+    return Pulse.d(getContext(), n);
   }
 
-  void scene(Bitmap next, boolean quiet) {
-    reduced = quiet;
-    if (next != photo) {
-      photo = next;
-      source = new BitmapShader(
-        photo,
-        Shader.TileMode.CLAMP,
-        Shader.TileMode.CLAMP
-      );
-    }
+  void tint(int color) {
+    accent = color;
+    if (getWidth() > 0) shade(getWidth(), getHeight());
+  }
+
+  private void shade(int w, int h) {
+    boolean flat = Pulse.solid(getContext());
+    int tint = androidx.core.graphics.ColorUtils.blendARGB(
+      0xff28455f,
+      accent,
+      .15f
+    );
+    rim.set(d(4), d(6), w - d(4), h - d(6));
+    shell = new LinearGradient(
+      0,
+      0,
+      w,
+      h,
+      new int[] {
+        flat ? Pulse.PETROL : tint,
+        flat ? Pulse.PETROL : 0xf2173047,
+        flat ? Pulse.PETROL : 0xf0102234,
+        flat ? Pulse.PETROL : 0xfa233e56,
+      },
+      null,
+      Shader.TileMode.CLAMP
+    );
+    glint = new LinearGradient(
+      0,
+      0,
+      w,
+      h,
+      new int[] { 0xbbf8fbff, 0x27aecbde, 0x66ffe1eb, 0x258db4dd, 0x7ab5c8d9 },
+      null,
+      Shader.TileMode.CLAMP
+    );
+    lens = new LinearGradient(
+      0,
+      d(5),
+      0,
+      h - d(10),
+      new int[] { 0xffff829b, Pulse.PINK, 0xffda2e52 },
+      null,
+      Shader.TileMode.CLAMP
+    );
     invalidate();
   }
 
-  void select(int target, boolean animate) {
-    if (flight != null) flight.cancel();
+  @Override
+  protected void onSizeChanged(int w, int h, int ow, int oh) {
+    if (w > 0 && h > 0) shade(w, h);
+  }
+
+  void select(int to, boolean animate) {
+    if (move != null) move.cancel();
     stretch = 0;
-    if (!animate || target == selected) {
-      selected = target;
+    if (!animate || Pulse.still(getContext())) {
+      index = to;
       invalidate();
       return;
     }
-    flight = ValueAnimator.ofFloat(selected, target);
-    flight.setDuration(335);
-    flight.setInterpolator(new OvershootInterpolator(.85f));
-    flight.addUpdateListener(a -> {
-      selected = (float) a.getAnimatedValue();
-      stretch =
-        .16f * (float) Math.sin(Math.PI * Math.min(1, a.getAnimatedFraction()));
+    move = ValueAnimator.ofFloat(index, to);
+    move.setDuration(305);
+    move.setInterpolator(new OvershootInterpolator(.58f));
+    move.addUpdateListener(a -> {
+      index = (Float) a.getAnimatedValue();
+      stretch = (float) Math.sin(
+        Math.PI * Math.min(1f, a.getAnimatedFraction())
+      );
       invalidate();
     });
-    flight.start();
+    move.start();
   }
 
   @Override
   protected void onDetachedFromWindow() {
-    if (flight != null) flight.cancel();
+    if (move != null) move.cancel();
     super.onDetachedFromWindow();
+  }
+
+  private void fill(
+    Canvas c,
+    RectF rect,
+    Shader shader,
+    int color,
+    float stroke
+  ) {
+    paint.setColor(color);
+    paint.setShader(shader);
+    paint.setStyle(stroke == 0 ? Paint.Style.FILL : Paint.Style.STROKE);
+    paint.setStrokeWidth(stroke);
+    c.drawRoundRect(rect, rect.height() / 2, rect.height() / 2, paint);
   }
 
   @Override
   protected void onDraw(Canvas c) {
-    super.onDraw(c);
-    int w = getWidth(),
-      h = getHeight();
-    if (w == 0) return;
-    if (source == null) {
-      brush.setColor(0xfff7f7f4);
-      c.drawRect(0, 0, w, h, brush);
-      return;
-    }
-    float scale = Math.max(
-      (float) w / photo.getWidth(),
-      (float) h / photo.getHeight()
-    );
-    mapping.setScale(scale, scale);
-    mapping.postTranslate(
-      (w - photo.getWidth() * scale) / 2,
-      (h - photo.getHeight() * scale) / 2
-    );
-    source.setLocalMatrix(mapping);
-    brush.setShader(source);
-    brush.setColor(0xffffffff);
-    c.drawRect(0, 0, w, h, brush);
-    brush.setShader(null);
-    brush.setColor(reduced ? 0xfff7f7f4 : 0x37fffefa);
-    c.drawRect(0, 0, w, h, brush);
-    box.set(dp(11), dp(13), w - dp(11), h - dp(9));
-    float r = box.height() / 2,
-      cy = box.centerY(),
-      dx = (w - 2f * getPaddingLeft()) / Math.max(1, getChildCount()),
-      cx = getPaddingLeft() + dx * (selected + .5f);
-    float rx = dx * .5f * (1 + stretch),
-      ry = r - dp(5);
-    brush.setColor(0x380d1c22);
-    c.drawRoundRect(
-      box.left,
-      box.top + dp(3),
-      box.right,
-      box.bottom + dp(3),
-      r,
-      r,
-      brush
-    );
-    if (
-      !reduced &&
-      Build.VERSION.SDK_INT >= 33 &&
-      optics != null &&
-      c.isHardwareAccelerated()
-    ) {
-      brush.setColor(Color.WHITE);
-      brush.setShader(
-        optics.bind(source, w / 2f, cy, box.width() / 2, r, cx, rx, ry, dip)
-      );
-      c.drawRoundRect(box, r, r, brush);
-      brush.setShader(null);
-    } else {
-      if (
-        Build.VERSION.SDK_INT >= 31 && !reduced && c.isHardwareAccelerated()
-      ) Frost.draw(c, source, box, r, brush);
-      brush.setColor(reduced ? Color.WHITE : 0xd9ffffff);
-      c.drawRoundRect(box, r, r, brush);
-    }
-    brush.setColor(reduced ? 0xffffded9 : 0x94ffcec1);
-    c.drawOval(cx - rx, cy - ry, cx + rx, cy + ry, brush);
-    brush.setStyle(Paint.Style.STROKE);
-    brush.setStrokeWidth(dip * 1.25f);
-    brush.setColor(0xfaffffff);
-    c.drawRoundRect(box, r, r, brush);
-    brush.setColor(0xfffffcf5);
-    c.drawOval(cx - rx, cy - ry, cx + rx, cy + ry, brush);
-    brush.setColor(0x77b7352c);
-    c.drawArc(cx - rx, cy - ry, cx + rx, cy + ry, 18, 126, false, brush);
-    brush.setStyle(Paint.Style.FILL);
-  }
-
-  @RequiresApi(31)
-  static class Frost {
-
-    static void draw(
-      Canvas canvas,
-      Shader texture,
-      RectF rect,
-      float r,
-      Paint brush
-    ) {
-      RenderNode layer = new RenderNode("dock");
-      layer.setPosition(0, 0, canvas.getWidth(), (int) rect.bottom);
-      Canvas c = layer.beginRecording();
-      brush.setShader(texture);
-      brush.setColor(Color.WHITE);
-      c.drawRoundRect(rect, r, r, brush);
-      brush.setShader(null);
-      layer.endRecording();
-      layer.setRenderEffect(
-        RenderEffect.createBlurEffect(8, 8, Shader.TileMode.CLAMP)
-      );
-      canvas.drawRenderNode(layer);
-    }
-  }
-
-  @RequiresApi(33)
-  static final class Optics {
-
-    final RuntimeShader lens = new RuntimeShader(
-      """
-      uniform shader scene;
-      uniform float4 bounds;
-      uniform float4 oval;
-      half4 main(float2 p) {
-      float2 d=p-bounds.xy;
-      float radius=bounds.w;
-      float side=bounds.z-radius;
-      float2 normal=d-float2(clamp(d.x,-side,side),0.);
-      float edge=radius-length(normal);
-      normal/=max(1.,length(normal));
-      float rim=1.-smoothstep(0.,oval.w*11.,edge);
-      float2 z=(p-float2(oval.x,bounds.y))/oval.yz;
-      float q=length(z);
-      float ring=1.-smoothstep(0.,.30,abs(1.-q));
-      float2 offset=normal*rim*13.*oval.w+d*float2(.025,.095);
-      offset+=z*oval.yz*(ring*.22+.13*(1.-smoothstep(.7,1.,q)));
-      half3 bg=scene.eval(p-offset).rgb;
-      float gleam=pow(abs(dot(normal,float2(-.53,-.848))),4.);
-      float fill=.76-.4*rim-.23*ring;
-      half3 tint=mix(bg,half3(1.,.995,.98),half(fill));
-      return half4(tint+half(.38*rim*gleam+.2*ring*max(0.,-z.y)),1.);
-      }
-      """
-    );
-
-    Shader bind(
-      Shader src,
-      float x,
-      float y,
-      float w,
-      float h,
-      float cx,
-      float rx,
-      float ry,
-      float density
-    ) {
-      lens.setInputShader("scene", src);
-      lens.setFloatUniform("bounds", x, y, w, h);
-      lens.setFloatUniform("oval", cx, rx, ry, density);
-      return lens;
-    }
+    if (shell == null || getChildCount() != 5) return;
+    float unit = (getWidth() - getPaddingLeft() - getPaddingRight()) / 5f;
+    capsule.set(rim);
+    capsule.offset(0, d(4));
+    fill(c, capsule, null, 0x60020a14, 0);
+    fill(c, rim, shell, Color.WHITE, 0);
+    fill(c, rim, glint, Color.WHITE, Math.max(1, d(1) * .6f));
+    float cx = getPaddingLeft() + unit * (index + .5f),
+      hw = unit * (.48f + .06f * stretch);
+    capsule.set(cx - hw, rim.top + d(5), cx + hw, rim.bottom - d(5));
+    fill(c, capsule, null, 0xfff6f5f1, 0);
+    fill(c, capsule, null, 0xccffffff, 1f);
+    float radius = Math.min(d(29), unit * .46f);
+    cx = getWidth() / 2f;
+    capsule.set(cx - radius, rim.top - d(4), cx + radius, rim.bottom - d(3));
+    fill(c, capsule, null, Pulse.NIGHT, d(4));
+    fill(c, capsule, lens, Color.WHITE, 0);
+    fill(c, capsule, glint, Color.WHITE, d(1) * .65f);
   }
 }

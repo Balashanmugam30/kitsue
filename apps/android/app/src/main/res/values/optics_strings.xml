@@ -1,0 +1,6 @@
+<resources>
+    <string name="optics_step">%1$d / 3</string>
+    <string name="optics_prepare">Remove all cables and batteries from the Uno. Keep it disconnected.</string>
+    <string name="optics_position">Lay the 120 mm tray print flat. Place the board to its right with USB facing the print.</string>
+    <string name="optics_check">Check clearance and orientation by hand. Leave the board disconnected.</string>
+</resources>

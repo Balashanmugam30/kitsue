@@ -1,0 +1,4 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_explore">
+    <target android:name="stroke" android:animation="@animator/pulse_explore"/>
+</animated-vector>

@@ -1,0 +1,7 @@
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="pathData"
+    android:valueType="pathType"
+    android:valueFrom="M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10ZM4 20.5V19C4 15 20 15 20 19V20.5"
+    android:valueTo="M16.2 7.3A4.2 4.2 0 1 1 7.8 7.3A4.2 4.2 0 1 1 16.2 7.3ZM4 20.5V19C4 12.5 20 12.5 20 19V20.5"
+    android:duration="260"
+    android:interpolator="@android:interpolator/fast_out_slow_in"/>

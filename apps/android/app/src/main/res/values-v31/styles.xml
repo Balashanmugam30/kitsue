@@ -1,1 +1,1 @@
-<resources><style name="AppTheme" parent="BaseTheme"><item name="android:windowSplashScreenAnimatedIcon">@drawable/foreground</item><item name="android:windowSplashScreenBackground">@color/porcelain</item></style></resources>
+<resources><style name="AppTheme" parent="BaseTheme"><item name="android:windowSplashScreenAnimatedIcon">@drawable/pulse_launch_assembly</item><item name="android:windowSplashScreenBackground">@color/midnight</item></style></resources>

@@ -1,8 +1,8 @@
-<resources><style name="BaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-<item name="android:fontFamily">@font/inter</item>
-<item name="android:windowBackground">@color/porcelain</item>
+<resources><style name="BaseTheme" parent="android:style/Theme.Material.NoActionBar">
+<item name="android:fontFamily">@font/dm_sans</item>
+<item name="android:windowBackground">@color/midnight</item>
 <item name="android:colorAccent">@color/action</item>
-<item name="android:windowLightStatusBar">true</item>
+<item name="android:windowLightStatusBar">false</item>
 <item name="android:statusBarColor">@android:color/transparent</item>
 <item name="android:navigationBarColor">@android:color/transparent</item>
 </style><style name="AppTheme" parent="BaseTheme"/></resources>

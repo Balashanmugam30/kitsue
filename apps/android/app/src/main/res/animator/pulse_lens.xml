@@ -1,0 +1,7 @@
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="pathData"
+    android:valueType="pathType"
+    android:valueFrom="M2 6V5Q2 2 5 2H6M18 2H19Q22 2 22 5V6M22 18V19Q22 22 19 22H18M6 22H5Q2 22 2 19V18M14 12A2 2 0 1 1 10 12A2 2 0 1 1 14 12Z"
+    android:valueTo="M3 8V6Q3 3 6 3H8M16 3H18Q21 3 21 6V8M21 16V18Q21 21 18 21H16M8 21H6Q3 21 3 18V16M16.5 12A4.5 4.5 0 1 1 7.5 12A4.5 4.5 0 1 1 16.5 12Z"
+    android:duration="260"
+    android:interpolator="@android:interpolator/fast_out_slow_in"/>
