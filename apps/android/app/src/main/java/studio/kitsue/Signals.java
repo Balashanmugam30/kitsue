@@ -16,6 +16,7 @@ final class Signals extends View {
     super(context);
     ink.setStrokeWidth(2);
     ink.setStrokeCap(Paint.Cap.ROUND);
+    ink.setTypeface(context.getResources().getFont(R.font.plex_mono));
     ink.setTextSize(14);
     ink.setTextAlign(Paint.Align.CENTER);
   }
@@ -48,15 +49,21 @@ final class Signals extends View {
     anim.start();
   }
 
+  @Override
+  protected void onDetachedFromWindow() {
+    if (anim != null) anim.cancel();
+    super.onDetachedFromWindow();
+  }
+
   void signal(boolean on) {
-    ink.setColor(on ? 0xffad2d27 : 0xff586263);
+    ink.setColor(on ? Pulse.HOT : Pulse.SECOND);
   }
 
   @Override
   protected void onDraw(Canvas c) {
     super.onDraw(c);
     c.scale(getWidth() / 320f, getHeight() / 170f);
-    ink.setColor(Color.WHITE);
+    ink.setColor(Pulse.PETROL);
     c.drawRoundRect(0, 0, 320, 170, 24, 24, ink);
     for (int i = 0; i < 2; i++) {
       boolean input = i == 0 ? a : b;
@@ -72,7 +79,7 @@ final class Signals extends View {
       c.drawRoundRect(156, y - 22, 223, y + 22, 16, 16, ink);
       c.drawLine(223, y, 223 + blend * 44, y, ink);
       c.drawText(output ? "1" : "0", 284, y + 5, ink);
-      ink.setColor(Color.WHITE);
+      ink.setColor(Pulse.NIGHT);
       c.drawText(i == 0 ? "XOR" : "AND", 190, y + 5, ink);
     }
   }

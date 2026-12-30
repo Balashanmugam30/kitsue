@@ -1,7 +1,4 @@
-<resources><color name="midnight">#091724</color>
-<color name="white">#FFFFFF</color>
-<color name="ember">#E64B45</color>
-<color name="ink">#172024</color>
-<color name="steel">#687378</color>
-<color name="silver">#DCE2E2</color>
-<color name="action">#FF6685</color></resources>
+<resources>
+    <color name="midnight">#091724</color>
+    <color name="action">#FF6685</color>
+</resources>

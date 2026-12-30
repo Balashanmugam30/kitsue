@@ -38,7 +38,11 @@ final class WorkshopTools {
         box.removeAllViews();
         a.sub(lab.title());
         a.body(lab.objective());
-        TextView output = a.text("", 19, MainActivity.INK);
+        SignalScope plot = new SignalScope(a, k, v);
+        a.add(plot, 8);
+        plot.getLayoutParams().height = a.dp(104);
+        TextView output = a.text("", 16, MainActivity.INK);
+        output.setTypeface(a.getResources().getFont(R.font.plex_mono));
         output.setAccessibilityLiveRegion(
           View.ACCESSIBILITY_LIVE_REGION_POLITE
         );
@@ -60,6 +64,7 @@ final class WorkshopTools {
             captions[index] = name + " · " + v[index];
             label.setText(captions[index]);
             output.setText(Experiments.solve(k, v));
+            plot.invalidate();
           };
           bar.setOnSeekBarChangeListener(
             new SeekBar.OnSeekBarChangeListener() {
@@ -261,7 +266,7 @@ final class WorkshopTools {
       0
     );
     LinearLayout results = a.column();
-    a.primary("Search offline", () -> {
+    Runnable search = () -> {
       String query = a.str(q);
       LinearLayout parent = a.page;
       a.page = results;
@@ -366,11 +371,35 @@ final class WorkshopTools {
         "No match. Try a shorter name or a different category."
       );
       a.page = parent;
+    };
+    q.setSingleLine(true);
+    q.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+    q.setOnEditorActionListener((v, key, ev) -> {
+      if (
+        key != android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+      ) return false;
+      search.run();
+      a.getSystemService(
+        android.view.inputmethod.InputMethodManager.class
+      ).hideSoftInputFromWindow(v.getWindowToken(), 0);
+      return true;
+    });
+    a.primary("Search offline", search);
+    a.action("Clear search", R.drawable.ic_close, () -> {
+      q.setText("");
+      category.setSelection(0);
+      results.removeAllViews();
+      q.requestFocus();
     });
     a.add(results, 6);
   }
 
   void inspection(Intent result) {
+    if (result.getBooleanExtra("manual", false)) {
+      a.manualEntry = true;
+      a.go("Kit");
+      return;
+    }
     String category = result.getStringExtra("category");
     if (category != null) {
       a.confirm(

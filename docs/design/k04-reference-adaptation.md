@@ -1,0 +1,15 @@
+# Pulse reference adaptation
+
+The workshop belongs to a student moving between an idea, parts drawer and workbench. On entry the most recent project has one next action. On discovery a manually selected project changes the light field. Immersive tools reserve the centre for the instrument.
+
+| Reference | Native decision and limit |
+|---|---|
+| [Codrops carousel](https://tympanus.net/codrops/2025/11/11/building-a-3d-infinite-carousel-with-reactive-background-gradients/) | Studio.featured uses stacked views, adjacent edges, swipe or previous and next buttons, a live cost and level line and a Workbench light change. Finite, ranked exhibits with wraparound and no timer. |
+| [Glass Dock](https://dev.21st.dev/%40deepraj21/components/glass-dock), [Dock Morph](https://docs.21st.dev/%40ruixen.ui/components/dock-morph), [Notched Dock](https://dev.21st.dev/%40automateflows/components/liquid-glass-notched-dock) | Some direct URLs were unavailable. 21st component search surfaced Dock Morph by Ruixen, a frosted dock and a liquid glass tab bar. The adaptable silhouette and isolated selection informed OrbitDock. A Canvas gradient, specular rim, animated capsule and elevated centre action replace browser compositing and hover. No copied artwork. |
+| [React Bits](https://www.reactbits.dev/) | Borrowed the principle of a short interaction response. Pulse.press and Pulse.enter use native property animation. |
+| [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) and [Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/liquid-glass) | JS-dependent references limited direct inspection. Reserve transmissive surfaces for navigation and camera controls, use opaque text entry, keep a solid preference. No live blur or platform emulation. |
+| [Material motion](https://m3.material.io/styles/motion), [Android spring motion](https://developer.android.com/develop/ui/views/animations/spring-animation), [Animated vectors](https://developer.android.com/develop/ui/views/animations/drawable-animation) | Finite interpolated movement, vector assembly and selection. Respect animation disablement, avoid continuous spring updates and cancel scene lighting on stop. |
+| [CameraX preview](https://developer.android.com/media/camera/camerax/preview) and [Android insets](https://developer.android.com/develop/ui/views/layout/edge-to-edge) | CameraX fills the instrument. Back, consent and result controls stay inset while the feed extends behind them. IME removes the dock and reserves its own space. |
+| [Augmented Images](https://developers.google.com/ar/develop/java/augmented-images/guide) and [AR emulator](https://developers.google.com/ar/develop/java/emulator) | One image target, constrained scope and explicit loss state. The emulator uses a dedicated test scene. See [measured limits](../../reports/K04/FINAL-REPORT.md). |
+
+[Rendered evidence](../../reports/K04/evidence/README.md) shows the Android implementation. The browser references supply design direction only.

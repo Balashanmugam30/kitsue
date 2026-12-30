@@ -15,6 +15,7 @@ final class SignalScope extends View {
   final Path wire = new Path();
   final int lab;
   final int[] values;
+  private final int[] rows = new int[5];
 
   SignalScope(MainActivity a, int k, int[] v) {
     super(a);
@@ -42,10 +43,11 @@ final class SignalScope extends View {
     ink.setStyle(Paint.Style.STROKE);
     wire.reset();
     if (lab <= 2) {
-      int[] rows =
-        lab == 0
-          ? new int[] { a, b, a & b, a | b, a ^ b }
-          : new int[] { a, b, z, (a + b + z) % 2, (a + b + z) / 2 };
+      rows[0] = a;
+      rows[1] = b;
+      rows[2] = lab == 0 ? a & b : z;
+      rows[3] = lab == 0 ? a | b : (a + b + z) % 2;
+      rows[4] = lab == 0 ? a ^ b : (a + b + z) / 2;
       for (int j = 0; j < rows.length; j++) {
         float x = (w * (j + .5f)) / 5,
           y = h * (rows[j] == 0 ? .71f : .28f);
