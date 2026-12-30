@@ -1,4 +1,4 @@
-# Your first Android run with K03
+# Your first Android run with Kitsue Pulse
 
 On an existing installation, update with the same signing key and adb install -r. If the key differs, Android refuses the update. Uninstalling removes local projects, inventory and journal history. Preserve the existing install and restore the original debug keystore or use a separate emulator. Copying a portfolio only saves text.
 
@@ -15,13 +15,18 @@ emulator -avd Kitsue_K01 -port 5562 -no-snapshot -camera-back virtualscene
 ```
 
 4. Wait for the home screen. Click the green Run triangle in Studio, or follow the build/install commands in [Run Kitsue](RUN-KITSUE.md). A debug APK is signed for local development. A release APK needs separately protected release signing and review. No release key or release download was created.
-5. Choose Explore → Workshop search or select a project. In a workspace try Interactive lab and Project tools → Journal or Showcase. In Lens → Lens lab tap Start analysis to request the camera. The model is bundled. Centre one item. If it abstains, use manual entry. Check the exact model and condition before confirming. A virtual room is only an emulator test.
+5. Choose Explore → Workshop search or select a project. In a workspace try Interactive lab and Project tools → Journal or Showcase. Open Lens and grant camera access only when you want to try recognition. The model is bundled. Centre one item. If it abstains, use manual entry. Check the exact model and condition before confirming. A virtual room is only an emulator test.
 6. For the disconnected placement exercise, open the Uno tally → Continue build → Placement guide. Follow the manual path if Google Play Services for AR is unavailable. A tracked print cannot verify wiring. [Full protocol](../../reports/K03/physical-validation-checklist.md).
 
 ## Optional physical device
 
-Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and keep phone procedures separate from the emulator-only runbook. Revoke access when finished. No phone was used for K03 testing.
+Use only your own authorised development phone. Under Settings → About phone, tap Build number seven times and authenticate. Under Developer options enable USB debugging. Connect a data cable and approve only the trusted computer fingerprint. Run `adb devices`, choose the physical serial, and keep phone procedures separate from the emulator-only runbook. Use the following PowerShell commands from the repository root after building the debug APK with the same signing key.
 
-## Localhost
+```powershell
+$phone = Read-Host 'Authorised phone serial as shown by adb devices'
+adb -s $phone install -r apps/android/app/build/outputs/apk/debug/app-debug.apk
+if ($LASTEXITCODE) { throw 'Update failed. Keep your installed app and check signing compatibility.' }
+adb -s $phone shell am start -W -n studio.kitsue/.MainActivity
+```
 
-The computer's localhost belongs to the computer. Each emulator and phone has its own. A browser inside the Android emulator can use [the host alias](https://developer.android.com/studio/run/emulator-networking) 10.0.2.2 for host loopback. The API also validates Host, so use `adb -s $s reverse tcp:8000 tcp:8000` and the device browser's http://127.0.0.1:8000/v1/health for a development check. The same reverse command works with a trusted USB phone after replacing the serial. Undo with `adb -s $s reverse --remove tcp:8000`. These optional instructions have not been tested on a phone. Keep the service loopback-only. The Android application itself has no network permission.
+Revoke USB debugging access when finished. No port forwarding is required. The optional [API](../architecture/api-contracts.md) operates independently on the computer.

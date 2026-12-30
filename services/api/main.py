@@ -1,4 +1,4 @@
-"""Single-owner local service. The public demo only uses stateless discovery."""
+"""Single-owner local service with stateless project discovery."""
 
 import json
 import logging
@@ -16,7 +16,6 @@ from engine import catalog, compatibility, discover, plans, projection
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi import Request as HTTPRequest
 from fastapi.exceptions import RequestValidationError
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from models import Idea, Note, Request, Revision, Swap
@@ -64,12 +63,6 @@ async def lifespan(app):
 app = FastAPI(title="Kitsue local", version="2.0.0", lifespan=lifespan)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
 )
 
 

@@ -7,21 +7,14 @@ on:
 permissions:
   contents: read
 jobs:
-  contracts-and-web:
+  contracts-and-api:
     runs-on: ubuntu-latest
     timeout-minutes: 18
-    env:
-      NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
       - run: |
           python scripts/validate.py
           python scripts/knowledge.py
@@ -30,21 +23,12 @@ jobs:
           python tools/vision/portable.py
       - run: python -m pip install -r services/api/requirements.txt
       - run: ruff check services/api scripts tools/vision && python -m pytest services/api -q
-      - run: |
-          npm ci --ignore-scripts
-          npm audit --omit=dev --audit-level=high
-          npm run lint
-          npm run typecheck
-          npm run build
-          npx playwright install --with-deps chromium
-        working-directory: apps/web
-      - run: |
+      - name: Check local API startup
+        run: |
           python -m uvicorn main:app --app-dir services/api --port 8000 --host 127.0.0.1 --no-access-log &
-          cd apps/web
-          npm start &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
           curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/v1/health
-          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ > /dev/null
-          npm test
   native:
     runs-on: ubuntu-latest
     timeout-minutes: 20

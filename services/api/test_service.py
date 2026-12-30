@@ -80,6 +80,18 @@ def test_authorization(client):
     assert client.get("/v1/health", headers={"Host": "bad.invalid"}).status_code == 400
 
 
+@pytest.mark.parametrize("origin", ["http://127.0.0.1:3000", "http://localhost:3000"])
+def test_no_cross_origin_grant(client, origin):
+    response = client.get("/v1/health", headers={"Origin": origin})
+    assert response.status_code == 200
+    assert "access-control-allow-origin" not in response.headers
+    preflight = client.options(
+        "/v2/recommend",
+        headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+    )
+    assert "access-control-allow-origin" not in preflight.headers
+
+
 def test_manual(client):
     s = client.post("/v1/projects", json={"original": "My unknown idea"}).json()
     assert "goal" in s["missing"] and s["plan"] is None

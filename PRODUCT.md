@@ -1,7 +1,7 @@
-# Kitsue
+# Kitsue Pulse
 
-Students turn an engineering question into a documented build.
-Precise, inquisitive, tactile.
-A sunlit workbench with clear optical glass, machined rims and technical notes.
-A studio photograph opens into the project gallery. A travelling lens follows each workspace. Show the real cost and dependencies of a supported swap.
-Keep instructions quiet and legible. Give evidence a named author and separate it from suggested steps.
+Students turn an engineering question into a documented build on Android.
+
+Use raspberry light to draw attention to the active project and deep petrol for structural surfaces. Keep measurements, constraints and instructions clear. Show the cost and dependencies of a proposed swap before asking for confirmation.
+
+Preserve students' observations across revisions. Identify the source of each result so students can tell a simulation, a model suggestion and a manual observation apart.

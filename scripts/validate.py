@@ -1,4 +1,4 @@
-"""Check tracked files and cross-platform contracts. Never echo matching values."""
+"""Check tracked files, native assets and shared contracts. Never echo matching values."""
 
 import json
 import re
@@ -47,9 +47,9 @@ def check():
         resource = ROOT / f"apps/android/app/src/main/res/drawable/ic_{name}.xml"
         assert f'android:pathData="{d}"' in resource.read_text(), name
     catalog = read("packages/project-knowledge/catalog.json")
+    images = ROOT / "apps/android/app/src/main/res/drawable-nodpi"
     for p in catalog["plans"]:
-        for parent in ("apps/web/public", "apps/android/app/src/main/res/drawable-nodpi"):
-            assert (ROOT / parent / (p["image"] + ".webp")).is_file()
+        assert (images / (p["image"] + ".webp")).is_file(), p["image"]
     print(
         f"Tracked-file scan OK. {len(icons)} paired icons, {len(catalog['plans'])} plans, {len(catalog['parts'])} components."
     )
