@@ -37,11 +37,19 @@ public class JourneyTest {
           Thread.sleep(80);
         }
       }
+      GalleryTest.shot("onboarding");
+      tap("Next");
+      GalleryTest.shot("welcome-2");
+      tap("Next");
+      GalleryTest.shot("welcome-3");
       tap("Set up my workshop");
       tap("I have a working computer with USB-A");
+      GalleryTest.shot("profile");
       tap("Save preferences");
+      GalleryTest.shot("empty-today");
       onView(withText("You")).perform(click());
       onView(withText(startsWith("My Kit"))).perform(scrollTo(), click());
+      GalleryTest.shot("inventory");
       tap("Add component");
       tap("Confirmed working");
       tap("Save item");
@@ -50,15 +58,20 @@ public class JourneyTest {
         .check(matches(isDisplayed()));
       onView(withText("Today")).perform(click());
       tap("Find an idea");
+      GalleryTest.shot("discovery");
       tap("Pocket tally counter");
+      GalleryTest.shot("preview");
       tap("Create workspace");
+      GalleryTest.shot("workspace-uno");
       tap("Parts · ₹210");
       onView(withText(containsString("Avoided ₹650"))).check(
         matches(isDisplayed())
       );
+      GalleryTest.shot("budget");
       tap("Back");
       tap("Continue build");
       tap("Placement guide");
+      GalleryTest.shot("manual-placement");
       tap("I checked placement by hand");
       onView(withText("Record check")).perform(click());
       onView(withText("Confirm")).inRoot(isDialog()).perform(click());
@@ -67,6 +80,7 @@ public class JourneyTest {
         .check(matches(isDisplayed()));
       tap("Back");
       tap("Interactive lab");
+      GalleryTest.shot("lab-gates");
       tap("Reset inputs");
       tap("Record simulation");
       onView(withText(containsString("AND 0")))
@@ -74,6 +88,9 @@ public class JourneyTest {
         .check(matches(isDisplayed()));
       tap("Back");
       tap("Smart Swap");
+      GalleryTest.shot("compare");
+      tap("ESP32");
+      GalleryTest.shot("compare-selection");
       tap("Switch to ESP32");
       onView(withText("Cancel")).inRoot(isDialog()).perform(click());
       tap("Switch to ESP32");
@@ -82,9 +99,12 @@ public class JourneyTest {
       onView(withText("Parts · ₹724")).check(matches(isDisplayed()));
       tap("Continue build");
       onView(withText("Placement guide")).check(doesNotExist());
+      GalleryTest.shot("step");
       tap("Mark step complete");
+      GalleryTest.shot("progress");
       tap("Undo last step");
       tap("Code Studio");
+      GalleryTest.shot("editor");
       tap("Save snippet");
       tap("Back");
       tap("Troubleshoot");
@@ -104,21 +124,23 @@ public class JourneyTest {
         .perform(scrollTo())
         .check(matches(isDisplayed()));
       onView(withText("Lens")).perform(click());
-      onView(withText(containsString("unavailable"))).check(
-        matches(isDisplayed())
-      );
+      onView(withText("Start analysis")).check(matches(isDisplayed()));
+      androidx.test.espresso.Espresso.pressBack();
       onView(withText("Projects")).perform(click());
+      GalleryTest.shot("projects-uno");
       tap("I have an idea");
-      onView(withId(1)).perform(
+      onView(withId(MainActivity.FIRST_FIELD)).perform(
         scrollTo(),
         replaceText("Fixture manual idea"),
         androidx.test.espresso.action.ViewActions.closeSoftKeyboard()
       );
+      GalleryTest.shot("idea-review");
       tap("Create plan");
+      onView(withText("Confirm")).inRoot(isDialog()).perform(click());
       onView(withText("Manual plan")).check(matches(isDisplayed()));
       tap("Project tools");
       tap("Revise plan");
-      onView(withId(1)).perform(
+      onView(withId(MainActivity.FIRST_FIELD)).perform(
         scrollTo(),
         replaceText("A narrower goal"),
         androidx.test.espresso.action.ViewActions.closeSoftKeyboard()

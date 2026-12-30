@@ -1,129 +1,214 @@
 package studio.kitsue;
 
 import android.content.Intent;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
-import android.util.Rational;
-import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.camera.core.CameraSelector;
+import androidx.camera.core.CameraState;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
 import androidx.camera.core.UseCaseGroup;
-import androidx.camera.core.ViewPort;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.LiveData;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** A user-framed experimental category classifier. It cannot identify variants or count parts. */
+/** CameraX occupies the entire window. Only the marked, centred crop reaches the offline model. */
 public final class LensActivity extends InspectionActivity {
 
   private final ExecutorService worker = Executors.newSingleThreadExecutor();
   private volatile int epoch;
   private LensModel model;
   private PreviewView preview;
-  private TextView caption;
-  private Button start, stop, review;
+  private OpticsAim aim;
+  private Button start, stop, review, retake;
+  private ProcessCameraProvider provider;
+  private Preview stream;
+  private LiveData<CameraState> cameraState;
+  private ImageAnalysis analysis;
+  private boolean running;
   private String candidate;
+  private int family;
   private long freshUntil;
   private final Runnable expire = () -> {
-    if (candidate != null && SystemClock.elapsedRealtime() >= freshUntil) {
+    if (running && SystemClock.elapsedRealtime() >= freshUntil) {
       candidate = null;
+      aim.show(true, false, -1);
       review.setVisibility(View.GONE);
-      status.setText(R.string.camera_state_3);
-      caption.setText(R.string.uncertain);
+      state("View interrupted");
+      message("Hold one part steady or restart analysis.");
     }
   };
-  private ProcessCameraProvider provider;
-  private ImageAnalysis analysis;
 
   @Override
   protected void onCreate(Bundle saved) {
     super.onCreate(saved);
-    heading("Lens lab");
-    line(
-      "Experimental · Centre one loose part in the square. Multiple objects, clutter and unknown parts can give false matches. No frames are saved."
-    );
-    status = line(
-      "Camera off. Your kit changes only after you confirm an exact model and quantity."
-    );
-    status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-    FrameLayout box = add(new FrameLayout(this), dp(248));
     preview = new PreviewView(this);
     preview.setImplementationMode(PreviewView.ImplementationMode.COMPATIBLE);
     preview.setScaleType(PreviewView.ScaleType.FILL_CENTER);
-    box.addView(
-      preview,
-      new FrameLayout.LayoutParams(dp(248), dp(248), Gravity.CENTER)
-    );
-    GradientDrawable guide = new GradientDrawable();
-    guide.setStroke(dp(3), getColor(R.color.action));
-    preview.setForeground(guide);
-    caption = new TextView(this);
-    caption.setTextColor(getColor(R.color.white));
-    caption.setBackgroundColor(getColor(R.color.ink));
-    caption.setPadding(dp(8), dp(5), dp(8), dp(5));
-    caption.setGravity(Gravity.CENTER);
-    caption.setText(R.string.camera_state_2);
-    box.addView(
-      caption,
-      new FrameLayout.LayoutParams(
-        dp(242),
-        -2,
-        Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
+    preview.setVisibility(View.GONE);
+    stage.addView(preview, FILL, FILL);
+    aim = new OpticsAim(this);
+    stage.addView(aim, FILL, FILL);
+    Button placement = new Button(this);
+    style(placement, "Placement guide", false, () -> {
+      if (running) stopCamera("Start again when you’re ready.");
+      startActivity(new Intent(this, PlacementActivity.class));
+    });
+    placement.setBackground(
+      new android.graphics.drawable.RippleDrawable(
+        android.content.res.ColorStateList.valueOf(0x38ffffff),
+        glass(25),
+        null
       )
     );
+    placement.setMaxWidth(dp(wide ? 175 : 138));
+    bar.addView(
+      placement,
+      new android.widget.LinearLayout.LayoutParams(AUTO, AUTO)
+    );
+    state("Identify a part");
+    message(
+      "Camera access lets Lens suggest a family for one loose part. Experimental results stay on device. No frames saved."
+    );
     start = action("Start analysis", true, this::camera);
-    stop = action("Stop analysis", false, () -> stopCamera("Preview stopped."));
     review = action("Review category", true, this::review);
     review.setVisibility(View.GONE);
+    retake = action("Retake", false, this::camera);
+    retake.setVisibility(View.GONE);
+    stop = action("Stop analysis", false, () ->
+      stopCamera("Start again when you’re ready.")
+    );
     stop.setVisibility(View.GONE);
-    action("Back to Lens", false, this::finish);
-    TextView credit = line(
+    action("Choose manually", false, () -> {
+      setResult(RESULT_OK, new Intent().putExtra("manual", true));
+      finish();
+    });
+    (
+      (android.widget.LinearLayout.LayoutParams) placement.getLayoutParams()
+    ).setMarginEnd(dp(8));
+    icon(R.drawable.ic_idea, "About Lens", this::about);
+  }
+
+  private void about() {
+    TextView text = label(15, MUTED, false);
+    text.setPadding(dp(24), dp(16), dp(24), dp(16));
+    text.setLinkTextColor(LIGHT);
+    text.setBackgroundColor(0xff14273b);
+    text.setText(
       Html.fromHtml(
-        "Model trained with crops from <a href=\"https://doi.org/10.17632/6scy6h8sjz.2\">ElectroCom61 v2</a>, Faiyaz et al. · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>",
+        "Keep one loose item in the centre. Clutter, low light and unfamiliar objects can cause false matches. " +
+          "Check the markings, exact model and quantity yourself. Lens cannot test condition or wiring." +
+          "<br><br>RGB model trained on crops from " +
+          "<a href=\"https://doi.org/10.17632/6scy6h8sjz.2\">ElectroCom61 v2</a>, Faiyaz et al. · " +
+          "<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
         Html.FROM_HTML_MODE_LEGACY
       )
     );
-    credit.setMovementMethod(LinkMovementMethod.getInstance());
+    text.setMovementMethod(LinkMovementMethod.getInstance());
+    var scroll = new android.widget.ScrollView(this);
+    scroll.addView(text);
+    new android.app.AlertDialog.Builder(
+      this,
+      android.R.style.Theme_Material_Dialog_Alert
+    )
+      .setTitle("Experimental Lens")
+      .setView(scroll)
+      .setPositiveButton("Close", null)
+      .show();
+  }
+
+  void showResult(
+    String stable,
+    int best,
+    boolean lit,
+    boolean other,
+    long time
+  ) {
+    boolean changed = candidate == null && stable != null;
+    candidate = stable;
+    family = best;
+    freshUntil = time + 700;
+    status.removeCallbacks(expire);
+    status.postDelayed(
+      expire,
+      Math.max(1, freshUntil - SystemClock.elapsedRealtime() + 1)
+    );
+    aim.show(true, stable != null, -1);
+    review.setVisibility(stable != null ? View.VISIBLE : View.GONE);
+    if (stable != null) {
+      state("Possible " + stable.toLowerCase(java.util.Locale.ROOT));
+      message("Family suggestion only. Check the markings yourself.");
+      if (changed) reveal();
+    } else if (!lit) {
+      state("Poor visibility");
+      message("Improve the light and contrast.");
+    } else if (other) {
+      state("Unknown part");
+      message("Try one part against a plain background.");
+    } else {
+      state("Uncertain");
+      message("Centre one part inside the corners. Hold steady.");
+    }
   }
 
   private void review() {
-    if (candidate == null || SystemClock.elapsedRealtime() > freshUntil) {
-      status.setText(R.string.camera_state_3);
-      review.setVisibility(View.GONE);
+    if (candidate == null || SystemClock.elapsedRealtime() >= freshUntil) {
+      expire.run();
       return;
     }
     String label = candidate;
-    stopCamera("Preview stopped.");
-    new android.app.AlertDialog.Builder(this)
-      .setTitle("Review “" + label + "”")
-      .setMessage(
-        "Is this the correct category for the single part you showed? Check the markings next. Nothing has been added."
-      )
-      .setNegativeButton("Discard", null)
-      .setPositiveButton("Choose exact model", (d, which) -> {
-        setResult(RESULT_OK, new Intent().putExtra("category", label));
-        finish();
-      })
-      .show();
+    stopCamera(
+      "Confirm the exact model and count in My Kit. Nothing has been added."
+    );
+    aim.show(false, false, family);
+    state("Possible " + label.toLowerCase(java.util.Locale.ROOT));
+    style(start, "Choose exact model", true, () -> {
+      setResult(RESULT_OK, new Intent().putExtra("category", label));
+      finish();
+    });
+    retake.setVisibility(View.VISIBLE);
+    reveal();
+  }
+
+  @Override
+  void onPermissionRestored() {
+    start.setVisibility(View.VISIBLE);
+  }
+
+  @Override
+  void onDenied(boolean blocked) {
+    state("Camera off");
+    message(
+      blocked
+        ? "Allow camera access in app settings or choose a part manually."
+        : "Camera permission denied. Retry or choose a part manually."
+    );
+    style(start, "Start analysis", true, this::camera);
+    start.setVisibility(blocked ? View.GONE : View.VISIBLE);
+    retake.setVisibility(View.GONE);
   }
 
   @Override
   void onCameraGranted() {
+    if (running || isFinishing() || isDestroyed()) return;
+    running = true;
     final int token = ++epoch;
+    preview.setVisibility(View.VISIBLE);
+    aim.show(true, false, -1);
+    state("Getting ready");
+    retake.setVisibility(View.GONE);
     start.setVisibility(View.GONE);
     stop.setVisibility(View.VISIBLE);
     status.setText(R.string.camera_state_4);
@@ -140,7 +225,9 @@ public final class LensActivity extends InspectionActivity {
           );
         }
         runOnUiThread(() -> {
-          if (epoch == token) bind(token, since);
+          if (epoch == token) preview.post(() -> {
+            if (epoch == token) bind(token, since);
+          });
         });
       } catch (Exception e) {
         fail(token, "Local model unavailable or damaged. Use manual entry.");
@@ -161,7 +248,10 @@ public final class LensActivity extends InspectionActivity {
       if (token != epoch) return;
       try {
         provider = future.get();
-        provider.unbindAll();
+        if (preview.getDisplay() == null || preview.getViewPort() == null) {
+          fail(token, "Camera view changed. Start again.");
+          return;
+        }
         int rotation = preview.getDisplay().getRotation();
         Preview live = new Preview.Builder()
           .setTargetRotation(rotation)
@@ -173,59 +263,65 @@ public final class LensActivity extends InspectionActivity {
           .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
           .build();
         analysis.setAnalyzer(worker, new Pipeline(token, since));
-        ViewPort square = new ViewPort.Builder(new Rational(1, 1), rotation)
-          .setScaleType(ViewPort.FILL_CENTER)
-          .build();
+        stream = live;
         var group = new UseCaseGroup.Builder()
           .addUseCase(live)
           .addUseCase(analysis)
-          .setViewPort(square)
+          .setViewPort(preview.getViewPort())
           .build();
         var camera = provider.bindToLifecycle(
           this,
           CameraSelector.DEFAULT_BACK_CAMERA,
           group
         );
-        camera
-          .getCameraInfo()
-          .getCameraState()
-          .observe(this, state -> {
-            if (state.getError() != null) fail(
-              token,
-              "Camera unavailable. Close other camera apps and retry."
-            );
-          });
+        cameraState = camera.getCameraInfo().getCameraState();
+        cameraState.observe(this, state -> {
+          if (state.getError() != null) fail(
+            token,
+            "Camera unavailable. Close other camera apps and retry."
+          );
+        });
       } catch (Exception failure) {
         fail(token, "Rear camera unavailable. Use manual entry.");
       }
     }, ContextCompat.getMainExecutor(this));
   }
 
-  private void stopCamera(String message) {
+  private void stopCamera(String reason) {
     epoch++;
+    running = false;
     status.removeCallbacks(expire);
+    if (cameraState != null) cameraState.removeObservers(this);
+    cameraState = null;
     if (analysis != null) analysis.clearAnalyzer();
+    if (provider != null && stream != null && analysis != null) provider.unbind(
+      stream,
+      analysis
+    );
+    stream = null;
     analysis = null;
-    if (provider != null) provider.unbindAll();
     provider = null;
     candidate = null;
-    status.setText(message);
-    caption.setText(R.string.camera_state_2);
+    preview.setVisibility(View.GONE);
+    aim.show(false, false, -1);
+    state("Camera off");
+    message(reason);
+    style(start, "Start analysis", true, this::camera);
     start.setVisibility(View.VISIBLE);
     stop.setVisibility(View.GONE);
     review.setVisibility(View.GONE);
   }
 
   @Override
-  protected void onStop() {
-    if (stop.getVisibility() == View.VISIBLE) stopCamera(
-      "Preview stopped. Start analysis to resume."
-    );
-    super.onStop();
+  protected void onPause() {
+    if (running) stopCamera("Preview paused. Start analysis to resume.");
+    super.onPause();
   }
 
   @Override
   protected void onDestroy() {
+    status.removeCallbacks(expire);
+    epoch++;
     worker.shutdown();
     super.onDestroy();
   }
@@ -259,15 +355,16 @@ public final class LensActivity extends InspectionActivity {
         }
         long began = System.nanoTime();
         var crop = image.getCropRect();
+        int side = OpticsAim.sampleSide(crop.width(), crop.height());
         ImageProxy.PlaneProxy y = image.getPlanes()[0];
         boolean lit = LensModel.sample(
           y.getBuffer(),
           y.getRowStride(),
           y.getPixelStride(),
-          crop.left,
-          crop.top,
-          crop.width(),
-          crop.height(),
+          crop.centerX() - side / 2,
+          crop.centerY() - side / 2,
+          side,
+          side,
           image.getImageInfo().getRotationDegrees(),
           model.pixels
         );
@@ -306,30 +403,12 @@ public final class LensActivity extends InspectionActivity {
           score,
           model.threshold
         );
-        String state = !lit
-          ? "Poor visibility"
-          : stable == null
-            ? getString(R.string.uncertain)
-            : stable + " · score " + (int) (score * 100) + "%";
+        boolean other = lit && "Other".equalsIgnoreCase(model.labels[best]);
         runOnUiThread(() -> {
           if (
-            token != epoch || SystemClock.elapsedRealtime() > time + 700
+            token != epoch || SystemClock.elapsedRealtime() >= time + 700
           ) return;
-          candidate = stable;
-          freshUntil = time + 700;
-          status.removeCallbacks(expire);
-          if (stable != null) status.postDelayed(
-            expire,
-            Math.max(1, freshUntil - SystemClock.elapsedRealtime() + 1)
-          );
-          review.setVisibility(stable != null ? View.VISIBLE : View.GONE);
-          if (!state.contentEquals(caption.getText())) caption.setText(state);
-          String hint = !lit
-            ? "Improve light and contrast."
-            : stable == null
-              ? "No stable match. Try one item on a plain background."
-              : "Model scores can be wrong. Check the category and part markings.";
-          if (!hint.contentEquals(status.getText())) status.setText(hint);
+          showResult(stable, best, lit, other, time);
         });
       } catch (RuntimeException malformed) {
         fail(token, "Could not analyse this camera format. Use manual entry.");

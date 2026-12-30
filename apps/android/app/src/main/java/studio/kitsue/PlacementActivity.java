@@ -8,10 +8,10 @@ import android.os.SystemClock;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.google.ar.core.ArCoreApk;
 import com.google.ar.core.AugmentedImageDatabase;
@@ -30,79 +30,158 @@ public final class PlacementActivity extends InspectionActivity {
     if (frames > 0 && currentFrames() == 0) {
       frames = 0;
       this.save.setVisibility(View.GONE);
-      status.setText(
-        R.string.tracking_paused
-      );
+      state("Tracking paused");
+      status.setText(R.string.tracking_paused);
     }
   };
   private Session session;
   private GLSurfaceView surface;
-  private FrameLayout stage;
-  private Button start, stop, save, install;
+  private Button start, stop, save, install, confirm, previous, next;
+  private TextView stageNumber, instruction, notice;
+  private LinearLayout pager;
+  private OpticsPrint target;
+  private int step;
 
   @Override
   protected void onCreate(Bundle saved) {
     super.onCreate(saved);
-    heading("Placement guide");
-    line("1  Use an unpowered Uno. Remove all cables and batteries.");
-    line(
-      "2  Lay the 120 mm tray print flat. Put the board to its right with USB facing the print."
+    target = new OpticsPrint(this);
+    stage.addView(target, FILL, FILL);
+    state("Uno R3 placement");
+    message("AR tracks the print only. Check the board by hand.");
+    instruction = add(label(16, INK, false), 12);
+    instruction.setAccessibilityLiveRegion(
+      View.ACCESSIBILITY_LIVE_REGION_POLITE
     );
-    line(
-      "3  Check alignment and clearance by hand. Leave the board disconnected."
+    pager = add(new LinearLayout(this), 8);
+    pager.setGravity(Gravity.CENTER);
+    previous = new Button(this);
+    style(previous, "Previous", false, () -> move(step - 1));
+    next = new Button(this);
+    style(next, "Next", false, () -> move(step + 1));
+    stageNumber = label(14, MUTED, false);
+    stageNumber.setTypeface(getResources().getFont(R.font.plex_mono));
+    stageNumber.setPadding(dp(10), 0, dp(10), 0);
+    pager.addView(previous, new LinearLayout.LayoutParams(0, AUTO, 1));
+    pager.addView(stageNumber);
+    pager.addView(next, new LinearLayout.LayoutParams(0, AUTO, 1));
+    move(saved == null ? 0 : saved.getInt("guideStep", 0));
+
+    save = action(
+      attached() ? "Record visible marker" : "Review visible marker",
+      true,
+      () -> {
+        int count = currentFrames();
+        if (count >= 5) {
+          if (attached()) returnObservation(
+            VisualRule.observation("marker", count, false)
+          );
+          else release(
+            "Print observed. To record a check, open the guide from an Uno build."
+          );
+        } else status.setText(R.string.camera_state_6);
+      }
     );
-    stage = add(new FrameLayout(this), dp(250));
-    var target = new ImageView(this);
-    target.setImageResource(R.drawable.tray);
-    target.setScaleType(ImageView.ScaleType.FIT_CENTER);
-    target.setContentDescription(
-      "Tray reference image. Print from the AR validation guide."
-    );
-    stage.addView(target);
-    status = line(
-      "Manual guide. Optional AR checks the printed marker only. No wiring or safety checks."
-    );
-    save = action("Record visible marker", true, () -> {
-      int count = currentFrames();
-      if (count >= 5) returnObservation(
-        VisualRule.observation("marker", count, false)
-      );
-      else status.setText(R.string.camera_state_6);
-    });
     save.setVisibility(View.GONE);
     stop = action("Stop AR", false, () ->
-      release("AR stopped. Manual guide available.")
+      release("AR stopped. Continue by hand.")
     );
     stop.setVisibility(View.GONE);
-    action("I checked placement by hand", false, () -> {
-      new android.app.AlertDialog.Builder(this)
-        .setTitle("Record a manual check?")
-        .setMessage(
-          "Confirm that you inspected placement yourself. This will not mark the build complete."
-        )
-        .setPositiveButton("Record check", (d, which) ->
-          returnObservation(
-            VisualRule.observation("placement", currentFrames(), true)
-          )
-        )
-        .setNegativeButton("Cancel", null)
-        .show();
-    });
-    TextView notice = line(
-      Html.fromHtml(
-        "Optional AR uses Google Play Services for AR (ARCore), provided by Google under its " +
-          "<a href=\"https://policies.google.com/terms\">Terms</a> and " +
-          "<a href=\"https://policies.google.com/privacy\">Privacy Policy</a>. " +
-          "<a href=\"https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data\">How Google handles data</a>." +
-          " Service checks may use a network connection. Kitsue stores no camera frames.",
-        Html.FROM_HTML_MODE_LEGACY
-      )
-    );
-    notice.setMovementMethod(LinkMovementMethod.getInstance());
     start = action("Check AR availability", true, this::check);
     install = action("Request AR service setup", false, this::requestService);
     install.setVisibility(View.GONE);
-    action("Back to Lens", false, this::finish);
+    confirm = action("I checked placement by hand", false, () -> {
+      new android.app.AlertDialog.Builder(
+        this,
+        android.R.style.Theme_Material_Dialog_Alert
+      )
+        .setTitle(attached() ? "Record a manual check?" : "Finish practice?")
+        .setMessage(
+          attached()
+            ? "Confirm you inspected placement yourself. This won’t mark a build complete."
+            : "To save a check, open Placement guide from an Uno build. Practice leaves your journal unchanged."
+        )
+        .setPositiveButton(attached() ? "Record check" : "Done", (d, which) -> {
+          if (attached()) returnObservation(
+            VisualRule.observation("placement", 0, true)
+          );
+          else finish();
+        })
+        .setNegativeButton("Cancel", null)
+        .show();
+    });
+    notice = add(label(13, MUTED, false), 10);
+    notice.setText(
+      Html.fromHtml(
+        "Optional AR uses Google Play Services for AR (ARCore) and may connect to the network. " +
+          "Kitsue saves no camera frames. <a href=\"https://policies.google.com/terms\">Terms</a> · " +
+          "<a href=\"https://policies.google.com/privacy\">Privacy</a> · " +
+          "<a href=\"https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data\">How Google uses data</a>",
+        Html.FROM_HTML_MODE_LEGACY
+      )
+    );
+    notice.setLinkTextColor(0xffffaabd);
+    notice.setMovementMethod(LinkMovementMethod.getInstance());
+  }
+
+  private boolean attached() {
+    String project = getIntent().getStringExtra("project");
+    return (
+      project != null &&
+      !project.isEmpty() &&
+      getIntent().getIntExtra("revision", 0) > 0
+    );
+  }
+
+  private void move(int cursor) {
+    step = Math.min(2, Math.max(0, cursor));
+    previous.setEnabled(step > 0);
+    previous.setAlpha(step > 0 ? 1 : .56f);
+    next.setEnabled(step < 2);
+    next.setAlpha(step < 2 ? 1 : .56f);
+    stageNumber.setText(getString(R.string.optics_step, step + 1));
+    instruction.setText(
+      switch (step) {
+        case 0 -> R.string.optics_prepare;
+        case 1 -> R.string.optics_position;
+        default -> R.string.optics_check;
+      }
+    );
+    if (!Pulse.still(this) && instruction.isLaidOut()) {
+      instruction.animate().cancel();
+      instruction.setAlpha(.6f);
+      instruction.animate().alpha(1).setDuration(180).start();
+    }
+  }
+
+  @Override
+  protected void onSaveInstanceState(Bundle out) {
+    out.putInt("guideStep", step);
+    super.onSaveInstanceState(out);
+  }
+
+  private void setManual(boolean visible) {
+    int visibility = visible ? View.VISIBLE : View.GONE;
+    pager.setVisibility(visibility);
+    notice.setVisibility(visibility);
+    confirm.setVisibility(visibility);
+    instruction.setVisibility(visibility);
+    sheet.scrollTo(0, 0);
+  }
+
+  @Override
+  void onDenied(boolean blocked) {
+    release(
+      blocked
+        ? "Allow camera access in app settings or follow the steps by hand."
+        : "Camera permission denied. Retry or follow the steps by hand."
+    );
+    if (blocked) start.setVisibility(View.GONE);
+  }
+
+  @Override
+  void onPermissionRestored() {
+    start.setVisibility(View.VISIBLE);
   }
 
   private int currentFrames() {
@@ -113,6 +192,7 @@ public final class PlacementActivity extends InspectionActivity {
     int token = ++epoch;
     install.setVisibility(View.GONE);
     start.setVisibility(View.GONE);
+    state("Checking availability");
     status.setText(R.string.camera_state_7);
     status.postDelayed(() -> {
       if (token == epoch) release(
@@ -126,6 +206,7 @@ public final class PlacementActivity extends InspectionActivity {
           epoch++;
           switch (available) {
             case SUPPORTED_INSTALLED -> {
+              state("Camera required");
               status.setText(R.string.camera_state_8);
               start.setVisibility(View.VISIBLE);
               camera();
@@ -164,6 +245,9 @@ public final class PlacementActivity extends InspectionActivity {
 
   @Override
   void onCameraGranted() {
+    if (isFinishing() || isDestroyed() || session != null) return;
+    setManual(false);
+    state("Starting AR");
     int token = ++epoch;
     long since = SystemClock.elapsedRealtime();
     start.setVisibility(View.GONE);
@@ -227,14 +311,29 @@ public final class PlacementActivity extends InspectionActivity {
               }
               runOnUiThread(() -> {
                 if (epoch != token) return;
+                if (time < observedAt) return;
                 observedAt = time;
                 frames = count;
                 status.removeCallbacks(expire);
-                if (count > 0) status.postDelayed(expire, 405);
-                if (!hint.contentEquals(status.getText())) status.setText(hint);
-                save.setVisibility(
-                  currentFrames() >= 5 ? View.VISIBLE : View.GONE
+                int fresh = currentFrames();
+                if (fresh > 0) status.postDelayed(
+                  expire,
+                  Math.max(1, 401 - (SystemClock.elapsedRealtime() - time))
                 );
+                boolean tracked = fresh >= 5;
+                PlacementActivity.this.state(
+                  tracked
+                    ? "Print tracked"
+                    : fresh > 0
+                      ? "Hold steady"
+                      : "Find the reference"
+                );
+                if (count > 0 && fresh == 0) status.setText(
+                  R.string.tracking_paused
+                );
+                else message(hint);
+                if (tracked && save.getVisibility() != View.VISIBLE) reveal();
+                save.setVisibility(tracked ? View.VISIBLE : View.GONE);
               });
             }
 
@@ -249,12 +348,11 @@ public final class PlacementActivity extends InspectionActivity {
           }
         )
       );
-      stage.getChildAt(0).setVisibility(View.GONE);
-      stage.addView(surface);
+      target.setVisibility(View.GONE);
+      stage.addView(surface, FILL, FILL);
       surface.onResume();
-      stage.requestRectangleOnScreen(
-        new android.graphics.Rect(0, 0, stage.getWidth(), stage.getHeight())
-      );
+      state("Find the reference");
+      message("Show the entire tray print. Keep the Uno disconnected.");
     } catch (Exception | LinkageError failure) {
       release("AR camera unavailable. Continue with the manual guide.");
     }
@@ -268,6 +366,7 @@ public final class PlacementActivity extends InspectionActivity {
   private void release(String reason) {
     epoch++;
     frames = 0;
+    observedAt = 0;
     status.removeCallbacks(expire);
     if (surface != null) {
       surface.onPause();
@@ -283,8 +382,10 @@ public final class PlacementActivity extends InspectionActivity {
       close(session);
       session = null;
     }
-    stage.getChildAt(0).setVisibility(View.VISIBLE);
-    status.setText(reason);
+    target.setVisibility(View.VISIBLE);
+    setManual(true);
+    state("Manual guide");
+    message(reason);
     start.setVisibility(View.VISIBLE);
     install.setVisibility(View.GONE);
     stop.setVisibility(View.GONE);
