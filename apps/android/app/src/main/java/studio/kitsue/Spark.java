@@ -402,8 +402,7 @@ final class Spark {
     title.setPadding(0, 0, 0, 0);
     title.setGravity(Gravity.CENTER_VERTICAL);
     title.setTextSize(18);
-    title.setTypeface(a.styled(1));
-    title.setFontVariationSettings("'wght' 700");
+    a.setWeight(title, 700);
     content.addView(title, -1, -2);
     content.addView(type(a.studio.details(m), 14, SUB));
     line.setOnClickListener(v -> open.run());
@@ -575,8 +574,7 @@ final class Spark {
     line.setBackground(surface(a, 20, 0xffeaf8f2, 0xffd7eee9));
     line.addView(new Pip(a, mood), d(68), d(68));
     TextView t = type(s, 16, DARK);
-    t.setTypeface(a.styled(2));
-    t.setFontVariationSettings("'wght' 640");
+    a.setWeight(t, 640);
     t.setPadding(0, d(9), d(12), d(9));
     line.addView(t, weight());
     a.add(line, 13);

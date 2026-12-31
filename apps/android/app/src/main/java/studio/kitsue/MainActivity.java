@@ -385,18 +385,14 @@ public final class MainActivity extends ComponentActivity {
     page.addView(v, lp);
   }
 
-  private final Typeface[] styles = new Typeface[3];
+  // Android keeps variation axes on the TextView. Cache the family, then set
+  // the weight on each control so new Views retain their intended hierarchy.
+  private Typeface geist;
 
-  Typeface styled(int index) {
-    if (styles[index] == null) {
-      TextView t = new TextView(this);
-      t.setTypeface(getResources().getFont(R.font.geist));
-      t.setFontVariationSettings(
-        "'wght' " + (index == 1 ? 735 : index == 2 ? 645 : 465)
-      );
-      styles[index] = t.getTypeface();
-    }
-    return styles[index];
+  void setWeight(TextView view, int weight) {
+    if (geist == null) geist = getResources().getFont(R.font.geist);
+    view.setTypeface(geist);
+    view.setFontVariationSettings("'wght' " + weight);
   }
 
   TextView text(String s, int size, int color) {
@@ -415,8 +411,7 @@ public final class MainActivity extends ComponentActivity {
         : color
     );
     t.setLineSpacing(0, 1.12f);
-    t.setTypeface(styled(size >= 18 ? 1 : 0));
-    t.setFontVariationSettings(size >= 18 ? "'wght' 705" : "'wght' 470");
+    setWeight(t, size >= 18 ? 705 : 470);
     if (size >= 24) {
       t.setLetterSpacing(-.036f);
       t.setLineSpacing(0, 1f);
@@ -529,8 +524,7 @@ public final class MainActivity extends ComponentActivity {
     b.setText(s);
     b.setAllCaps(false);
     b.setTextSize(15);
-    b.setTypeface(styled(2));
-    b.setFontVariationSettings("'wght' 655");
+    setWeight(b, 655);
     b.setStateListAnimator(null);
     int color = light ? Spark.INK : solid ? Pulse.DARK : INK;
     b.setTextColor(color);
@@ -784,8 +778,7 @@ public final class MainActivity extends ComponentActivity {
         boolean active = i == group;
         Button b = (Button) nav.getChildAt(i);
         b.setSelected(active);
-        b.setTypeface(styled(active ? 2 : 0));
-        b.setFontVariationSettings(active ? "'wght' 700" : "'wght' 510");
+        setWeight(b, active ? 700 : 510);
         b.setFocusable(true);
         Drawable icon = getDrawable(ICONS[i]).mutate();
         int tint = active ? Spark.DARK : Spark.SUB;
@@ -843,7 +836,16 @@ public final class MainActivity extends ComponentActivity {
       }
       default -> studio.missing();
     }
-    if (restore == null && !firstFrame) Pulse.enter(page, 10, 240);
+    // Fading a whole scroll document requires a potentially very tall offscreen layer.
+    if (restore == null && !firstFrame && animate()) {
+      page.setTranslationY(dp(9));
+      page
+        .animate()
+        .translationY(0)
+        .setDuration(205)
+        .setInterpolator(new android.view.animation.DecelerateInterpolator())
+        .start();
+    }
     int position =
       restore == null
         ? positions.getOrDefault(route, 0)

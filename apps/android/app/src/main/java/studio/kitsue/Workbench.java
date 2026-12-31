@@ -109,7 +109,8 @@ final class Workbench extends View {
           case "Journal", "You", "Preferences" -> 0xff633043;
           default -> 0xff274358;
         };
-    illuminate(color, motion, dock);
+    // On paper the dock and entering content carry the transition.
+    illuminate(color, motion && !bright, dock);
   }
 
   void illuminate(int color, boolean motion, OrbitDock dock) {

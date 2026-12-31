@@ -35,6 +35,7 @@ public class PilotTest {
       });
       shot("welcome");
       tap("Skip for now");
+      onView(withText("What will you build?")).check(matches(isDisplayed()));
       shot("first-use");
       sc.onActivity(a -> {
         a.create(

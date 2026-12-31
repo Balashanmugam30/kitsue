@@ -138,15 +138,16 @@ final class Pip extends View {
     boolean peer =
       mood == Mood.CURIOUS || mood == Mood.THINKING || mood == Mood.FOCUSED;
     boolean nod = mood == Mood.ACKNOWLEDGMENT || mood == Mood.ENCOURAGEMENT;
-    boolean active = ms < 1560 || mood == Mood.BREATHING;
+    float duration = wave || yay || nod || mood == Mood.BREATHING ? 1560 : 620;
+    boolean active = ms < duration;
     float f = Math.min(1, ms / 360f);
     f = f * f * (3 - 2 * f);
-    float decay = quiet ? 0 : Math.max(0, 1 - ms / 1550);
+    float decay = quiet ? 0 : Math.max(0, 1 - ms / duration);
     float gesture = decay * (float) Math.sin((ms - 115) * .017);
     float inhale = quiet
       ? 0
       : (float) Math.sin(ms * .0036) *
-        Math.min(1, Math.max(0, (2350 - ms) / 980));
+        Math.min(1, Math.max(0, (duration - ms) / (duration * .45f)));
     raised = mix(baseArm, wave ? 1 : 0, f);
     tilt = mix(
       baseTilt,
