@@ -83,11 +83,18 @@ public final class Notebook extends AndroidViewModel {
   }
 
   void save(String event) {
+    save(event, null);
+  }
+
+  void save(String event, Runnable afterCommit) {
     String copy = state.toString();
     log(event);
     io.execute(() -> {
       boolean success = snapshots.save(copy);
       unsaved.postValue(!success);
+      if (success && afterCommit != null) new android.os.Handler(
+        android.os.Looper.getMainLooper()
+      ).post(afterCommit);
       if (!success) {
         log("write_error");
       }

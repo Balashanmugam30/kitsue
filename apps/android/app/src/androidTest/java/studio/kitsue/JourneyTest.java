@@ -38,11 +38,7 @@ public class JourneyTest {
         }
       }
       GalleryTest.shot("onboarding");
-      tap("Next");
-      GalleryTest.shot("welcome-2");
-      tap("Next");
-      GalleryTest.shot("welcome-3");
-      tap("Set up my workshop");
+      tap("Get started");
       tap("I have a working computer with USB-A");
       GalleryTest.shot("profile");
       tap("Save preferences");
@@ -63,6 +59,9 @@ public class JourneyTest {
       GalleryTest.shot("preview");
       tap("Create workspace");
       GalleryTest.shot("workspace-uno");
+      onView(withText("Today")).perform(click());
+      GalleryTest.shot("spark-today");
+      tap("Open workspace");
       tap("Parts · ₹210");
       onView(withText(containsString("Avoided ₹650"))).check(
         matches(isDisplayed())
@@ -123,10 +122,11 @@ public class JourneyTest {
       onView(withText(containsString("Fixture note only")))
         .perform(scrollTo())
         .check(matches(isDisplayed()));
-      onView(withText("Lens")).perform(click());
+      onView(withText("Today")).perform(click());
+      onView(withText("Lens")).perform(scrollTo(), click());
       onView(withText("Start analysis")).check(matches(isDisplayed()));
       androidx.test.espresso.Espresso.pressBack();
-      onView(withText("Projects")).perform(click());
+      onView(withText("Workshop")).perform(click());
       GalleryTest.shot("projects-uno");
       tap("I have an idea");
       onView(withId(MainActivity.FIRST_FIELD)).perform(

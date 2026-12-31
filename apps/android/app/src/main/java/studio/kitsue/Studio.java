@@ -35,7 +35,7 @@ final class Studio {
     Drawable end = a
       .getDrawable(open ? R.drawable.ic_close : R.drawable.ic_add)
       .mutate();
-    end.setTint(MUTED);
+    end.setTint(a.light ? Spark.LAGOON : MUTED);
     b.setCompoundDrawablesRelativeWithIntrinsicBounds(
       b.getCompoundDrawablesRelative()[0],
       null,
@@ -128,137 +128,6 @@ final class Studio {
     }
   }
 
-  void mast(boolean kit) {
-    LinearLayout row = a.row();
-    ImageView mark = new ImageView(a);
-    mark.setImageResource(R.drawable.pulse_wordmark);
-    mark.setContentDescription("Kitsue");
-    row.addView(mark, d(136), d(38));
-    row.addView(new Space(a), new LinearLayout.LayoutParams(0, 1, 1));
-    if (kit) {
-      Button inventory = a.button("My Kit", R.drawable.ic_kit, false, () ->
-        a.go("Kit")
-      );
-      inventory.setMinHeight(d(48));
-      inventory.setTextSize(14);
-      inventory.setCompoundDrawablePadding(d(7));
-      row.addView(inventory, new LinearLayout.LayoutParams(-2, -2));
-    }
-    a.add(row, 2);
-  }
-
-  void welcome() {
-    mast(false);
-    String[] heads = {
-      "Find your first build",
-      "Start with your kit",
-      "Follow each signal",
-    };
-    String[] visual = { "uno", "tray", "bridge" };
-    String[] notes = {
-      "Explore projects by time, skill and budget.",
-      "Confirm the equipment you have to see what’s left to buy.",
-      "Trace the plan, try an ideal model and log what happens on your bench.",
-    };
-    int[] at = { 0 };
-    LinearLayout stage = a.column();
-    a.add(stage, 6);
-    Runnable refresh = () -> {
-      LinearLayout parent = a.page;
-      a.page = stage;
-      stage.removeAllViews();
-      int i = at[0];
-      a.art(visual[i], 202);
-      label("YOUR WORKSHOP    0" + (i + 1) + " / 03");
-      a.title(heads[i]);
-      a.body(notes[i]);
-      a.page = parent;
-      Pulse.enter(stage, 8, 230);
-    };
-    refresh.run();
-    Button step = a.button("Next", R.drawable.ic_arrow, true, () -> {});
-    a.add(step, 12);
-    step.setOnClickListener(v -> {
-      if (at[0] == 2) {
-        View setup = a.page.findViewWithTag("fold:10001");
-        if (setup != null && setup.getVisibility() != View.VISIBLE) a.page
-          .getChildAt(a.page.indexOfChild(setup) - 1)
-          .performClick();
-        a.scroll.post(() -> a.scroll.smoothScrollTo(0, step.getTop()));
-        return;
-      }
-      at[0]++;
-      refresh.run();
-      if (at[0] == 2) step.setText("Workshop details");
-    });
-  }
-
-  void today() {
-    mast(true);
-    if (a.projects.length() == 0) {
-      label("YOUR WORKSHOP");
-      TextView prompt = a.text("What will you build?", 32, INK);
-      ViewCompat.setAccessibilityHeading(prompt, true);
-      a.add(prompt, 4);
-      a.art("uno", 210);
-      a.body("Choose a project or start with your own idea.");
-      return;
-    }
-    int n = Math.min(
-      a.projects.length() - 1,
-      Math.max(0, a.book.state.optInt("recent", a.projects.length() - 1))
-    );
-    JSONObject x = a.projects.optJSONObject(n),
-      p = a.pattern(x);
-    boolean finished = x.optInt("done") >= p.optJSONArray("steps").length();
-    label(finished ? "READY TO REVIEW" : "ON YOUR BENCH");
-    TextView headline = a.text(
-      p.has("bom") ? p.optString("title") : x.optString("goal"),
-      35,
-      INK
-    );
-    ViewCompat.setAccessibilityHeading(headline, true);
-    a.add(headline, 3);
-    ImageView object = a.art(p.optString("id"), 224);
-    a.scene.lift(object);
-    LinearLayout outer = a.page,
-      plate = a.column();
-    a.add(plate, -16);
-    plate.setBackground(Pulse.panel(a, 22, 0xff22435f, 0xff11283d, 0xff0d2031));
-    plate.setPadding(d(16), d(6), d(16), d(15));
-    a.page = plate;
-    a.meter(x, p);
-    if (p.has("bom")) {
-      var quote = a.e.quote(p, a.kit);
-      a.add(
-        a.text(
-          "To gather  " +
-            quote.summary() +
-            "    ·    Saved  " +
-            money(quote.saved),
-          15,
-          INK
-        ),
-        6
-      );
-    }
-    a.primary(finished ? "Review showcase" : "Continue build", () -> {
-      a.book.index = n;
-      a.go(finished ? "Showcase" : "Build");
-    });
-    a.page = outer;
-    Button workspace = a.button(
-      "Open workspace",
-      R.drawable.ic_arrow,
-      false,
-      () -> a.open(n)
-    );
-    workspace.setBackgroundColor(Color.TRANSPARENT);
-    workspace.setGravity(Gravity.CENTER);
-    workspace.setMinHeight(d(48));
-    a.add(workspace, 0);
-  }
-
   void result(Engine.Match m) {
     JSONObject p = m.plan();
     String id = p.optString("id");
@@ -280,7 +149,7 @@ final class Studio {
     row.addView(a.page, new LinearLayout.LayoutParams(0, -2, 1));
     Button b = a.button(p.optString("title"), 0, false, choose);
     b.setTextSize(19);
-    b.setTypeface(a.getResources().getFont(R.font.archivo));
+    b.setTypeface(a.getResources().getFont(R.font.geist));
     b.setFontVariationSettings("'wght' 740");
     b.setPadding(0, 0, 0, 0);
     b.setMinHeight(d(48));
@@ -353,7 +222,7 @@ final class Studio {
         );
         info.setText(details(m));
         a.scene.illuminate(
-          new int[] { Pulse.DEPTH, 0xff355d82, 0xff732147 }[at[0] % 3],
+          new int[] { Spark.PEACH, Spark.MINT, Spark.ICE }[at[0] % 3],
           a.animate(),
           a.nav
         );

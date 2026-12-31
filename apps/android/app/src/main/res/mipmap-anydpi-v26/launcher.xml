@@ -1,5 +1,5 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/pulse_launcher_background"/>
-    <foreground android:drawable="@drawable/foreground"/>
-    <monochrome android:drawable="@drawable/themed"/>
+    <background android:drawable="@color/spark_shell"/>
+    <foreground android:drawable="@drawable/spark_foreground"/>
+    <monochrome android:drawable="@drawable/spark_themed"/>
 </adaptive-icon>

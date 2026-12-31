@@ -148,9 +148,16 @@ public class GalleryTest {
         assertNotNull(a.e);
         a.go("Explore");
       });
-      onView(withContentDescription("Next feature")).perform(click());
+      onView(withText("Project spotlight")).perform(scrollTo(), click());
+      onView(withContentDescription("Next feature")).perform(
+        scrollTo(),
+        click()
+      );
       shot("feature-2");
-      onView(withContentDescription("Previous feature")).perform(click());
+      onView(withContentDescription("Previous feature")).perform(
+        scrollTo(),
+        click()
+      );
       onView(withId(MainActivity.FIRST_FIELD)).perform(
         scrollTo(),
         replaceText("nonexistent workshop word"),

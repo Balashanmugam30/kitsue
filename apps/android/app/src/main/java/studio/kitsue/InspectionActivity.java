@@ -31,7 +31,7 @@ abstract class InspectionActivity extends ComponentActivity {
 
   static final int INK = 0xfff6f5f1,
     MUTED = 0xffc1d3e3,
-    LIGHT = 0xffff6685;
+    LIGHT = 0xffffa15b;
   static final int FILL = ViewGroup.LayoutParams.MATCH_PARENT;
   static final int AUTO = ViewGroup.LayoutParams.WRAP_CONTENT;
   FrameLayout stage;
@@ -73,7 +73,7 @@ abstract class InspectionActivity extends ComponentActivity {
     root.setBackground(
       new GradientDrawable(
         GradientDrawable.Orientation.TL_BR,
-        new int[] { 0xff79152a, 0xff14273b, 0xff091724 }
+        new int[] { 0xff247c7a, 0xff103f43, 0xff0a2527 }
       )
     );
     stage = new FrameLayout(this);
@@ -256,7 +256,7 @@ abstract class InspectionActivity extends ComponentActivity {
       GradientDrawable.Orientation.TL_BR,
       solid
         ? new int[] { 0xff14273b, 0xff091724 }
-        : new int[] { 0xf6304359, 0xef14273b, 0xea091724, 0xee221929 }
+        : new int[] { 0xfa164b4d, 0xf0123539, 0xf00a2428, 0xf2193738 }
     );
     lens.setCornerRadius(dp(radius));
     lens.setStroke(dp(1), solid ? 0xffb5c8d9 : 0x5bb5c8d9);
@@ -290,7 +290,7 @@ abstract class InspectionActivity extends ComponentActivity {
     text.setIncludeFontPadding(false);
     text.setLineSpacing(0, 1.12f);
     text.setTypeface(
-      getResources().getFont(bold ? R.font.archivo : R.font.dm_sans),
+      getResources().getFont(R.font.geist),
       bold ? Typeface.BOLD : Typeface.NORMAL
     );
     return text;
@@ -308,13 +308,13 @@ abstract class InspectionActivity extends ComponentActivity {
     button.setMinHeight(dp(48));
     button.setMinWidth(0);
     button.setTextSize(15);
-    button.setTypeface(getResources().getFont(R.font.dm_sans), Typeface.BOLD);
+    button.setTypeface(getResources().getFont(R.font.geist), Typeface.BOLD);
     button.setPadding(dp(12), dp(8), dp(12), dp(8));
     button.setTextColor(primary ? 0xff101820 : INK);
     GradientDrawable shape = new GradientDrawable(
       GradientDrawable.Orientation.TL_BR,
       primary
-        ? new int[] { LIGHT, 0xfff74468 }
+        ? new int[] { LIGHT, Spark.CORE }
         : new int[] { 0x263e6589, 0x4a223e5c }
     );
     shape.setCornerRadius(dp(25));
@@ -328,6 +328,8 @@ abstract class InspectionActivity extends ComponentActivity {
     button.setBackground(
       new RippleDrawable(ColorStateList.valueOf(0x38ffffff), shape, null)
     );
+    if (primary) button.setBackground(Spark.control(this, true));
+    Pulse.press(button);
     button.setOnClickListener(v -> run.run());
   }
 

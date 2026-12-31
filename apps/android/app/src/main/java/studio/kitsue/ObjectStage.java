@@ -17,16 +17,21 @@ final class ObjectStage extends ImageView {
   private final boolean uno, esp;
   private final RectF platform = new RectF();
   private Shader lighting, shade;
+  boolean floating;
+  private final boolean bright;
   private final boolean micro;
 
   ObjectStage(MainActivity a, String key, int height) {
     super(a);
+    bright = a.light;
     id = a.asset(key);
     uno = id == R.drawable.uno_studio;
     esp = id == R.drawable.esp;
     micro = height < 95;
     setScaleType(uno || esp ? ScaleType.FIT_CENTER : ScaleType.CENTER_CROP);
-    setBackground(a.surface(Pulse.PETROL, micro ? 14 : 23));
+    setBackground(
+      a.surface(bright ? Spark.ICE : Pulse.PETROL, micro ? 14 : 23)
+    );
     setClipToOutline(true);
     if (uno || esp) setContentDescription(
       uno ? "Arduino Uno R3" : "ESP32 DevKitC V4 illustration"
@@ -42,7 +47,17 @@ final class ObjectStage extends ImageView {
       w * .72f,
       h * .01f,
       Math.max(w * .85f, h),
-      new int[] { 0xffff6585, Pulse.PINK, 0xff9f2144, 0xff402035, 0xff162d46 },
+      bright
+        ? new int[] {
+            0xffffffff, 0xffeff9f6, 0xffdcf2ef, 0xffcbe5df, 0xffbde0d8,
+          }
+        : new int[] {
+            0xffff6585,
+            Pulse.PINK,
+            0xff9f2144,
+            0xff402035,
+            0xff162d46,
+          },
       new float[] { 0, .25f, .48f, .74f, 1f },
       Shader.TileMode.CLAMP
     );
@@ -50,7 +65,7 @@ final class ObjectStage extends ImageView {
       0,
       0,
       1,
-      0xd9000b1b,
+      bright ? 0x9c103f43 : 0xd9000b1b,
       0x00000b1b,
       Shader.TileMode.CLAMP
     );
@@ -74,12 +89,12 @@ final class ObjectStage extends ImageView {
     pen.setStyle(Paint.Style.FILL);
     pen.setColor(Color.WHITE);
     pen.setShader(lighting);
-    c.drawPaint(pen);
+    if (!floating) c.drawPaint(pen);
     pen.setShader(null);
     if (!micro) {
       pen.setStyle(Paint.Style.STROKE);
       pen.setStrokeWidth(getResources().getDisplayMetrics().density * .7f);
-      pen.setColor(0x4bffebef);
+      pen.setColor(bright ? 0x64ffffff : 0x4bffebef);
       c.save();
       c.rotate(-11, w * .5f, h * .76f);
       c.drawOval(platform, pen);

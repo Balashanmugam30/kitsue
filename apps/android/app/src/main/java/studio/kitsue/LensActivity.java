@@ -32,6 +32,8 @@ public final class LensActivity extends InspectionActivity {
   private LensModel model;
   private PreviewView preview;
   private OpticsAim aim;
+  private Pip companion;
+  private Probe part;
   private Button start, stop, review, retake;
   private ProcessCameraProvider provider;
   private Preview stream;
@@ -78,9 +80,36 @@ public final class LensActivity extends InspectionActivity {
       placement,
       new android.widget.LinearLayout.LayoutParams(AUTO, AUTO)
     );
-    state("Identify a part");
+    companion = new Pip(this, Pip.Mood.CURIOUS);
+    android.widget.FrameLayout.LayoutParams pose =
+      new android.widget.FrameLayout.LayoutParams(
+        dp(wide ? 96 : 186),
+        dp(wide ? 96 : 186),
+        android.view.Gravity.TOP |
+          (wide
+            ? android.view.Gravity.START
+            : android.view.Gravity.CENTER_HORIZONTAL)
+      );
+    pose.topMargin = dp(wide ? 102 : 126);
+    pose.leftMargin = wide ? dp(60) : 0;
+    stage.addView(companion, pose);
+    part = new Probe(this);
+    android.widget.FrameLayout.LayoutParams framing =
+      new android.widget.FrameLayout.LayoutParams(
+        dp(243),
+        dp(64),
+        android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
+      );
+    framing.topMargin = dp(318);
+    if (
+      !wide &&
+      getResources().getConfiguration().screenHeightDp > 748 &&
+      getResources().getConfiguration().fontScale < 1.18f
+    ) stage.addView(part, framing);
+    aim.setVisibility(View.GONE);
+    state("Identify parts with Lens");
     message(
-      "Camera access lets Lens suggest a family for one loose part. Experimental results stay on device. No frames saved."
+      "Centre one loose part on a plain surface. Lens suggests a family. You confirm the model. Analysis stays on device. No frames saved."
     );
     start = action("Start analysis", true, this::camera);
     review = action("Review category", true, this::review);
@@ -145,6 +174,9 @@ public final class LensActivity extends InspectionActivity {
       expire,
       Math.max(1, freshUntil - SystemClock.elapsedRealtime() + 1)
     );
+    part.setVisibility(View.GONE);
+    companion.setVisibility(View.GONE);
+    aim.setVisibility(View.VISIBLE);
     aim.show(true, stable != null, -1);
     review.setVisibility(stable != null ? View.VISIBLE : View.GONE);
     if (stable != null) {
@@ -172,6 +204,9 @@ public final class LensActivity extends InspectionActivity {
     stopCamera(
       "Confirm the exact model and count in My Kit. Nothing has been added."
     );
+    part.setVisibility(View.GONE);
+    companion.setVisibility(View.GONE);
+    aim.setVisibility(View.VISIBLE);
     aim.show(false, false, family);
     state("Possible " + label.toLowerCase(java.util.Locale.ROOT));
     style(start, "Choose exact model", true, () -> {
@@ -189,6 +224,10 @@ public final class LensActivity extends InspectionActivity {
 
   @Override
   void onDenied(boolean blocked) {
+    aim.setVisibility(View.GONE);
+    part.setVisibility(View.VISIBLE);
+    companion.setVisibility(View.VISIBLE);
+    companion.react(Pip.Mood.UNCERTAIN);
     state("Camera off");
     message(
       blocked
@@ -205,6 +244,9 @@ public final class LensActivity extends InspectionActivity {
     if (running || isFinishing() || isDestroyed()) return;
     running = true;
     final int token = ++epoch;
+    part.setVisibility(View.GONE);
+    companion.setVisibility(View.GONE);
+    aim.setVisibility(View.VISIBLE);
     preview.setVisibility(View.VISIBLE);
     aim.show(true, false, -1);
     state("Getting ready");
@@ -304,6 +346,10 @@ public final class LensActivity extends InspectionActivity {
     candidate = null;
     preview.setVisibility(View.GONE);
     aim.show(false, false, -1);
+    aim.setVisibility(View.GONE);
+    part.setVisibility(View.VISIBLE);
+    companion.setVisibility(View.VISIBLE);
+    companion.react(Pip.Mood.UNCERTAIN);
     state("Camera off");
     message(reason);
     style(start, "Start analysis", true, this::camera);

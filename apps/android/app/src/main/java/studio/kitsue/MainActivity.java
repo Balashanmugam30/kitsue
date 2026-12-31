@@ -25,17 +25,16 @@ public final class MainActivity extends ComponentActivity {
   static final int INK = Pulse.PAPER,
     MUTED = Pulse.SECOND,
     ACTION = Pulse.HOT;
-  static final String[] TABS = {
-    "Today",
-    "Explore",
-    "Lens",
-    "Projects",
-    "You",
-  };
+  boolean light = true;
+  final Spark spark = new Spark(this);
+  String caller = "You",
+    projectParent = "Workspace";
+
+  final Map<String, Integer> positions = new HashMap<>();
+  static final String[] TABS = { "Today", "Explore", "Projects", "You" };
   static final int[] ICONS = {
     R.drawable.pulse_today,
     R.drawable.pulse_explore,
-    R.drawable.pulse_lens,
     R.drawable.pulse_projects,
     R.drawable.pulse_you,
   };
@@ -138,10 +137,14 @@ public final class MainActivity extends ComponentActivity {
   public void onCreate(Bundle saved) {
     super.onCreate(saved);
     restore = saved;
+    if (saved != null) {
+      caller = saved.getString("caller", "You");
+      projectParent = saved.getString("projectParent", "Workspace");
+    }
     book = new ViewModelProvider(this).get(Notebook.class);
     WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
     root = new FrameLayout(this);
-    root.setBackgroundColor(Pulse.NIGHT);
+    root.setBackgroundColor(Spark.PAPER);
     scene = new Workbench(this);
     root.addView(scene);
     ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
@@ -179,8 +182,13 @@ public final class MainActivity extends ComponentActivity {
     root.addView(nav, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
     for (int i = 0; i < TABS.length; i++) {
       String tab = TABS[i];
-      Button b = button(tab, 0, false, () -> go(tab));
-      b.setTextSize(11);
+      Button b = button(
+        tab.equals("Projects") ? "Workshop" : tab,
+        0,
+        false,
+        () -> go(tab)
+      );
+      b.setTextSize(12);
       b.setPadding(0, dp(5), 0, dp(5));
       b.setGravity(Gravity.CENTER);
       b.setCompoundDrawablePadding(dp(3));
@@ -193,11 +201,11 @@ public final class MainActivity extends ComponentActivity {
     WindowCompat.getInsetsController(
       getWindow(),
       root
-    ).setAppearanceLightStatusBars(false);
+    ).setAppearanceLightStatusBars(true);
     WindowCompat.getInsetsController(
       getWindow(),
       root
-    ).setAppearanceLightNavigationBars(false);
+    ).setAppearanceLightNavigationBars(true);
     getOnBackPressedDispatcher().addCallback(
       this,
       new OnBackPressedCallback(true) {
@@ -207,9 +215,9 @@ public final class MainActivity extends ComponentActivity {
             case "Today", "Welcome", "" -> finish();
             case "Blueprint" -> go(returnTo);
             case "Kit" -> go(kitParent);
-            case "Preferences" -> go("You");
+            case "Preferences" -> go(caller);
             case "Workspace" -> go("Projects");
-            case "Lab" -> go("Workspace");
+            case "Lab" -> go(projectParent);
             case "Search" -> go("Explore");
             case "Code", "Troubleshoot" -> go("Build");
             case
@@ -237,19 +245,20 @@ public final class MainActivity extends ComponentActivity {
         stack.setGravity(Gravity.CENTER);
         stack.setPadding(dp(28), dp(30), dp(28), dp(30));
         scroll.addView(stack);
-        ImageView symbol = new ImageView(this);
-        symbol.setImageResource(R.drawable.pulse_assembly);
-        stack.addView(symbol, dp(100), dp(100));
-        if (
-          !Pulse.still(this) &&
-          symbol.getDrawable() instanceof Animatable moving
-        ) moving.start();
+        stack.addView(
+          new Pip(
+            this,
+            state.equals("loading") ? Pip.Mood.WELCOME : Pip.Mood.RECOVERY
+          ),
+          dp(160),
+          dp(160)
+        );
         boolean recover = state.equals("recover");
         TextView headline = text(
           recover
             ? "Restore your notebook?"
             : state.equals("loading")
-              ? "Kitsue"
+              ? "kitsue"
               : "Couldn’t open your notebook",
           26,
           INK
@@ -313,6 +322,8 @@ public final class MainActivity extends ComponentActivity {
   @Override
   protected void onSaveInstanceState(Bundle out) {
     super.onSaveInstanceState(out);
+    out.putString("caller", caller);
+    out.putString("projectParent", projectParent);
     out.putString("candidate", pendingCategory);
     out.putString("kitParent", kitParent);
     out.putString("route", book.route);
@@ -379,11 +390,9 @@ public final class MainActivity extends ComponentActivity {
   Typeface styled(int index) {
     if (styles[index] == null) {
       TextView t = new TextView(this);
-      t.setTypeface(
-        getResources().getFont(index == 1 ? R.font.archivo : R.font.dm_sans)
-      );
+      t.setTypeface(getResources().getFont(R.font.geist));
       t.setFontVariationSettings(
-        "'wght' " + (index == 1 ? 745 : index == 2 ? 650 : 495)
+        "'wght' " + (index == 1 ? 735 : index == 2 ? 645 : 465)
       );
       styles[index] = t.getTypeface();
     }
@@ -394,9 +403,20 @@ public final class MainActivity extends ComponentActivity {
     TextView t = new TextView(this);
     t.setText(s);
     t.setTextSize(size);
-    t.setTextColor(color);
+    t.setTextColor(
+      light
+        ? color == INK
+          ? Spark.INK
+          : color == MUTED
+            ? Spark.SUB
+            : color == ACTION
+              ? Spark.LAGOON
+              : color
+        : color
+    );
     t.setLineSpacing(0, 1.12f);
     t.setTypeface(styled(size >= 18 ? 1 : 0));
+    t.setFontVariationSettings(size >= 18 ? "'wght' 705" : "'wght' 470");
     if (size >= 24) {
       t.setLetterSpacing(-.036f);
       t.setLineSpacing(0, 1f);
@@ -417,7 +437,7 @@ public final class MainActivity extends ComponentActivity {
         if (
           animate() && logo.getDrawable() instanceof Animatable icon
         ) icon.start();
-      } else logo.setImageResource(R.drawable.pulse_mark);
+      } else logo.setImageResource(R.drawable.spark_foreground);
       top.addView(logo, dp(39), dp(39));
     }
     add(top, 6);
@@ -487,7 +507,11 @@ public final class MainActivity extends ComponentActivity {
 
   void sheet(String s) {
     TextView v = text(s, 15, INK);
-    v.setBackground(Pulse.panel(this, 17, 0xff203a54, 0xff10263c));
+    v.setBackground(
+      light
+        ? Spark.surface(this, 17, Spark.PAPER, Spark.ICE)
+        : Pulse.panel(this, 17, 0xff203a54, 0xff10263c)
+    );
     v.setPadding(dp(16), dp(15), dp(16), dp(15));
     add(v, 10);
   }
@@ -506,19 +530,27 @@ public final class MainActivity extends ComponentActivity {
     b.setAllCaps(false);
     b.setTextSize(15);
     b.setTypeface(styled(2));
+    b.setFontVariationSettings("'wght' 655");
     b.setStateListAnimator(null);
-    int color = solid ? Pulse.DARK : INK;
+    int color = light ? Spark.INK : solid ? Pulse.DARK : INK;
     b.setTextColor(color);
     b.setMinHeight(dp(54));
     b.setMinimumWidth(0);
     b.setMinWidth(0);
     b.setPadding(dp(16), dp(10), dp(16), dp(10));
-    b.setGravity(Gravity.CENTER_VERTICAL);
-    b.setBackground(Pulse.controls(this, solid));
+    b.setGravity(light && solid ? Gravity.CENTER : Gravity.CENTER_VERTICAL);
+    b.setBackground(
+      light ? Spark.control(this, solid) : Pulse.controls(this, solid)
+    );
+    if (light && solid) {
+      spark.lift(b, 4);
+      b.setTextSize(16);
+      b.setMinHeight(dp(58));
+    }
     Pulse.press(b);
     if (icon != 0) {
       Drawable d = getDrawable(icon).mutate();
-      d.setTint(solid ? color : Pulse.HOT);
+      d.setTint(solid ? color : light ? Spark.LAGOON : Pulse.HOT);
       if (animate() && d instanceof Animatable moving) moving.start();
       b.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
       b.setCompoundDrawablePadding(dp(13));
@@ -572,7 +604,7 @@ public final class MainActivity extends ComponentActivity {
     t.setId(++viewId);
     t.setSaveEnabled(false);
     label.setLabelFor(viewId);
-    t.setTextColor(INK);
+    t.setTextColor(light ? Spark.INK : INK);
     t.setTextSize(16);
     t.setFilters(new InputFilter[] {
       new InputFilter.LengthFilter(numeric ? 6 : 2000),
@@ -584,11 +616,17 @@ public final class MainActivity extends ComponentActivity {
     );
     t.setText(restore == null ? value : restore.getString("f" + viewId, value));
     t.setMinHeight(dp(50));
-    t.setTypeface(getResources().getFont(R.font.dm_sans));
-    t.setBackground(surface(Pulse.NIGHT, 13));
+    t.setTypeface(getResources().getFont(R.font.geist));
+    t.setBackground(
+      light
+        ? Spark.surface(this, 14, 0xffedf4f0, 0xffffffff)
+        : surface(Pulse.NIGHT, 13)
+    );
     t.setOnFocusChangeListener((v, on) -> {
-      GradientDrawable bg = surface(Pulse.NIGHT, 13);
-      if (on) bg.setStroke(dp(2), Pulse.HOT);
+      GradientDrawable bg = light
+        ? Spark.surface(this, 14, 0xffedf4f0, 0xffffffff)
+        : surface(Pulse.NIGHT, 13);
+      if (on) bg.setStroke(dp(2), light ? Spark.LAGOON : Pulse.HOT);
       v.setBackground(bg);
     });
     t.setPadding(dp(14), dp(10), dp(14), dp(10));
@@ -603,7 +641,10 @@ public final class MainActivity extends ComponentActivity {
       restore == null ? initial : restore.getBoolean("f" + viewId, initial)
     );
     c.setText(name);
-    c.setTextColor(INK);
+    c.setTextColor(light ? Spark.INK : INK);
+    if (light) c.setButtonTintList(
+      android.content.res.ColorStateList.valueOf(Spark.LAGOON)
+    );
     c.setMinHeight(dp(48));
     add(c, 6);
     return c;
@@ -617,7 +658,9 @@ public final class MainActivity extends ComponentActivity {
     add(t, 10);
     s.setAdapter(
       new ArrayAdapter<>(
-        this,
+        light
+          ? new ContextThemeWrapper(this, android.R.style.Theme_Material_Light)
+          : this,
         android.R.layout.simple_spinner_dropdown_item,
         opts
       )
@@ -628,8 +671,12 @@ public final class MainActivity extends ComponentActivity {
         : restore.getInt("f" + viewId, selected)
     );
     s.setMinimumHeight(dp(50));
-    s.setBackground(Pulse.controls(this, false));
-    s.setPopupBackgroundDrawable(surface(Pulse.PETROL, 12));
+    s.setBackground(
+      light ? Spark.control(this, false) : Pulse.controls(this, false)
+    );
+    s.setPopupBackgroundDrawable(
+      surface(light ? Spark.PAPER : Pulse.PETROL, 12)
+    );
     add(s, 4);
     return s;
   }
@@ -682,8 +729,25 @@ public final class MainActivity extends ComponentActivity {
     ).hideSoftInputFromWindow(root.getWindowToken(), 0);
     if (
       route.equals("Kit") && !book.route.equals("Kit") && restore == null
-    ) kitParent = book.route.equals("Parts") ? "Parts" : "You";
+    ) kitParent = switch (book.route) {
+      case "Today", "Projects", "Parts" -> book.route;
+      default -> "You";
+    };
     if (!route.equals("Kit")) pendingCategory = "";
+    if (restore == null && route.equals("Preferences")) caller = Arrays.asList(
+      TABS
+    ).contains(book.route)
+      ? book.route
+      : "You";
+    if (restore == null && route.equals("Lab")) projectParent = Arrays.asList(
+      TABS
+    ).contains(book.route)
+      ? book.route
+      : "Workspace";
+    if (page != null && Arrays.asList(TABS).contains(book.route)) positions.put(
+      book.route,
+      scroll.getScrollY()
+    );
     book.route = route;
     viewId = FIRST_FIELD - 1;
     sectionId = 10000;
@@ -699,22 +763,32 @@ public final class MainActivity extends ComponentActivity {
     int group = switch (route) {
       case "Today", "Welcome" -> 0;
       case "Explore", "Search", "Idea", "Blueprint" -> 1;
-      case "Lens" -> 2;
-      case "Kit", "Preferences", "You" -> 4;
-      default -> 3;
+      case "You", "Preferences" -> 3;
+      case "Kit" -> kitParent.equals("You")
+        ? 3
+        : kitParent.equals("Today")
+          ? 0
+          : 2;
+      default -> 2;
     };
+    light = Spark.pilot(route);
+    var bars = WindowCompat.getInsetsController(getWindow(), root);
+    bars.setAppearanceLightStatusBars(light);
+    bars.setAppearanceLightNavigationBars(light);
     scene.show(route, animate(), nav);
     reserveDock();
     if (tabIndex != group || firstFrame) {
       nav.select(group, animate() && tabIndex >= 0 && !quiet);
       tabIndex = group;
-      for (int i = 0; i < 5; i++) {
+      for (int i = 0; i < TABS.length; i++) {
         boolean active = i == group;
         Button b = (Button) nav.getChildAt(i);
         b.setSelected(active);
+        b.setTypeface(styled(active ? 2 : 0));
+        b.setFontVariationSettings(active ? "'wght' 700" : "'wght' 510");
         b.setFocusable(true);
         Drawable icon = getDrawable(ICONS[i]).mutate();
-        int tint = active || i == 2 ? Pulse.DARK : INK;
+        int tint = active ? Spark.DARK : Spark.SUB;
         icon.setTint(tint);
         b.setTextColor(tint);
         if (
@@ -770,7 +844,10 @@ public final class MainActivity extends ComponentActivity {
       default -> studio.missing();
     }
     if (restore == null && !firstFrame) Pulse.enter(page, 10, 240);
-    int position = restore == null ? 0 : restore.getInt("scroll");
+    int position =
+      restore == null
+        ? positions.getOrDefault(route, 0)
+        : restore.getInt("scroll");
     restore = null;
     scroll.post(() -> scroll.scrollTo(0, position));
     firstFrame = false;
@@ -860,17 +937,35 @@ public final class MainActivity extends ComponentActivity {
     "Research",
   };
 
+  private View pageFor(View trigger) {
+    LinearLayout parent = (LinearLayout) trigger.getParent();
+    return parent.getChildAt(parent.indexOfChild(trigger) + 1);
+  }
+
   void profile(boolean first) {
     if (first) {
-      studio.welcome();
-      action("Skip for now", R.drawable.ic_arrow, () -> {
-        set(prefs, "started", true);
-        book.save("onboarding_skipped");
-        go("Today");
-      });
+      spark.welcome();
     } else title("Preferences");
     LinearLayout parent = page;
-    if (first) page = fold("Set up my workshop", R.drawable.ic_settings, false);
+    if (first) {
+      page = fold("Get started", R.drawable.ic_arrow, false);
+      Button start = (Button) parent.getChildAt(parent.getChildCount() - 2);
+      start.setBackground(Spark.control(this, true));
+      start.setGravity(Gravity.CENTER);
+      start.setTextColor(Spark.INK);
+      start.setCompoundDrawables(null, null, null, null);
+      start.setMinHeight(dp(61));
+      ((LinearLayout.LayoutParams) start.getLayoutParams()).topMargin = dp(28);
+      spark.lift(start, 4);
+      start.setOnClickListener(v -> {
+        boolean show = pageFor(start).getVisibility() != View.VISIBLE;
+        pageFor(start).setVisibility(show ? View.VISIBLE : View.GONE);
+        start.setText(show ? "Close setup" : "Get started");
+        start.setContentDescription(null);
+        start.setSelected(show);
+        if (show) scroll.post(() -> scroll.smoothScrollTo(0, start.getTop()));
+      });
+    }
     sub("Your workshop");
     EditText interests = field(
       "Interests, comma separated",
@@ -1016,22 +1111,12 @@ public final class MainActivity extends ComponentActivity {
   }
 
   void today() {
-    studio.today();
-    chooseIdea();
-    sub("Selected for you");
-    var matches = e.rank(prefs, kit);
-    for (int i = 0; i < 2; i++) card(matches.get(i));
-    if (e.plans.containsKey(book.state.optString("last"))) {
-      sub("Last opened");
-      String id = book.state.optString("last");
-      action(e.plans.get(id).optString("title"), R.drawable.ic_blueprint, () ->
-        show(id)
-      );
-    }
+    spark.today();
   }
 
   void card(Engine.Match m) {
-    studio.result(m);
+    if (light) spark.result(m);
+    else studio.result(m);
   }
 
   void show(String id) {
@@ -1043,18 +1128,13 @@ public final class MainActivity extends ComponentActivity {
   }
 
   void explore() {
-    title("Explore");
+    spark.mast(false);
+    spark.head("Explore projects", 32);
+    body("Guided builds matched to your tools and budget.");
     var matches = e.rank(prefs, kit);
-    studio.featured(matches);
-    studio.pair(
-      "Workshop search",
-      R.drawable.ic_search,
-      "Search",
-      "I have an idea",
-      R.drawable.ic_idea,
-      "Idea"
-    );
     EditText input = field("Search by subject or skill", "", false);
+    input.setHint("Try Arduino or logic");
+    input.setHintTextColor(Spark.SUB);
     LinearLayout filters = column();
     add(filters, 6);
     LinearLayout outer = page;
@@ -1100,7 +1180,12 @@ public final class MainActivity extends ComponentActivity {
         filters.getVisibility() == View.GONE ? View.VISIBLE : View.GONE
       )
     );
-    add(filter, 6);
+    LinearLayout actions = row();
+    add(actions, 7);
+    filter.setPadding(dp(9), 0, dp(9), 0);
+    filter.setCompoundDrawablePadding(dp(6));
+    actions.addView(filter, spark.weight());
+    spark.slot(actions, "Search all", R.drawable.ic_search, () -> go("Search"));
     TextView active = text("", 14, MUTED);
     add(active, 2);
     LinearLayout results = column();
@@ -1172,11 +1257,14 @@ public final class MainActivity extends ComponentActivity {
       book.log("recommendation_evaluated");
     };
     refresh[0] = update;
-    primary("Show projects", () -> {
+    Button apply = button("Show projects", R.drawable.ic_arrow, true, () -> {
       limit[0] = 6;
       filters.setVisibility(View.GONE);
       update.run();
     });
+    apply.setTextSize(14);
+    apply.setMinHeight(dp(50));
+    add(apply, 8);
     input.setSingleLine(true);
     input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
     input.setOnEditorActionListener((v, action, event) -> {
@@ -1190,10 +1278,48 @@ public final class MainActivity extends ComponentActivity {
       ).hideSoftInputFromWindow(v.getWindowToken(), 0);
       return true;
     });
-    action("Clear search and filters", R.drawable.ic_close, () -> {
-      go("Explore");
-    });
+    Button reset = spark.mini(
+      "Clear search and filters",
+      R.drawable.ic_close,
+      () -> go("Explore")
+    );
+    add(reset, 6);
+    reset.setVisibility(View.GONE);
+    active.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+      reset.setVisibility(
+        active.length() > 0 || input.length() > 0 ? View.VISIBLE : View.GONE
+      )
+    );
+    input.addTextChangedListener(
+      new android.text.TextWatcher() {
+        public void beforeTextChanged(
+          CharSequence s,
+          int start,
+          int count,
+          int after
+        ) {}
+
+        public void onTextChanged(
+          CharSequence s,
+          int start,
+          int before,
+          int count
+        ) {
+          reset.setVisibility(
+            s.length() > 0 || active.length() > 0 ? View.VISIBLE : View.GONE
+          );
+        }
+
+        public void afterTextChanged(Editable e) {}
+      }
+    );
+    spark.head("Recommended for you", 20);
     add(results, 6);
+    link("I have an idea", R.drawable.ic_idea, "Idea");
+    LinearLayout list = page;
+    page = fold("Project spotlight", R.drawable.ic_explore, false);
+    studio.featured(matches);
+    page = list;
     update.run();
   }
 
@@ -1522,28 +1648,7 @@ public final class MainActivity extends ComponentActivity {
   }
 
   void list() {
-    title("Projects");
-    if (projects.length() == 0) art("sketch", 184);
-    if (projects.length() == 0) body("Your first plan will live here.");
-    for (int i = projects.length() - 1; i >= 0; i--) {
-      int n = i;
-      JSONObject x = projects.optJSONObject(i);
-      JSONObject p = pattern(x);
-      boolean active = n == book.state.optInt("recent", projects.length() - 1);
-      studio.label(
-        (active ? "MOST RECENT   /   " : "") +
-          (x.optInt("done") >= p.optJSONArray("steps").length()
-            ? "STEPS COMPLETE"
-            : x.optInt("done") > 0
-              ? "IN PROGRESS"
-              : "PLANNED")
-      );
-      art(p.optString("id"), active ? 180 : 108);
-      action(x.optString("goal"), R.drawable.ic_projects, () -> open(n));
-      meter(x, p);
-    }
-    sub("Start another");
-    chooseIdea();
+    spark.workshop();
   }
 
   void blueprint(JSONObject p, boolean preview) {
@@ -1792,7 +1897,7 @@ public final class MainActivity extends ComponentActivity {
         );
       }
       case "Swap" -> {
-        title("Smart Swap");
+        spark.head("Smart Swap", 30);
         if (!id.equals("uno") && !id.equals("esp")) {
           body(
             id.equals("wifi")
@@ -1809,8 +1914,9 @@ public final class MainActivity extends ComponentActivity {
           link("Keep my component", R.drawable.ic_confirm, "Workspace");
           break;
         }
-        body(
-          "Compare tally builds. Wiring and firmware change with the board."
+        spark.guidance(
+          "Compare tally builds. Wiring and firmware change with the board.",
+          Pip.Mood.THINKING
         );
         String to = id.equals("uno") ? "esp" : "uno";
         JSONObject other = e.plans.get(to);
@@ -1824,6 +1930,8 @@ public final class MainActivity extends ComponentActivity {
           JSONObject part = e.parts.optJSONObject(key);
           var price = e.quote(option, kit);
           page = column();
+          page.setBackground(Spark.surface(this, 22, 0xffffffff, 0xffeaf5f1));
+          spark.inset(page, 11);
           LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(
             0,
             -2,
@@ -1840,8 +1948,8 @@ public final class MainActivity extends ComponentActivity {
               for (Button btn : choices) {
                 boolean chosen = choices.indexOf(btn) == (option == p ? 0 : 1);
                 btn.setSelected(chosen);
-                btn.setBackground(Pulse.controls(this, chosen));
-                btn.setTextColor(chosen ? Pulse.DARK : INK);
+                btn.setBackground(Spark.control(this, chosen));
+                btn.setTextColor(Spark.INK);
               }
               comparison.setText(
                 option.optString("path") +
@@ -1866,7 +1974,11 @@ public final class MainActivity extends ComponentActivity {
           body(key.equals("esp") ? "Wi-Fi scan" : "USB only");
         }
         page = surface;
-        add(comparison, 16);
+        comparison.setBackground(
+          Spark.surface(this, 13, 0xffeef7f4, Spark.ICE)
+        );
+        spark.inset(comparison, 12);
+        add(comparison, 14);
         choices.get(0).callOnClick();
         var candidate = e.quote(other, kit);
         int delta = candidate.due - q.due;
@@ -1997,19 +2109,28 @@ public final class MainActivity extends ComponentActivity {
         });
       }
       case "Build" -> {
-        studio.label("BUILD   /   REV " + x.optInt("rev"));
-        title(p.optString("title"));
-        meter(x, p);
-        art(id, 124);
-        studio.label(
-          x.optInt("done") < p.optJSONArray("steps").length()
-            ? "STEP " + (x.optInt("done") + 1)
-            : "REVIEW"
+        spark.build(x, p);
+        if (!manual) body(p.optString("risk"));
+        if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
+          "Mark step complete",
+          () -> {
+            milestone(x, "Student marked complete", next(x, p));
+            set(x, "done", x.optInt("done") + 1);
+            go("Build");
+            LinearLayout destination = page;
+            book.save("progress", () -> {
+              if (
+                !isDestroyed() &&
+                !isFinishing() &&
+                page == destination &&
+                destination.isAttachedToWindow()
+              ) spark.saved(destination);
+            });
+          }
         );
-        studio.instruction(next(x, p));
+
         if (!manual) link("Check required parts", R.drawable.ic_parts, "Parts");
         if (!manual) {
-          body(p.optString("risk"));
           LinearLayout bench = page;
           page = fold("Setup and tests", R.drawable.ic_settings, false);
           body(
@@ -2026,15 +2147,6 @@ public final class MainActivity extends ComponentActivity {
           "Placement guide",
           R.drawable.ic_lens,
           () -> inspect(PlacementActivity.class)
-        );
-        if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
-          "Mark step complete",
-          () -> {
-            milestone(x, "Student marked complete", next(x, p));
-            set(x, "done", x.optInt("done") + 1);
-            book.save("progress");
-            go("Build");
-          }
         );
         if (x.optInt("done") > 0) action(
           "Undo last step",

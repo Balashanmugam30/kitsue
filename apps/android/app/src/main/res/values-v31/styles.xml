@@ -1,1 +1,6 @@
-<resources><style name="AppTheme" parent="BaseTheme"><item name="android:windowSplashScreenAnimatedIcon">@drawable/pulse_launch_assembly</item><item name="android:windowSplashScreenBackground">@color/midnight</item></style></resources>
+<resources>
+<style name="AppTheme" parent="BaseTheme">
+ <item name="android:windowSplashScreenAnimatedIcon">@mipmap/launcher</item>
+ <item name="android:windowSplashScreenBackground">@color/spark_shell</item>
+</style>
+</resources>
