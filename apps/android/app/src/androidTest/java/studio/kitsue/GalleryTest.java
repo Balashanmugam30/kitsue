@@ -171,6 +171,9 @@ public class GalleryTest {
       onView(withText("Clear search and filters")).perform(scrollTo(), click());
       onView(withId(MainActivity.FIRST_FIELD)).check(matches(withText("")));
       sc.onActivity(a -> a.go("Idea"));
+      // Capture the settled form after the Explore keyboard and page transition.
+      // The validation action below must reach the footer through a real scroll.
+      shot("idea-empty");
       onView(withText("Create plan")).perform(scrollTo(), click());
       shot("invalid-idea");
       sc.onActivity(a -> a.go("Search"));
