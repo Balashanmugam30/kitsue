@@ -1,10 +1,10 @@
-# Kitsue Pulse
+# Kitsue · Spark Studio pilot
 
 **Your ideas. Made real.**
 
 Kitsue is a native Android workshop for students. Choose a project, check what you already have, estimate what you need and keep a record of the build. Plans, examples, simulations and the experimental recognition model ship in the APK. Your notebook stays on your device.
 
-[Run Kitsue](docs/onboarding/RUN-KITSUE.md) · [Android for beginners](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) · [Screen gallery](reports/K04/evidence/README.md) · [Engineering report](report.md)
+[Run Kitsue](docs/onboarding/RUN-KITSUE.md) · [Android for beginners](docs/onboarding/ANDROID-BEGINNER-GUIDE.md) · [Pilot gallery](reports/K04/Spark/pilot/README.md) · [96 design states](reports/K04/Spark/coverage.md) · [Engineering report](report.md)
 
 ## Build the app
 

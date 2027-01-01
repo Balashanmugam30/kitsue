@@ -1,0 +1,2911 @@
+[
+  {
+    "frame": "S01",
+    "frameId": "node_15483405403897298411",
+    "sourceTitle": "S01 — Splash Final",
+    "purpose": "Splash",
+    "androidDestination": "Welcome",
+    "nativeForm": "splash",
+    "primaryAction": "Start",
+    "secondaryActions": [
+      "load and recover the private notebook"
+    ],
+    "sourceControls": [],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S01",
+    "evidence": "pilot/screen-splash.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S02",
+    "frameId": "node_2956594900136351786",
+    "sourceTitle": "S02 — Welcome Final",
+    "purpose": "Welcome",
+    "androidDestination": "Welcome",
+    "nativeForm": "screen",
+    "primaryAction": "Get started",
+    "secondaryActions": [
+      "skip"
+    ],
+    "sourceControls": [
+      "Skip",
+      "Get started"
+    ],
+    "links": [
+      "#s06-today-first-use-final",
+      "#s03-interests-final"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S02",
+    "evidence": "pilot/screen-welcome.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S03",
+    "frameId": "node_4395860326616180704",
+    "sourceTitle": "S03 — Interests Final",
+    "purpose": "Interests",
+    "androidDestination": "Preferences",
+    "nativeForm": "form",
+    "primaryAction": "Choose interests",
+    "secondaryActions": [
+      "edit or skip"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Electronics",
+      "IoT",
+      "Robotics",
+      "Programming",
+      "ECE / EEE Labs",
+      "Other projects",
+      "Continue"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Profile",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S03",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S04",
+    "frameId": "node_5077705871339996481",
+    "sourceTitle": "S04 — Experience Final",
+    "purpose": "Experience",
+    "androidDestination": "Preferences",
+    "nativeForm": "form",
+    "primaryAction": "Choose experience",
+    "secondaryActions": [
+      "go back"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Beginner Starting fresh. Kitsue walks through every wire, part orientation, and starter sketch.",
+      "Intermediate Wired a few circuits before. Focuses on sensor pinouts, logic, and quick debugging.",
+      "Advanced Comfortable with microcontrollers. Concise checklists, pin tables, and fast checks.",
+      "Continue"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Profile",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S04",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S05",
+    "frameId": "node_14581349039892765844",
+    "sourceTitle": "S05 — Budget Final",
+    "purpose": "Budget",
+    "androidDestination": "Preferences",
+    "nativeForm": "form",
+    "primaryAction": "Save budget",
+    "secondaryActions": [
+      "edit constraints"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Skip",
+      "Under ₹500 Starter breadboard",
+      "₹500 – ₹1,500 Most ESP32 builds",
+      "₹1,500 – ₹3,000 Sensors & actuators",
+      "Flexible Show all projects",
+      "Start exploring"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Profile",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S05",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S06",
+    "frameId": "node_7539189469389788376",
+    "sourceTitle": "S06 — Today First Use Final",
+    "purpose": "Today First Use",
+    "androidDestination": "Today",
+    "nativeForm": "empty",
+    "primaryAction": "Find an idea",
+    "secondaryActions": [
+      "open Idea Studio"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "Find a project",
+      "I have an idea",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#today",
+      "#explore",
+      "#workshop",
+      "#you"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Engine.rank",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S06",
+    "evidence": "pilot/screen-first-use.webp",
+    "status": "associated pilot state"
+  },
+  {
+    "frame": "S07",
+    "frameId": "node_2408553905490679576",
+    "sourceTitle": "S07 — Today Active Project Final",
+    "purpose": "Today Active Project",
+    "androidDestination": "Today",
+    "nativeForm": "active",
+    "primaryAction": "Continue build",
+    "secondaryActions": [
+      "open workspace and parts"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "All 8 stages",
+      "Continue building",
+      "Parts",
+      "Pinout",
+      "Simulate",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s90-preferences-accessibility",
+      "#s22-project-journey",
+      "#s37-build-overview",
+      "#s23-my-kit",
+      "#s54-signal-pin-check",
+      "#s57-lab-home",
+      "#s07-today-active-final",
+      "#s09-explore",
+      "#s19-workshop-home",
+      "#s89-you-workspace"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine.quote",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S07",
+    "evidence": "pilot/screen-today.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S08",
+    "frameId": "node_3662196972924572992",
+    "sourceTitle": "S08 — Today Completed Final",
+    "purpose": "Today Completed",
+    "androidDestination": "Today",
+    "nativeForm": "complete",
+    "primaryAction": "Review showcase",
+    "secondaryActions": [
+      "start another"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "View showcase",
+      "Find another project",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s87-project-showcase",
+      "#today",
+      "#explore",
+      "#workshop",
+      "#s89-you-workspace"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S08",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S09",
+    "frameId": "node_16314086515245698323",
+    "sourceTitle": "S09 — Explore",
+    "purpose": "Explore",
+    "androidDestination": "Explore",
+    "nativeForm": "screen",
+    "primaryAction": "Browse ranked projects",
+    "secondaryActions": [
+      "filter or search"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "Search projects, parts, topics",
+      "Open filters",
+      "All",
+      "IoT",
+      "Electronics",
+      "ECE / EEE",
+      "Robotics",
+      "IOT · ESP32 Smart Plant Monitor ~₹850 · Beginner · 2–3 hrs",
+      "ELECTRONICS · ARDUINO Arduino Board Heartbeat ~₹450 · Beginner · 1 hr",
+      "DIGITAL LOGIC · 555 / IC Pocket Tally Counter ~₹320 · Intermediate · 45 min",
+      "Open Studio",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s14",
+      "#today",
+      "#explore",
+      "#workshop",
+      "#s89-you-workspace"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine.rank",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S09",
+    "evidence": "pilot/screen-explore.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S10",
+    "frameId": "node_9705968522478536731",
+    "sourceTitle": "S10 — Workshop Search",
+    "purpose": "Workshop Search",
+    "androidDestination": "Search",
+    "nativeForm": "form",
+    "primaryAction": "Search offline",
+    "secondaryActions": [
+      "clear query"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Projects",
+      "Components",
+      "Concepts",
+      "Troubleshoot",
+      "ESP32 soil moisture Project",
+      "I2C pull-up resistor Concept",
+      "HC-SR04 ultrasonic Component",
+      "Board not detected USB Troubleshoot"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S10",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S11",
+    "frameId": "node_1764015298427950306",
+    "sourceTitle": "S11 — Filters Bottom Sheet",
+    "purpose": "Filters Bottom Sheet",
+    "androidDestination": "Explore",
+    "nativeForm": "sheet",
+    "primaryAction": "Apply filters",
+    "secondaryActions": [
+      "clear"
+    ],
+    "sourceControls": [
+      "Reset",
+      "IoT",
+      "Electronics",
+      "Robotics",
+      "ECE / EEE",
+      "Beginner",
+      "Intermediate",
+      "Advanced",
+      "Under ₹500",
+      "Under ₹1,500",
+      "₹1,500 – ₹3,000",
+      "Under 1 hr",
+      "1–3 hrs",
+      "Weekend",
+      "Show results (6)"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine.rank",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S11",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S12",
+    "frameId": "node_17548359558941794478",
+    "sourceTitle": "S12 — Search Results",
+    "purpose": "Search Results",
+    "androidDestination": "Explore",
+    "nativeForm": "results",
+    "primaryAction": "Open a plan",
+    "secondaryActions": [
+      "refine query"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Clear search",
+      "Filters",
+      "Smart Plant Monitor ~₹850 · Beginner · 2–3 hrs",
+      "Wi-Fi Room Temp Node ~₹720 · Beginner · 2 hrs",
+      "Desk Light Intensity Logger ~₹640 · Beginner · 1.5 hrs"
+    ],
+    "links": [
+      "#s14"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine.rank",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S12",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S13",
+    "frameId": "node_6026015187432376472",
+    "sourceTitle": "S13 — No Search Results",
+    "purpose": "No Search Results",
+    "androidDestination": "Explore",
+    "nativeForm": "empty",
+    "primaryAction": "Clear search",
+    "secondaryActions": [
+      "widen filters"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Clear search",
+      "Clear filters",
+      "Search again"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine.rank",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S13",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S14",
+    "frameId": "node_2408553905490678664",
+    "sourceTitle": "S14 — Project Details",
+    "purpose": "Project Details",
+    "androidDestination": "Blueprint",
+    "nativeForm": "screen",
+    "primaryAction": "Review details",
+    "secondaryActions": [
+      "inspect sources"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Save project",
+      "Start planning"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S14",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S15",
+    "frameId": "node_2060517921867876935",
+    "sourceTitle": "S15 — Idea Studio",
+    "purpose": "Idea Studio",
+    "androidDestination": "Idea",
+    "nativeForm": "form",
+    "primaryAction": "Describe idea",
+    "secondaryActions": [
+      "choose pattern"
+    ],
+    "sourceControls": [
+      "Close Idea Studio",
+      "Review idea"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S15",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S16",
+    "frameId": "node_9144896332545919879",
+    "sourceTitle": "S16 — Idea Review",
+    "purpose": "Idea Review",
+    "androidDestination": "Idea",
+    "nativeForm": "dialog",
+    "primaryAction": "Review constraints",
+    "secondaryActions": [
+      "edit"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Edit",
+      "Review blueprint"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S16",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S17",
+    "frameId": "node_4244071541304593960",
+    "sourceTitle": "S17 — Blueprint",
+    "purpose": "Blueprint",
+    "androidDestination": "Blueprint",
+    "nativeForm": "screen",
+    "primaryAction": "Create workspace",
+    "secondaryActions": [
+      "inspect stages"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Reset blueprint zoom",
+      "Confirm plan"
+    ],
+    "links": [
+      "#s16-idea-review",
+      "#s18-plan-confirmation"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S17",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S18",
+    "frameId": "node_2970623798867294086",
+    "sourceTitle": "S18 — Plan Confirmation",
+    "purpose": "Plan Confirmation",
+    "androidDestination": "Blueprint",
+    "nativeForm": "confirmation",
+    "primaryAction": "Create project",
+    "secondaryActions": [
+      "return to discovery"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Edit",
+      "Create project"
+    ],
+    "links": [
+      "No direct link encoded"
+    ],
+    "data": "catalogue, profile, kit and constraints",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S18",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S19",
+    "frameId": "node_5650621017726565871",
+    "sourceTitle": "S19 — Workshop Home",
+    "purpose": "Workshop Home",
+    "androidDestination": "Projects",
+    "nativeForm": "screen",
+    "primaryAction": "Resume project",
+    "secondaryActions": [
+      "access Kit and Lens"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "5/8 parts ready · ~₹210",
+      "Resume project",
+      "My Projects 2 saved builds",
+      "My Kit 12 owned parts",
+      "Lab 7 sims",
+      "Lens Scan part",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s29-required-parts",
+      "#s22-project-journey",
+      "#s20-my-projects",
+      "#s23-my-kit",
+      "#s57-lab-home",
+      "#s67-lens-intro",
+      "#today",
+      "#explore",
+      "#workshop",
+      "#s89-you-workspace"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S19",
+    "evidence": "pilot/screen-workshop.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S20",
+    "frameId": "node_1819846760170907893",
+    "sourceTitle": "S20 — My Projects",
+    "purpose": "My Projects",
+    "androidDestination": "Projects",
+    "nativeForm": "collection",
+    "primaryAction": "Open saved work",
+    "secondaryActions": [
+      "create plan"
+    ],
+    "sourceControls": [
+      "Back to Workshop",
+      "Start a new project New",
+      "All (2)",
+      "Active (1)",
+      "Completed (1)",
+      "Open project",
+      "View Smart Plant Monitor"
+    ],
+    "links": [
+      "#s19-workshop-home",
+      "#s09-explore",
+      "#s22-project-journey"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S20",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S21",
+    "frameId": "node_10369668653714157781",
+    "sourceTitle": "S21 — Empty Project Workspace",
+    "purpose": "Empty Project Workspace",
+    "androidDestination": "Projects",
+    "nativeForm": "empty",
+    "primaryAction": "Find a project",
+    "secondaryActions": [
+      "create manual plan"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "Find a project",
+      "I have an idea",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s09-explore",
+      "#s15-idea-studio",
+      "#today",
+      "#explore",
+      "#workshop",
+      "#you"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S21",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S22",
+    "frameId": "node_1611703955163520976",
+    "sourceTitle": "S22 — Project Journey and Milestones",
+    "purpose": "Project Journey and Milestones",
+    "androidDestination": "Workspace",
+    "nativeForm": "timeline",
+    "primaryAction": "Continue build",
+    "secondaryActions": [
+      "open history"
+    ],
+    "sourceControls": [
+      "Back to My Projects",
+      "Open Budget Guardian",
+      "3. Assemble",
+      "4. Program",
+      "5. Test",
+      "6. Troubleshoot",
+      "7. Document",
+      "Revisions",
+      "8. Showcase",
+      "Prepare parts"
+    ],
+    "links": [
+      "#s20-my-projects",
+      "#s31-budget-guardian",
+      "#s37-build-overview",
+      "#s47-code-overview",
+      "#s44-bench-testing",
+      "#s52-troubleshooting-hub",
+      "#s81-project-journal",
+      "#s84-revision-history",
+      "#s86-completion-review",
+      "#s29-required-parts"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S22",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S23",
+    "frameId": "node_17494167884592232285",
+    "sourceTitle": "S23 — My Kit",
+    "purpose": "My Kit",
+    "androidDestination": "Kit",
+    "nativeForm": "screen",
+    "primaryAction": "Add component",
+    "secondaryActions": [
+      "review stock"
+    ],
+    "sourceControls": [
+      "Back to Workshop",
+      "Scan component using Lens",
+      "All (12)",
+      "Boards",
+      "Passives",
+      "Inputs",
+      "Arduino Uno R3 1× · Working",
+      "Edit Arduino Uno R3",
+      "400-Point Breadboard 1× · Working",
+      "Edit 400-Point Breadboard",
+      "220Ω Carbon Resistor 5× · Working",
+      "Edit 220Ω Carbon Resistor",
+      "6mm Tactile Pushbutton 2× · Unchecked",
+      "Edit 6mm Tactile Pushbutton",
+      "5mm Indicator LED 3× · Working",
+      "Edit 5mm Indicator LED",
+      "Scan",
+      "Add component"
+    ],
+    "links": [
+      "#s19-workshop-home",
+      "#s67-lens-intro",
+      "#s27-component-details",
+      "#s28-edit-component",
+      "#s26-component-search",
+      "#s25-add-component"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.owned",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S23",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S24",
+    "frameId": "node_15558927079336994051",
+    "sourceTitle": "S24 — Empty Inventory",
+    "purpose": "Empty Inventory",
+    "androidDestination": "Kit",
+    "nativeForm": "empty",
+    "primaryAction": "Add a model",
+    "secondaryActions": [
+      "open Lens"
+    ],
+    "sourceControls": [
+      "Back to Workshop",
+      "Add your first component",
+      "Scan a component"
+    ],
+    "links": [
+      "#s19-workshop-home",
+      "#s25-add-component",
+      "#s67-lens-intro"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.owned",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S24",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S25",
+    "frameId": "node_7410824119972046271",
+    "sourceTitle": "S25 — Add Component Manually",
+    "purpose": "Add Component Manually",
+    "androidDestination": "Kit",
+    "nativeForm": "form",
+    "primaryAction": "Save item",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Close",
+      "Search catalog for exact model",
+      "Decrease quantity",
+      "Increase quantity",
+      "Working",
+      "Unknown",
+      "Faulty",
+      "Save component"
+    ],
+    "links": [
+      "#s23-my-kit",
+      "#s26-component-search"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Notebook",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S25",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S26",
+    "frameId": "node_2942704961174512670",
+    "sourceTitle": "S26 — Component Search",
+    "purpose": "Component Search",
+    "androidDestination": "Search",
+    "nativeForm": "results",
+    "primaryAction": "Find a part",
+    "secondaryActions": [
+      "clear query"
+    ],
+    "sourceControls": [
+      "Back",
+      "Clear search",
+      "Boards",
+      "Sensors",
+      "Displays",
+      "Power",
+      "Arduino Uno R3 A000066 · ATmega328P · 5V",
+      "Arduino Nano V3 A000005 · ATmega328 · 5V",
+      "ESP32 DevKit V1 ESP-WROOM-32 · Wi-Fi · 3.3V",
+      "Enter manually"
+    ],
+    "links": [
+      "#s23-my-kit",
+      "#s27-component-details",
+      "#s25-add-component"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Advisor",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S26",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S27",
+    "frameId": "node_13261814066678730502",
+    "sourceTitle": "S27 — Component Details",
+    "purpose": "Component Details",
+    "androidDestination": "Kit",
+    "nativeForm": "detail",
+    "primaryAction": "Review exact model",
+    "secondaryActions": [
+      "edit"
+    ],
+    "sourceControls": [
+      "Go back",
+      "Edit ownership"
+    ],
+    "links": [
+      "#s26-component-search",
+      "#s28-edit-component"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.parts",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S27",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S28",
+    "frameId": "node_10112272072776986453",
+    "sourceTitle": "S28 — Edit Quantity, Condition and Ownership",
+    "purpose": "Edit Quantity, Condition and Ownership",
+    "androidDestination": "Kit",
+    "nativeForm": "form",
+    "primaryAction": "Confirm quantity",
+    "secondaryActions": [
+      "remove item"
+    ],
+    "sourceControls": [
+      "Close sheet",
+      "Decrease quantity",
+      "Increase quantity",
+      "Working",
+      "Unknown",
+      "Non-working",
+      "Save changes",
+      "Remove from My Kit"
+    ],
+    "links": [
+      "#s23-my-kit"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.owned",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S28",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S29",
+    "frameId": "node_18157137150961136495",
+    "sourceTitle": "S29 — Required Parts Checklist",
+    "purpose": "Required Parts Checklist",
+    "androidDestination": "Parts",
+    "nativeForm": "checklist",
+    "primaryAction": "Review required items",
+    "secondaryActions": [
+      "open Kit"
+    ],
+    "sourceControls": [
+      "Back to Project Journey",
+      "6mm Tactile Pushbutton 2/2 owned · Unchecked",
+      "Review missing parts"
+    ],
+    "links": [
+      "#s22-project-journey",
+      "#s28-edit-component",
+      "#s30-missing-components"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S29",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S30",
+    "frameId": "node_13189917142997236722",
+    "sourceTitle": "S30 — Missing Components and Shopping List",
+    "purpose": "Missing Components and Shopping List",
+    "androidDestination": "Parts",
+    "nativeForm": "shopping",
+    "primaryAction": "Review missing items",
+    "secondaryActions": [
+      "compare boards"
+    ],
+    "sourceControls": [
+      "Back to Required Parts",
+      "Copy parts list",
+      "Review budget"
+    ],
+    "links": [
+      "#s29-required-parts",
+      "#s31-budget-guardian"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S30",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S31",
+    "frameId": "node_17468790733370283365",
+    "sourceTitle": "S31 — Budget Guardian Overview",
+    "purpose": "Budget Guardian Overview",
+    "androidDestination": "Parts",
+    "nativeForm": "summary",
+    "primaryAction": "Review cost",
+    "secondaryActions": [
+      "open breakdown"
+    ],
+    "sourceControls": [
+      "Back to Missing Parts",
+      "View breakdown"
+    ],
+    "links": [
+      "#s30-missing-components",
+      "#s32-budget-breakdown"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S31",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S32",
+    "frameId": "node_7508630349152723524",
+    "sourceTitle": "S32 — Detailed Budget Breakdown",
+    "purpose": "Detailed Budget Breakdown",
+    "androidDestination": "Parts",
+    "nativeForm": "breakdown",
+    "primaryAction": "Inspect known and unknown prices",
+    "secondaryActions": [
+      "edit kit"
+    ],
+    "sourceControls": [
+      "Back to Budget Guardian",
+      "Review shopping list"
+    ],
+    "links": [
+      "#s31-budget-guardian",
+      "#s30-missing-components"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S32",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S33",
+    "frameId": "node_16880946391833889067",
+    "sourceTitle": "S33 — Budget Exceeded",
+    "purpose": "Budget Exceeded",
+    "androidDestination": "Parts",
+    "nativeForm": "over budget",
+    "primaryAction": "Revise costs",
+    "secondaryActions": [
+      "compare boards"
+    ],
+    "sourceControls": [
+      "Back to Budget Guardian",
+      "Swap to Arduino Uno Reuse owned board (no Wi-Fi)",
+      "Skip optional parts Drop 5V buzzer (~₹45)",
+      "Raise budget limit Keep ESP32 above ₹500",
+      "Revise scope Build offline tally counter",
+      "Review alternatives"
+    ],
+    "links": [
+      "#s31-budget-guardian",
+      "#s34-smart-swap",
+      "#s30-missing-components",
+      "#s05-budget",
+      "#s16-idea-review"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S33",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S34",
+    "frameId": "node_9118773590954732324",
+    "sourceTitle": "S34 — Smart Swap Recommendation",
+    "purpose": "Smart Swap Recommendation",
+    "androidDestination": "Swap",
+    "nativeForm": "recommendation",
+    "primaryAction": "Review alternative",
+    "secondaryActions": [
+      "keep current"
+    ],
+    "sourceControls": [
+      "Back to Budget Check",
+      "Compare options"
+    ],
+    "links": [
+      "#s33-budget-exceeded",
+      "#s35-component-comparison"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Advisor.compatibility",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S34",
+    "evidence": "pilot/screen-swap.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S35",
+    "frameId": "node_10481935968151809160",
+    "sourceTitle": "S35 — Component Comparison",
+    "purpose": "Component Comparison",
+    "androidDestination": "Swap",
+    "nativeForm": "comparison",
+    "primaryAction": "Select board",
+    "secondaryActions": [
+      "check wiring"
+    ],
+    "sourceControls": [
+      "Back to Smart Swap",
+      "ESP32 DevKit ~₹420",
+      "Arduino Uno R3 Owned · ₹0",
+      "Select Arduino Uno R3"
+    ],
+    "links": [
+      "#s34-smart-swap",
+      "#s36-confirm-substitution"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.quote",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S35",
+    "evidence": "pilot/screen-alternative.webp",
+    "status": "associated pilot state"
+  },
+  {
+    "frame": "S36",
+    "frameId": "node_3166334461070444777",
+    "sourceTitle": "S36 — Confirm Substitution and Revised Plan",
+    "purpose": "Confirm Substitution and Revised Plan",
+    "androidDestination": "Swap",
+    "nativeForm": "dialog",
+    "primaryAction": "Confirm revised plan",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Back to Comparison",
+      "Confirm swap",
+      "Keep ESP32"
+    ],
+    "links": [
+      "#s35-component-comparison",
+      "#s22-project-journey"
+    ],
+    "data": "parts, confirmed kit, paise estimates",
+    "logic": "Engine.revision",
+    "stateChecks": "empty kit, invalid quantity, unknown price, incompatible choice",
+    "testId": "K04-S36",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S37",
+    "frameId": "node_6848287147868113912",
+    "sourceTitle": "S37 — Build Overview",
+    "purpose": "Build Overview",
+    "androidDestination": "Workspace",
+    "nativeForm": "overview",
+    "primaryAction": "Continue build",
+    "secondaryActions": [
+      "open project tools"
+    ],
+    "sourceControls": [
+      "Back to Project Journey",
+      "Build history",
+      "1. Power rails DONE",
+      "2 2. 7-Segment display NOW",
+      "Resume step 2"
+    ],
+    "links": [
+      "#s22-project-journey",
+      "#s56-build-history",
+      "#s39-guided-build-step",
+      "#s38-pre-build-safety"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S37",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S38",
+    "frameId": "node_5635924925543216039",
+    "sourceTitle": "S38 — Pre-Build Safety Check",
+    "purpose": "Pre-Build Safety Check",
+    "androidDestination": "Build",
+    "nativeForm": "safety",
+    "primaryAction": "Read precautions",
+    "secondaryActions": [
+      "review parts"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "USB cable unplugged",
+      "9V battery disconnected",
+      "220Ω resistors ready",
+      "Start wiring"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s39-guided-build-step"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S38",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S39",
+    "frameId": "node_11753226469339288112",
+    "sourceTitle": "S39 — Guided Build Step",
+    "purpose": "Guided Build Step",
+    "androidDestination": "Build",
+    "nativeForm": "step",
+    "primaryAction": "Mark step complete",
+    "secondaryActions": [
+      "undo or log"
+    ],
+    "sourceControls": [
+      "Exit guided build",
+      "Troubleshooting help",
+      "AR",
+      "Inspect",
+      "Check step"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s52-troubleshooting-hub",
+      "#s75-ar-intro",
+      "#s40-wiring-inspection",
+      "#s41-step-verification"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S39",
+    "evidence": "pilot/screen-build.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S40",
+    "frameId": "node_685334287387880588",
+    "sourceTitle": "S40 — Wiring Inspection",
+    "purpose": "Wiring Inspection",
+    "androidDestination": "Build",
+    "nativeForm": "inspection",
+    "primaryAction": "Review wiring",
+    "secondaryActions": [
+      "open placement guide"
+    ],
+    "sourceControls": [
+      "Back to Guided Step",
+      "a · D2",
+      "b · D3",
+      "COM",
+      "c · D4",
+      "Looks right"
+    ],
+    "links": [
+      "#s39-guided-build-step",
+      "#s41-step-verification"
+    ],
+    "data": "project, revision, steps",
+    "logic": "VisualRule",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S40",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S41",
+    "frameId": "node_3205738299527793140",
+    "sourceTitle": "S41 — Step Verification",
+    "purpose": "Step Verification",
+    "androidDestination": "Build",
+    "nativeForm": "confirmation",
+    "primaryAction": "Mark student check",
+    "secondaryActions": [
+      "undo"
+    ],
+    "sourceControls": [
+      "Back to Guided Step",
+      "Display straddles trench",
+      "COM wired to GND rail",
+      "Something looks wrong",
+      "Mark step done"
+    ],
+    "links": [
+      "#s39-guided-build-step",
+      "#s43-build-warning",
+      "#s42-checkpoint-saved"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S41",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S42",
+    "frameId": "node_13655777790027482806",
+    "sourceTitle": "S42 — Checkpoint Saved",
+    "purpose": "Checkpoint Saved",
+    "androidDestination": "Build",
+    "nativeForm": "saved",
+    "primaryAction": "Continue",
+    "secondaryActions": [
+      "reopen step"
+    ],
+    "sourceControls": [
+      "Close",
+      "Continue to step 3",
+      "Back to Build"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s39-guided-build-step"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S42",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S43",
+    "frameId": "node_11190838132340875685",
+    "sourceTitle": "S43 — Build Warning",
+    "purpose": "Build Warning",
+    "androidDestination": "Build",
+    "nativeForm": "warning",
+    "primaryAction": "Review constraint",
+    "secondaryActions": [
+      "go back"
+    ],
+    "sourceControls": [
+      "Back",
+      "Fix wiring",
+      "Open troubleshooting"
+    ],
+    "links": [
+      "#s41-step-verification",
+      "#s40-wiring-inspection",
+      "#s52-troubleshooting-hub"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S43",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S44",
+    "frameId": "node_3628222025019151918",
+    "sourceTitle": "S44 — Bench Testing",
+    "purpose": "Bench Testing",
+    "androidDestination": "Build",
+    "nativeForm": "test",
+    "primaryAction": "Record observation",
+    "secondaryActions": [
+      "open troubleshooting"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "Report test issue",
+      "Tap +1",
+      "Segments light evenly",
+      "Button increments +1",
+      "Issue",
+      "All tests pass"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s46-test-issue",
+      "#s45-test-pass"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S44",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S45",
+    "frameId": "node_4604939930036845322",
+    "sourceTitle": "S45 — Test Pass",
+    "purpose": "Test Pass",
+    "androidDestination": "Journal",
+    "nativeForm": "result",
+    "primaryAction": "Log observed pass",
+    "secondaryActions": [
+      "edit notes"
+    ],
+    "sourceControls": [
+      "Close",
+      "Open Code Studio"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s47-code-overview"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S45",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S46",
+    "frameId": "node_128372139570937459",
+    "sourceTitle": "S46 — Test Issue",
+    "purpose": "Test Issue",
+    "androidDestination": "Troubleshoot",
+    "nativeForm": "issue",
+    "primaryAction": "Select symptom",
+    "secondaryActions": [
+      "log observation"
+    ],
+    "sourceControls": [
+      "Back to Bench Test",
+      "Count jumps +2 or +3",
+      "Display stays dark",
+      "Wrong digit segments",
+      "Button unresponsive",
+      "Diagnose issue"
+    ],
+    "links": [
+      "#s44-bench-testing",
+      "#s53-guided-diagnostics"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S46",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S47",
+    "frameId": "node_9705203286430458725",
+    "sourceTitle": "S47 — Code Overview",
+    "purpose": "Code Overview",
+    "androidDestination": "Code",
+    "nativeForm": "overview",
+    "primaryAction": "Inspect target",
+    "secondaryActions": [
+      "edit code"
+    ],
+    "sourceControls": [
+      "Back to Project Journey",
+      "Export sketch",
+      "01 Pin map D2–D8 · BTN D9",
+      "02 Debounce 50ms filter",
+      "03 Digit table 0–9 cathode bits",
+      "Edit sketch"
+    ],
+    "links": [
+      "#s22-project-journey",
+      "#s51-export-sketch",
+      "#s49-code-explanation",
+      "#s48-code-editor"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S47",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S48",
+    "frameId": "node_13741547131449785703",
+    "sourceTitle": "S48 — Code Editor",
+    "purpose": "Code Editor",
+    "androidDestination": "Code",
+    "nativeForm": "editor",
+    "primaryAction": "Save snippet",
+    "secondaryActions": [
+      "copy code"
+    ],
+    "sourceControls": [
+      "Back to Code Overview",
+      "Explain code",
+      "Decrease debounce -",
+      "Increase debounce +",
+      "Explain",
+      "Check syntax"
+    ],
+    "links": [
+      "#s47-code-overview",
+      "#s49-code-explanation",
+      "#s50-code-compile"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S48",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S49",
+    "frameId": "node_10802854372549830605",
+    "sourceTitle": "S49 — Code Explanation",
+    "purpose": "Code Explanation",
+    "androidDestination": "Code",
+    "nativeForm": "detail",
+    "primaryAction": "Review pins and libraries",
+    "secondaryActions": [
+      "return"
+    ],
+    "sourceControls": [
+      "Back to Editor",
+      "Back to editor"
+    ],
+    "links": [
+      "#s48-code-editor"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Engine",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S49",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S50",
+    "frameId": "node_3426768823250831119",
+    "sourceTitle": "S50 — Code Compile Check",
+    "purpose": "Code Compile Check",
+    "androidDestination": "Code",
+    "nativeForm": "external",
+    "primaryAction": "Review external build target",
+    "secondaryActions": [
+      "copy source"
+    ],
+    "sourceControls": [
+      "Back to Editor",
+      "Export sketch"
+    ],
+    "links": [
+      "#s48-code-editor",
+      "#s51-export-sketch"
+    ],
+    "data": "project, revision, steps",
+    "logic": "External compiler only",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S50",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S51",
+    "frameId": "node_1153446545170054374",
+    "sourceTitle": "S51 — Export Sketch",
+    "purpose": "Export Sketch",
+    "androidDestination": "Code",
+    "nativeForm": "export",
+    "primaryAction": "Copy sketch",
+    "secondaryActions": [
+      "return"
+    ],
+    "sourceControls": [
+      "Back",
+      "Copy code COPIED",
+      "Share .ino file",
+      "Done"
+    ],
+    "links": [
+      "#s50-code-compile",
+      "#s47-code-overview"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Clipboard",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S51",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S52",
+    "frameId": "node_12991039510744154284",
+    "sourceTitle": "S52 — Troubleshooting Hub",
+    "purpose": "Troubleshooting Hub",
+    "androidDestination": "Troubleshoot",
+    "nativeForm": "hub",
+    "primaryAction": "Select symptom",
+    "secondaryActions": [
+      "review parts"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "Count jumps +2 or +3",
+      "Display stays dark",
+      "Check pin wiring",
+      "Start guided check"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s53-guided-diagnostics",
+      "#s54-signal-pin-check"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S52",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S53",
+    "frameId": "node_18013093381060909070",
+    "sourceTitle": "S53 — Guided Diagnostics",
+    "purpose": "Guided Diagnostics",
+    "androidDestination": "Troubleshoot",
+    "nativeForm": "diagnostics",
+    "primaryAction": "Choose observation",
+    "secondaryActions": [
+      "record"
+    ],
+    "sourceControls": [
+      "Back",
+      "Counts +1 now",
+      "Still jumps — check pins"
+    ],
+    "links": [
+      "#s52-troubleshooting-hub",
+      "#s55-fix-applied",
+      "#s54-signal-pin-check"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S53",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S54",
+    "frameId": "node_16203386569752418812",
+    "sourceTitle": "S54 — Signal & Pin Check",
+    "purpose": "Signal & Pin Check",
+    "androidDestination": "Troubleshoot",
+    "nativeForm": "signal",
+    "primaryAction": "Review pin path",
+    "secondaryActions": [
+      "retest"
+    ],
+    "sourceControls": [
+      "Back",
+      "D9 (BTN)",
+      "D2–D8",
+      "GND",
+      "Apply fix"
+    ],
+    "links": [
+      "#s53-guided-diagnostics",
+      "#s55-fix-applied"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Advisor",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S54",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S55",
+    "frameId": "node_193769911773289285",
+    "sourceTitle": "S55 — Fix Applied",
+    "purpose": "Fix Applied",
+    "androidDestination": "Troubleshoot",
+    "nativeForm": "retest",
+    "primaryAction": "Record retest",
+    "secondaryActions": [
+      "return"
+    ],
+    "sourceControls": [
+      "Close",
+      "Retest on bench"
+    ],
+    "links": [
+      "#s37-build-overview",
+      "#s44-bench-testing"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S55",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S56",
+    "frameId": "node_18172575595104266228",
+    "sourceTitle": "S56 — Build History & Notes",
+    "purpose": "Build History & Notes",
+    "androidDestination": "Journal",
+    "nativeForm": "history",
+    "primaryAction": "Add note",
+    "secondaryActions": [
+      "read history"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "Save note"
+    ],
+    "links": [
+      "#s37-build-overview"
+    ],
+    "data": "project, revision, steps",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S56",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S57",
+    "frameId": "node_7368705785070576571",
+    "sourceTitle": "S57 — Interactive Lab Home",
+    "purpose": "Interactive Lab Home",
+    "androidDestination": "Lab",
+    "nativeForm": "selector",
+    "primaryAction": "Select experiment",
+    "secondaryActions": [
+      "return"
+    ],
+    "sourceControls": [
+      "Back to Workshop",
+      "Open Lens",
+      "All (7)",
+      "Circuits",
+      "Signals",
+      "Logic",
+      "Sensors",
+      "SIM 01 · CIRCUITS Ohm's Law & LED Limiter V = I × R · 20mA safe",
+      "SIM 02 Voltage Divider Vout · ADC",
+      "SIM 03 RC Time Constant τ = R × C",
+      "SIM 04 PWM Duty Cycle 0–100% · Hz",
+      "SIM 05 Logic Gates Lab AND · OR · XOR",
+      "SIM 06 NPN Switch Ib → Ic Driver",
+      "SIM 07 Ultrasonic Echo HC-SR04 · cm"
+    ],
+    "links": [
+      "#s19-workshop-home",
+      "#s67-lens-intro",
+      "#s58-experiment-intro",
+      "#s60-voltage-divider",
+      "#s61-rc-charging",
+      "#s62-pwm-duty-cycle",
+      "#s63-logic-gates",
+      "#s64-transistor-switch",
+      "#s65-ultrasonic-sensor"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Experiments",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S57",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S58",
+    "frameId": "node_335780049230135304",
+    "sourceTitle": "S58 — Experiment Introduction",
+    "purpose": "Experiment Introduction",
+    "androidDestination": "Lab",
+    "nativeForm": "overview",
+    "primaryAction": "Review assumptions",
+    "secondaryActions": [
+      "adjust values"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Launch Interactive Lab"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s59-ohms-law-led"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Experiments",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S58",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S59",
+    "frameId": "node_13528908693254796758",
+    "sourceTitle": "S59 — Ohm's Law & LED Limiter",
+    "purpose": "Ohm's Law & LED Limiter",
+    "androidDestination": "Lab",
+    "nativeForm": "simulation",
+    "primaryAction": "Change resistor",
+    "secondaryActions": [
+      "record value"
+    ],
+    "sourceControls": [
+      "Back",
+      "Save observation",
+      "3.3V",
+      "5.0V",
+      "9.0V",
+      "12V",
+      "Red 2.0V",
+      "Grn 2.2V",
+      "Blu 3.2V"
+    ],
+    "links": [
+      "#s58-experiment-intro",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "LED current",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S59",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S60",
+    "frameId": "node_8452185564318117390",
+    "sourceTitle": "S60 — Voltage Divider & Sensor Bias",
+    "purpose": "Voltage Divider & Sensor Bias",
+    "androidDestination": "Lab",
+    "nativeForm": "simulation",
+    "primaryAction": "Adjust divider",
+    "secondaryActions": [
+      "reset"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "3.3V",
+      "5.0V",
+      "50/50",
+      "LDR Dark",
+      "LDR Bright"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Voltage divider",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S60",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S61",
+    "frameId": "node_8760897402368214842",
+    "sourceTitle": "S61 — RC Charging & Time Constant",
+    "purpose": "RC Charging & Time Constant",
+    "androidDestination": "Lab",
+    "nativeForm": "gap",
+    "primaryAction": "Review RC proposal",
+    "secondaryActions": [
+      "no current solver"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "Charge (0→5V)",
+      "Discharge (5→0V)"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Not implemented",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S61",
+    "evidence": null,
+    "status": "solver gap"
+  },
+  {
+    "frame": "S62",
+    "frameId": "node_16213218540289123666",
+    "sourceTitle": "S62 — PWM Duty Cycle & Motor Dimmer",
+    "purpose": "PWM Duty Cycle & Motor Dimmer",
+    "androidDestination": "Lab",
+    "nativeForm": "simulation",
+    "primaryAction": "Adjust duty",
+    "secondaryActions": [
+      "record average"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "0%",
+      "25%",
+      "50%",
+      "90%",
+      "490 Hz",
+      "1 kHz",
+      "5 kHz"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "PWM average",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S62",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S63",
+    "frameId": "node_5031054705981237728",
+    "sourceTitle": "S63 — Logic Gates & Truth Table Lab",
+    "purpose": "Logic Gates & Truth Table Lab",
+    "androidDestination": "Lab",
+    "nativeForm": "simulation",
+    "primaryAction": "Toggle inputs",
+    "secondaryActions": [
+      "record outputs"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "AND",
+      "OR",
+      "NAND",
+      "XOR",
+      "A: 0",
+      "B: 1"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Logic gates",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S63",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S64",
+    "frameId": "node_1754212997066552534",
+    "sourceTitle": "S64 — NPN Transistor Switch",
+    "purpose": "NPN Transistor Switch",
+    "androidDestination": "Lab",
+    "nativeForm": "gap",
+    "primaryAction": "Review transistor proposal",
+    "secondaryActions": [
+      "no current solver"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "1 kΩ",
+      "10 kΩ",
+      "47 kΩ"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Not implemented",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S64",
+    "evidence": null,
+    "status": "solver gap"
+  },
+  {
+    "frame": "S65",
+    "frameId": "node_13767151237623677750",
+    "sourceTitle": "S65 — Ultrasonic Distance & Alert",
+    "purpose": "Ultrasonic Distance & Alert",
+    "androidDestination": "Lab",
+    "nativeForm": "gap",
+    "primaryAction": "Review range plan",
+    "secondaryActions": [
+      "no distance solver"
+    ],
+    "sourceControls": [
+      "Back to Lab",
+      "Save observation",
+      "20cm",
+      "30cm",
+      "50cm",
+      "cm"
+    ],
+    "links": [
+      "#s57-lab-home",
+      "#s66-simulation-results"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Range plan only",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S65",
+    "evidence": null,
+    "status": "solver gap"
+  },
+  {
+    "frame": "S66",
+    "frameId": "node_6899215419760460421",
+    "sourceTitle": "S66 — Simulation Results & Observations",
+    "purpose": "Simulation Results & Observations",
+    "androidDestination": "Lab",
+    "nativeForm": "observations",
+    "primaryAction": "Record simulation",
+    "secondaryActions": [
+      "reset inputs"
+    ],
+    "sourceControls": [
+      "Back to simulation",
+      "Safe current below 20 mA",
+      "Higher R dims LED & lowers heat",
+      "All Labs",
+      "Save to Journal"
+    ],
+    "links": [
+      "#s59-ohms-law-led",
+      "#s57-lab-home",
+      "#s81-project-journal"
+    ],
+    "data": "experiment inputs, outputs and assumptions",
+    "logic": "Experiments",
+    "stateChecks": "bounds, reset, unsupported solver",
+    "testId": "K04-S66",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S67",
+    "frameId": "node_684561949671374834",
+    "sourceTitle": "S67 — Lens Introduction",
+    "purpose": "Lens Introduction",
+    "androidDestination": "LensActivity",
+    "nativeForm": "entry",
+    "primaryAction": "Start analysis",
+    "secondaryActions": [
+      "choose manually"
+    ],
+    "sourceControls": [
+      "Back to My Kit",
+      "Continue to Camera",
+      "Add part manually instead"
+    ],
+    "links": [
+      "#s23-my-kit",
+      "#s68-camera-permission",
+      "#s25-add-component"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "CameraX",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S67",
+    "evidence": "pilot/screen-lens.webp",
+    "status": "pilot"
+  },
+  {
+    "frame": "S68",
+    "frameId": "node_11752188079629278492",
+    "sourceTitle": "S68 — Camera Permission",
+    "purpose": "Camera Permission",
+    "androidDestination": "LensActivity",
+    "nativeForm": "permission",
+    "primaryAction": "Grant access",
+    "secondaryActions": [
+      "decline"
+    ],
+    "sourceControls": [
+      "Back",
+      "While using the app",
+      "Only this time",
+      "Don't allow",
+      "Add Component Manually"
+    ],
+    "links": [
+      "#s67-lens-intro",
+      "#s69-live-scanning",
+      "#s25-add-component"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "Android permission",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S68",
+    "evidence": "pilot/screen-permission.webp",
+    "status": "associated pilot state"
+  },
+  {
+    "frame": "S69",
+    "frameId": "node_7108316501998646734",
+    "sourceTitle": "S69 — Live Component Scanning",
+    "purpose": "Live Component Scanning",
+    "androidDestination": "LensActivity",
+    "nativeForm": "live",
+    "primaryAction": "Centre one part",
+    "secondaryActions": [
+      "stop or add manually"
+    ],
+    "sourceControls": [
+      "Close Lens",
+      "Toggle flashlight",
+      "Manual",
+      "Capture component",
+      "Search"
+    ],
+    "links": [
+      "#s67-lens-intro",
+      "#s25-add-component",
+      "#s70-recognition-processing",
+      "#s26-component-search"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "CameraX",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S69",
+    "evidence": "pilot/screen-lens-live.webp",
+    "status": "associated pilot state"
+  },
+  {
+    "frame": "S70",
+    "frameId": "node_3546323728393048600",
+    "sourceTitle": "S70 — Recognition Processing",
+    "purpose": "Recognition Processing",
+    "androidDestination": "LensActivity",
+    "nativeForm": "processing",
+    "primaryAction": "Wait for inference",
+    "secondaryActions": [
+      "stop"
+    ],
+    "sourceControls": [
+      "Cancel scan",
+      "Preview Match",
+      "Preview Uncertain",
+      "Cancel"
+    ],
+    "links": [
+      "#s69-live-scanning",
+      "#s71-component-family",
+      "#s72-unrecognized-component"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "LensModel",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S70",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S71",
+    "frameId": "node_8920553895780771992",
+    "sourceTitle": "S71 — Component Family Result",
+    "purpose": "Component Family Result",
+    "androidDestination": "LensActivity",
+    "nativeForm": "suggestion",
+    "primaryAction": "Review category",
+    "secondaryActions": [
+      "retake"
+    ],
+    "sourceControls": [
+      "Rescan",
+      "Confirm Exact Model",
+      "Not a resistor"
+    ],
+    "links": [
+      "#s69-live-scanning",
+      "#s73-model-confirmation",
+      "#s72-unrecognized-component"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "LensModel.Filter",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S71",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S72",
+    "frameId": "node_13893001291582711429",
+    "sourceTitle": "S72 — Uncertain or Unrecognized Component",
+    "purpose": "Uncertain or Unrecognized Component",
+    "androidDestination": "LensActivity",
+    "nativeForm": "uncertain",
+    "primaryAction": "Improve view",
+    "secondaryActions": [
+      "choose manually"
+    ],
+    "sourceControls": [
+      "Back to scanner",
+      "Try Scanning Again",
+      "Add Manually",
+      "Search Parts"
+    ],
+    "links": [
+      "#s69-live-scanning",
+      "#s25-add-component",
+      "#s26-component-search"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "LensModel.Filter",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S72",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S73",
+    "frameId": "node_17946189855789822257",
+    "sourceTitle": "S73 — Exact Component Model Confirmation",
+    "purpose": "Exact Component Model Confirmation",
+    "androidDestination": "Kit",
+    "nativeForm": "confirmation",
+    "primaryAction": "Select exact model",
+    "secondaryActions": [
+      "edit"
+    ],
+    "sourceControls": [
+      "Back to family result",
+      "220 Ω Resistor Red · Red · Brown · Gold 0.25W · ±5% Carbon Film",
+      "2.2 kΩ Resistor Red · Red · Red · Gold 0.25W · ±5% Carbon Film",
+      "10 kΩ Resistor Brown · Black · Orange · Gold 0.25W · ±5% Carbon Film",
+      "Use Selected Part",
+      "None of these · Enter manually"
+    ],
+    "links": [
+      "#s71-component-family",
+      "#s74-confirm-add-kit",
+      "#s25-add-component"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "Engine.parts",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S73",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S74",
+    "frameId": "node_5327402493193574755",
+    "sourceTitle": "S74 — Confirm & Add to My Kit",
+    "purpose": "Confirm & Add to My Kit",
+    "androidDestination": "Kit",
+    "nativeForm": "dialog",
+    "primaryAction": "Confirm and save",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Back",
+      "Decrease quantity",
+      "Increase quantity",
+      "New",
+      "Tested OK",
+      "Salvaged",
+      "Save to My Kit"
+    ],
+    "links": [
+      "#s73-model-confirmation",
+      "#s23-my-kit"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "Notebook",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S74",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S75",
+    "frameId": "node_2467782172032409568",
+    "sourceTitle": "S75 — AR Guidance Introduction",
+    "purpose": "AR Guidance Introduction",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "entry",
+    "primaryAction": "Check availability",
+    "secondaryActions": [
+      "manual guide"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "Start AR guidance",
+      "Use manual guide"
+    ],
+    "links": [
+      "#s39-guided-build-step",
+      "#s76-ar-compatibility",
+      "#s80-manual-guidance"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "VisualRule",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S75",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S76",
+    "frameId": "node_1168622787542988768",
+    "sourceTitle": "S76 — AR Device Compatibility",
+    "purpose": "AR Device Compatibility",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "device check",
+    "primaryAction": "Check AR service",
+    "secondaryActions": [
+      "manual guide"
+    ],
+    "sourceControls": [
+      "Back",
+      "Supported",
+      "AR Unavailable",
+      "Update Needed",
+      "Unsupported",
+      "No Camera",
+      "Continue",
+      "Use manual guide"
+    ],
+    "links": [
+      "#s75-ar-intro",
+      "#s77-ar-placement",
+      "#s80-manual-guidance"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "ARCore",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S76",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S77",
+    "frameId": "node_16032351382501057456",
+    "sourceTitle": "S77 — AR Surface Detection & Placement",
+    "purpose": "AR Surface Detection & Placement",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "tracking",
+    "primaryAction": "Find print",
+    "secondaryActions": [
+      "stop AR"
+    ],
+    "sourceControls": [
+      "Close AR",
+      "Switch to manual guide",
+      "Place guide",
+      "Use manual guide instead"
+    ],
+    "links": [
+      "#s75-ar-intro",
+      "#s80-manual-guidance",
+      "#s78-ar-guided-assembly"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "Marker only",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S77",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S78",
+    "frameId": "node_4011268365787983145",
+    "sourceTitle": "S78 — AR Guided Assembly",
+    "purpose": "AR Guided Assembly",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "guidance",
+    "primaryAction": "Read instructions",
+    "secondaryActions": [
+      "manual review"
+    ],
+    "sourceControls": [
+      "Exit AR guidance",
+      "Report tracking lost",
+      "Manual guide",
+      "Previous step",
+      "Confirm step",
+      "Next step"
+    ],
+    "links": [
+      "#s77-ar-placement",
+      "#s79-ar-tracking-lost",
+      "#s80-manual-guidance"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "VisualRule",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S78",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S79",
+    "frameId": "node_9592075169584868773",
+    "sourceTitle": "S79 — AR Tracking Lost & Recovery",
+    "purpose": "AR Tracking Lost & Recovery",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "lost",
+    "primaryAction": "Find print again",
+    "secondaryActions": [
+      "stop AR"
+    ],
+    "sourceControls": [
+      "Close",
+      "Try again",
+      "Use manual guide"
+    ],
+    "links": [
+      "#s78-ar-guided-assembly",
+      "#s77-ar-placement",
+      "#s80-manual-guidance"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "VisualRule",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S79",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S80",
+    "frameId": "node_1622158309452148851",
+    "sourceTitle": "S80 — Manual Non-AR Guidance",
+    "purpose": "Manual Non-AR Guidance",
+    "androidDestination": "PlacementActivity",
+    "nativeForm": "manual",
+    "primaryAction": "Confirm hand check",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Back to Build",
+      "Toggle diagram zoom",
+      "I seated both resistor leads",
+      "Previous step",
+      "Continue assembly",
+      "Next step"
+    ],
+    "links": [
+      "#s39-guided-build-step"
+    ],
+    "data": "camera consent, transient inference or tracking, confirmed model",
+    "logic": "VisualRule",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S80",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S81",
+    "frameId": "node_12967067327003180999",
+    "sourceTitle": "S81 — Project Journal",
+    "purpose": "Project Journal",
+    "androidDestination": "Journal",
+    "nativeForm": "timeline",
+    "primaryAction": "Read observations",
+    "secondaryActions": [
+      "add note"
+    ],
+    "sourceControls": [
+      "Back to Project",
+      "Revision history",
+      "Evidence (3)",
+      "Preview empty",
+      "Add observation"
+    ],
+    "links": [
+      "#s22-project-journey",
+      "#s84-revision-history",
+      "#s83-project-evidence",
+      "#s82-add-observation"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Notebook",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S81",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S82",
+    "frameId": "node_8743983751367896940",
+    "sourceTitle": "S82 — Add Observation Record",
+    "purpose": "Add Observation Record",
+    "androidDestination": "Journal",
+    "nativeForm": "form",
+    "primaryAction": "Save observation",
+    "secondaryActions": [
+      "tag as test"
+    ],
+    "sourceControls": [
+      "Discard and go back",
+      "Physical",
+      "Simulated",
+      "Note",
+      "Measurement & Step (Optional)",
+      "Attach photo or snapshot",
+      "Save observation"
+    ],
+    "links": [
+      "#s81-project-journal",
+      "#s83-project-evidence"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Notebook",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S82",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S83",
+    "frameId": "node_1134345022601519590",
+    "sourceTitle": "S83 — Project Evidence & Attachments",
+    "purpose": "Project Evidence & Attachments",
+    "androidDestination": "Journal",
+    "nativeForm": "attachment",
+    "primaryAction": "Choose image",
+    "secondaryActions": [
+      "open reference"
+    ],
+    "sourceControls": [
+      "Back to Journal",
+      "Empty",
+      "Remove Bench Test #1",
+      "Remove D9 Wiring",
+      "Remove 13.6 mA Check",
+      "Add evidence"
+    ],
+    "links": [
+      "#s81-project-journal",
+      "#s82-add-observation"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Document provider",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S83",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S84",
+    "frameId": "node_1847005866452806598",
+    "sourceTitle": "S84 — Revision History",
+    "purpose": "Revision History",
+    "androidDestination": "Workspace",
+    "nativeForm": "history",
+    "primaryAction": "Inspect revision",
+    "secondaryActions": [
+      "restore"
+    ],
+    "sourceControls": [
+      "Back to Journal",
+      "Inspect & restore"
+    ],
+    "links": [
+      "#s81-project-journal",
+      "#s85-restore-confirmation"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Snapshots",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S84",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S85",
+    "frameId": "node_3478027474578521721",
+    "sourceTitle": "S85 — Restore & Recovery Confirmation",
+    "purpose": "Restore & Recovery Confirmation",
+    "androidDestination": "Workspace",
+    "nativeForm": "dialog",
+    "primaryAction": "Confirm restore",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Back to revisions",
+      "Restore selected version",
+      "Keep current version"
+    ],
+    "links": [
+      "#s84-revision-history",
+      "#s22-project-journey"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Snapshots",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S85",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S86",
+    "frameId": "node_13843216571804684999",
+    "sourceTitle": "S86 — Project Completion Review",
+    "purpose": "Project Completion Review",
+    "androidDestination": "Build",
+    "nativeForm": "completion",
+    "primaryAction": "Review evidence",
+    "secondaryActions": [
+      "undo"
+    ],
+    "sourceControls": [
+      "Back to Project",
+      "Pending",
+      "Complete project"
+    ],
+    "links": [
+      "#s22-project-journey",
+      "#s87-project-showcase"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Notebook",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S86",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S87",
+    "frameId": "node_15191256266406828995",
+    "sourceTitle": "S87 — Project Showcase",
+    "purpose": "Project Showcase",
+    "androidDestination": "Showcase",
+    "nativeForm": "screen",
+    "primaryAction": "Review portfolio",
+    "secondaryActions": [
+      "copy summary"
+    ],
+    "sourceControls": [
+      "Back",
+      "Edit project journal",
+      "3 files",
+      "Journal",
+      "Export project"
+    ],
+    "links": [
+      "#s08-today-completed-final",
+      "#s81-project-journal",
+      "#s83-project-evidence",
+      "#s88-report-export"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "WorkshopTools",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S87",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S88",
+    "frameId": "node_9143167591292946965",
+    "sourceTitle": "S88 — Report & Portfolio Export",
+    "purpose": "Report & Portfolio Export",
+    "androidDestination": "Showcase",
+    "nativeForm": "export",
+    "primaryAction": "Export project",
+    "secondaryActions": [
+      "copy text"
+    ],
+    "sourceControls": [
+      "Back to Showcase",
+      "Overview",
+      "Parts",
+      "Build & Code",
+      "Observations",
+      "PDF",
+      "Markdown",
+      "Bundle",
+      "Export report"
+    ],
+    "links": [
+      "#s87-project-showcase"
+    ],
+    "data": "project, revisions, local notes and image references",
+    "logic": "Document provider",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S88",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S89",
+    "frameId": "node_17766691315323364602",
+    "sourceTitle": "S89 — You: Personal Workspace",
+    "purpose": "You: Personal Workspace",
+    "androidDestination": "You",
+    "nativeForm": "screen",
+    "primaryAction": "Open preferences",
+    "secondaryActions": [
+      "review history"
+    ],
+    "sourceControls": [
+      "Workspace preferences",
+      "Completed Showcases",
+      "Project History",
+      "Preferences & Accessibility",
+      "Local Data & Storage",
+      "System states",
+      "Today",
+      "Explore",
+      "Workshop",
+      "You"
+    ],
+    "links": [
+      "#s90-preferences-accessibility",
+      "#s87-project-showcase",
+      "#s56-build-history",
+      "#s91-local-data",
+      "#s92-offline-state",
+      "#s07-today-active-final",
+      "#s09-explore",
+      "#s19-workshop-home",
+      "#s89-you-workspace"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Notebook",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S89",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S90",
+    "frameId": "node_1984065859525061140",
+    "sourceTitle": "S90 — Preferences & Accessibility",
+    "purpose": "Preferences & Accessibility",
+    "androidDestination": "Preferences",
+    "nativeForm": "settings",
+    "primaryAction": "Save options",
+    "secondaryActions": [
+      "reduce effects"
+    ],
+    "sourceControls": [
+      "Back to You",
+      "Project interests IoT, ECE",
+      "Experience level Beginner",
+      "Default budget ₹500 / build",
+      "Reduce motion",
+      "Always show manual guide"
+    ],
+    "links": [
+      "#s89-you-workspace",
+      "#s03-interests-final",
+      "#s04-experience-final",
+      "#s05-budget-final"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Profile",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S90",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S91",
+    "frameId": "node_10688873738717444200",
+    "sourceTitle": "S91 — Local Data & Storage",
+    "purpose": "Local Data & Storage",
+    "androidDestination": "You",
+    "nativeForm": "storage",
+    "primaryAction": "Open app settings",
+    "secondaryActions": [
+      "retry save"
+    ],
+    "sourceControls": [
+      "Back to You",
+      "Export local backup ZIP / PDF",
+      "Clear temporary files Free 5.2 MB",
+      "Reset device workspace",
+      "Yes, erase local data",
+      "Cancel"
+    ],
+    "links": [
+      "#s89-you-workspace",
+      "#s88-report-export"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Android settings",
+    "stateChecks": "empty history, write failure, cancel, revoked image access",
+    "testId": "K04-S91",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S92",
+    "frameId": "node_15241230174289366448",
+    "sourceTitle": "S92 — Offline / No Internet",
+    "purpose": "Offline / No Internet",
+    "androidDestination": "You",
+    "nativeForm": "offline",
+    "primaryAction": "Use bundled tools",
+    "secondaryActions": [
+      "return"
+    ],
+    "sourceControls": [
+      "Back",
+      "Full screen",
+      "Banner",
+      "Continue offline",
+      "Try again",
+      "Retry"
+    ],
+    "links": [
+      "#s07-today-active-final"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Offline by default",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S92",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S93",
+    "frameId": "node_11884876993949925224",
+    "sourceTitle": "S93 — Slow Connection / Loading",
+    "purpose": "Slow Connection / Loading",
+    "androidDestination": "Welcome",
+    "nativeForm": "loading",
+    "primaryAction": "Wait for local read",
+    "secondaryActions": [
+      "retry if failed"
+    ],
+    "sourceControls": [
+      "Cancel loading",
+      "Shimmer",
+      "Reduced",
+      "Continue offline",
+      "Retry",
+      "Cancel"
+    ],
+    "links": [
+      "#s09-explore",
+      "#s92-offline-state"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S93",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S94",
+    "frameId": "node_14202799005994553589",
+    "sourceTitle": "S94 — Content Unavailable",
+    "purpose": "Content Unavailable",
+    "androidDestination": "Projects",
+    "nativeForm": "missing",
+    "primaryAction": "Return to projects",
+    "secondaryActions": [
+      "open another"
+    ],
+    "sourceControls": [
+      "Back to Today",
+      "Project",
+      "Part",
+      "Step",
+      "Return to projects",
+      "Go to Today"
+    ],
+    "links": [
+      "#s07-today-active-final",
+      "#s20-my-projects"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Notebook",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S94",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S95",
+    "frameId": "node_12903120672650785768",
+    "sourceTitle": "S95 — Unexpected Error & Recovery",
+    "purpose": "Unexpected Error & Recovery",
+    "androidDestination": "Welcome",
+    "nativeForm": "recovery",
+    "primaryAction": "Review previous copy",
+    "secondaryActions": [
+      "cancel"
+    ],
+    "sourceControls": [
+      "Return to safe screen",
+      "Load",
+      "Export",
+      "Camera",
+      "Technical details",
+      "Try again"
+    ],
+    "links": [
+      "#s07-today-active-final"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Snapshots",
+    "stateChecks": "local loading, missing or invalid content, back",
+    "testId": "K04-S95",
+    "evidence": null,
+    "status": "design pending owner approval"
+  },
+  {
+    "frame": "S96",
+    "frameId": "node_7087767655263753815",
+    "sourceTitle": "S96 — Permission Denied / Unavailable",
+    "purpose": "Permission Denied / Unavailable",
+    "androidDestination": "LensActivity",
+    "nativeForm": "permission",
+    "primaryAction": "Retry access",
+    "secondaryActions": [
+      "choose manually"
+    ],
+    "sourceControls": [
+      "Close",
+      "Camera",
+      "ARCore",
+      "Storage",
+      "Open Android Settings",
+      "Add component manually"
+    ],
+    "links": [
+      "#s07-today-active-final",
+      "#s25-add-component"
+    ],
+    "data": "local profile and preferences",
+    "logic": "Android permission",
+    "stateChecks": "denial, unavailable, stale result, manual route",
+    "testId": "K04-S96",
+    "evidence": "pilot/screen-denied.webp",
+    "status": "associated pilot state"
+  }
+]

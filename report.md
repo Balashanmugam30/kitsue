@@ -1,3 +1,13 @@
+# Kitsue Spark Studio · K04-C · Conditional pass
+
+1 January 2027 · [Pilot and verification](reports/K04/Spark/PILOT.md) · [Native gallery and recordings](reports/K04/Spark/pilot/README.md) · [Frame coverage](reports/K04/Spark/coverage.md) · [Execution state](reports/K04/Spark/STATE.md)
+
+The owner confirmed the 96 design references and added a shared theme requirement for pages without a dedicated design. Eight pilot views are ready for review. All existing routes inherit Spark White and use matching artwork. The 30 project keys resolve to original Spark illustrations. The exact printed tracking reference is preserved.
+
+Version 0.4.1 (6) was installed and verified on Kitsue_K01. 29 JVM and five emulator tests passed. Both [app](https://github.com/Balashanmugam30/kitsue/actions/runs/53106125832) and [instrumentation](https://github.com/Balashanmugam30/kitsue/actions/runs/53106424141) commits passed CI. Memory and frame pacing need work. Physical camera, AR, bench and assistive-technology acceptance are pending. Broader design implementation awaits visual approval.
+
+---
+
 # Kitsue K03 · Conditional pass
 
 29 December 2026 · [Evidence gallery](reports/K03/evidence/README.md) · [Regression results](reports/K03/test-results.md) · [Release decision](reports/K03/release-readiness.md) · [Phone and bench checklist](reports/K03/physical-validation-checklist.md)
