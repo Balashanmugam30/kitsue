@@ -1,3 +1,46 @@
+# Kitsue Spark Studio · K04-C visual correction
+
+2 January 2027 · [Android comparison](reports/K04/Spark/correction/README.md) · [Offline viewer](reports/K04/Spark/correction/index.html) · [Frame coverage](reports/K04/Spark/coverage.md) · [Checkpoint](reports/K04/Spark/STATE.md)
+
+**Awaiting owner review.** The owner rejected the pilot at `0ce0aaddc23b3f09d3398dfce258735189c05dd1`. Stitch defines the inventory, workflows and required content. The eight pilot screens have their own compositions. No source regeneration, broader rollout, production authentication, deployment or K05 work.
+
+## Changes
+
+- The native layouts now include a continuous launch scene, a character-led welcome, the current task on Today, an illustrated Explore list, a Workshop progress dial, an interactive comparison, a technical drawing surface and a dedicated Lens framing view. The next step stays visible. Step lists and explanations open on demand.
+- Pip retains the same character and launcher. New gestures respond to board choices, camera denial, saves and completion. Animation pauses when hidden. Reduced motion skips the launch transition.
+- A small reusable gradient bitmap supplies the background. The launch view hides the page below it and hands over directly. Small Pip poses share a half-size body. Welcome uses full resolution. Thumbnails decode at sampled sizes on the existing worker. Its image cache has a 6 MiB budget. Spotlight loads on expansion, and the dock updates only the changed selections.
+- No edits to the 96-frame manifest, project knowledge, local storage format, recognition model, ownership checks, cost arithmetic or the printed AR target.
+
+## Verification
+
+[Android commit 934ce20](https://github.com/Balashanmugam30/kitsue/commit/934ce20ceb77dced3e8d01ad0587490365f76189) is on `k04/pulse-final-experience`. [GitHub Actions](https://github.com/Balashanmugam30/kitsue/actions/runs/53190021694) passed both native and contracts-and-api. The follow-up evidence commit changes documentation and reports only. The workflow excludes those paths.
+
+The standard debug APK is `apps/android/app/build/outputs/apk/debug/app-debug.apk`, version 0.4.1 (6), 8,464,105 bytes, SHA-256 `A217E5A92A821E87F1EE9AFC4412E9430C07D0D9E2EFFFFD528AA259B2E9DCBA`. The standard package was updated in place with `adb -s emulator-5562 install -r`. Its installed digest matched. Only the isolated QA package was reset.
+
+Ran `.\apps\android\gradlew.bat -p apps/android assembleDebug testDebugUnitTest lintDebug` and the isolated `-PisolatedTest assembleDebug assembleDebugAndroidTest` build. Instrumentation ran with gallery mode on Kitsue_K01. 29 JVM tests and five Android tests passed. JourneyTest now waits for the welcome control to become visible during launch. Android lint reported 0 errors and 73 warnings, up from 71. The custom view constructor and hardcoded UI strings are among the warnings. The tracked-file validator, staged whitespace checks and credential scan passed. The scan included 618 unpacked APK entries.
+
+## Performance and access
+
+Medians of six runs per APK over two emulator boots. Each boot used the same sample project, API 34, 1080 × 2400 at 420 dpi and normal motion. Each run includes a cold launch and six taps. Screen recording was off.
+
+| Metric | 0ce0aad | Revised |
+| --- | ---: | ---: |
+| Cold launch | 1,280.5 ms | 1,238.5 ms |
+| Frame p50 | 30 ms | 30.5 ms |
+| Frame p95 | 150 ms | 200 ms |
+| Janky frames | 12.97% | 19.59% |
+| PSS | 105,545.5 KiB | 90,858.5 KiB |
+
+Median PSS fell by 13.9% across all runs. The combined cold-start median hides a small slowdown within each boot. The revised app drew fewer frames on both boots, which changes the denominator of the jank rate. The higher p95 also shows longer delays. The recordings and gfxinfo totals do not isolate the cause. The full-screen fade is gone, but launch and navigation still include artwork upload and layout work. Frame pacing needs further profiling. Owner acceptance of this tradeoff is pending.
+
+Playwright opened the local evidence viewer at 390 and 1280 pixels. All 33 images and four recordings loaded, and the Today link worked. The gallery includes the emulator expression sheet, launcher asset, camera permission flow and screen size checks. Physical hardware, camera accuracy, AR and assistive technology checks remain open.
+
+The earlier K04 report recorded 826 ms cold, 29 ms frame p50, 117 ms p95, 18.75% janky frames and 147,620 KiB PSS on the normal package. The new comparisons use the isolated package so both builds can be measured with the same notebook. A host interruption and a System UI dialog invalidated early captures. Those recordings were discarded. The two complete measurement batches are retained.
+
+[Measurements and limitations](reports/K04/Spark/correction/README.md#performance) · [Expression sheet](reports/K04/Spark/correction/screen-expressions.webp) · [Motion](reports/K04/Spark/correction/README.md#pip-and-motion)
+
+---
+
 # Kitsue Spark Studio · K04-C · Conditional pass
 
 1 January 2027 · [Pilot and verification](reports/K04/Spark/PILOT.md) · [Native gallery and recordings](reports/K04/Spark/pilot/README.md) · [Frame coverage](reports/K04/Spark/coverage.md) · [Execution state](reports/K04/Spark/STATE.md)

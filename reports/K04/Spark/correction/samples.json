@@ -1,0 +1,114 @@
+{
+  "firstBoot": [
+    {
+      "build": "old",
+      "cold_ms": 1840,
+      "frames": 131,
+      "janky": 42,
+      "p50_ms": 34,
+      "p95_ms": 250,
+      "pss_kib": 91964
+    },
+    {
+      "build": "new",
+      "cold_ms": 1570,
+      "frames": 119,
+      "janky": 26,
+      "p50_ms": 32,
+      "p95_ms": 200,
+      "pss_kib": 95462
+    },
+    {
+      "build": "new",
+      "cold_ms": 1732,
+      "frames": 126,
+      "janky": 36,
+      "p50_ms": 32,
+      "p95_ms": 150,
+      "pss_kib": 85058
+    },
+    {
+      "build": "old",
+      "cold_ms": 1669,
+      "frames": 148,
+      "janky": 33,
+      "p50_ms": 34,
+      "p95_ms": 150,
+      "pss_kib": 91896
+    },
+    {
+      "build": "old",
+      "cold_ms": 1666,
+      "frames": 161,
+      "janky": 26,
+      "p50_ms": 32,
+      "p95_ms": 150,
+      "pss_kib": 105926
+    },
+    {
+      "build": "new",
+      "cold_ms": 2011,
+      "frames": 99,
+      "janky": 55,
+      "p50_ms": 38,
+      "p95_ms": 400,
+      "pss_kib": 95392
+    }
+  ],
+  "secondBoot": [
+    {
+      "build": "old",
+      "cold_ms": 895,
+      "frames": 175,
+      "janky": 17,
+      "p50_ms": 28,
+      "p95_ms": 150,
+      "pss_kib": 105165
+    },
+    {
+      "build": "new",
+      "cold_ms": 907,
+      "frames": 134,
+      "janky": 20,
+      "p50_ms": 25,
+      "p95_ms": 200,
+      "pss_kib": 86325
+    },
+    {
+      "build": "new",
+      "cold_ms": 765,
+      "frames": 127,
+      "janky": 22,
+      "p50_ms": 29,
+      "p95_ms": 200,
+      "pss_kib": 83327
+    },
+    {
+      "build": "old",
+      "cold_ms": 738,
+      "frames": 184,
+      "janky": 18,
+      "p50_ms": 28,
+      "p95_ms": 125,
+      "pss_kib": 137180
+    },
+    {
+      "build": "old",
+      "cold_ms": 762,
+      "frames": 200,
+      "janky": 19,
+      "p50_ms": 26,
+      "p95_ms": 73,
+      "pss_kib": 143411
+    },
+    {
+      "build": "new",
+      "cold_ms": 782,
+      "frames": 133,
+      "janky": 18,
+      "p50_ms": 25,
+      "p95_ms": 250,
+      "pss_kib": 118237
+    }
+  ]
+}
