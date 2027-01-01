@@ -81,35 +81,30 @@ public final class LensActivity extends InspectionActivity {
       new android.widget.LinearLayout.LayoutParams(AUTO, AUTO)
     );
     companion = new Pip(this, Pip.Mood.CURIOUS);
-    android.widget.FrameLayout.LayoutParams pose =
-      new android.widget.FrameLayout.LayoutParams(
-        dp(wide ? 96 : 186),
-        dp(wide ? 96 : 186),
-        android.view.Gravity.TOP |
-          (wide
-            ? android.view.Gravity.START
-            : android.view.Gravity.CENTER_HORIZONTAL)
-      );
-    pose.topMargin = dp(wide ? 102 : 126);
-    pose.leftMargin = wide ? dp(60) : 0;
-    stage.addView(companion, pose);
+    int height = getResources().getConfiguration().screenHeightDp;
+    int width = getResources().getConfiguration().screenWidthDp;
+    int side = wide
+      ? Math.min(244, height - 108)
+      : Math.min(width - 24, (int) (height * .40f));
+    int top = wide ? 96 : Math.max(98, (int) (height * .18f));
+    int left = wide
+      ? Math.max(2, ((width * 60) / 100 - side) / 2)
+      : (width - side) / 2;
     part = new Probe(this);
     android.widget.FrameLayout.LayoutParams framing =
-      new android.widget.FrameLayout.LayoutParams(
-        dp(243),
-        dp(64),
-        android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL
-      );
-    framing.topMargin = dp(318);
-    if (
-      !wide &&
-      getResources().getConfiguration().screenHeightDp > 748 &&
-      getResources().getConfiguration().fontScale < 1.18f
-    ) stage.addView(part, framing);
+      new android.widget.FrameLayout.LayoutParams(dp(side), dp(side));
+    framing.topMargin = dp(top);
+    framing.leftMargin = dp(left);
+    stage.addView(part, framing);
+    android.widget.FrameLayout.LayoutParams pose =
+      new android.widget.FrameLayout.LayoutParams(dp(100), dp(100));
+    pose.topMargin = dp(top + side - (wide ? 93 : 57));
+    pose.leftMargin = dp(left + side - 105);
+    stage.addView(companion, pose);
     aim.setVisibility(View.GONE);
-    state("Identify parts with Lens");
+    state("Identify a part");
     message(
-      "Centre one loose part on a plain surface. Lens suggests a family. You confirm the model. Analysis stays on device. No frames saved."
+      "Centre one loose part. You confirm the model. Analysis stays on device. No frames saved."
     );
     start = action("Start analysis", true, this::camera);
     review = action("Review category", true, this::review);
@@ -224,7 +219,7 @@ public final class LensActivity extends InspectionActivity {
     aim.setVisibility(View.GONE);
     part.setVisibility(View.VISIBLE);
     companion.setVisibility(View.VISIBLE);
-    companion.react(Pip.Mood.UNCERTAIN);
+    companion.react(Pip.Mood.CONCERNED);
     state("Camera off");
     message(
       blocked

@@ -30,7 +30,9 @@ public class JourneyTest {
       long limit = System.currentTimeMillis() + 5000;
       while (true) {
         try {
-          onView(withText("Skip for now")).check(matches(isDisplayed()));
+          // The welcome controls can exist behind the launch scene before handoff.
+          onView(org.hamcrest.Matchers.allOf(withText("Skip for now"), isDisplayed()))
+            .check(matches(isDisplayed()));
           break;
         } catch (androidx.test.espresso.NoMatchingViewException e) {
           if (System.currentTimeMillis() >= limit) throw e;

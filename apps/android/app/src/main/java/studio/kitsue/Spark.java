@@ -124,127 +124,306 @@ final class Spark {
     return b;
   }
 
+  boolean narrow() {
+    return (
+      a.getResources().getConfiguration().screenWidthDp < 360 ||
+      a.getResources().getConfiguration().fontScale > 1.18f
+    );
+  }
+
+  int vh(int pct, int min, int max) {
+    return Math.max(
+      min,
+      Math.min(
+        max,
+        (a.getResources().getConfiguration().screenHeightDp * pct) / 100
+      )
+    );
+  }
+
+  Button ghost(String title, int icon, Runnable run) {
+    Button b = mini(title, icon, run);
+    b.setBackground(
+      new RippleDrawable(
+        android.content.res.ColorStateList.valueOf(0x2012666a),
+        null,
+        surface(a, 16, PAPER, PAPER)
+      )
+    );
+    b.setTextColor(DARK);
+    return b;
+  }
+
+  Button tool(String hint, int icon, Runnable run) {
+    Button b = ghost("", icon, run);
+    b.setContentDescription(hint);
+    b.setPadding(d(12), 0, d(12), 0);
+    b.setMinimumWidth(d(48));
+    b.setMinWidth(d(48));
+    b.setCompoundDrawablePadding(0);
+    b.setBackground(
+      surface(a, 24, Pulse.solid(a) ? PAPER : 0xdcffffff, 0xf1e7f5f0)
+    );
+    lift(b, 2);
+    return b;
+  }
+
   void mast(boolean welcome) {
     LinearLayout row = a.row();
-    ImageView logo = new ImageView(a);
-    logo.setImageResource(R.drawable.spark_foreground);
-    logo.setScaleX(1.55f);
-    logo.setScaleY(1.55f);
-    row.addView(logo, d(43), d(43));
-    row.addView(type("kitsue", 25, DARK));
+    if (!welcome) {
+      ImageView logo = new ImageView(a);
+      logo.setImageResource(R.drawable.spark_foreground);
+      logo.setScaleX(1.62f);
+      logo.setScaleY(1.62f);
+      row.addView(logo, d(40), d(40));
+    }
+    row.addView(type("kitsue", 27, DARK));
     space(row);
-    if (welcome) {
-      Button b = mini("Skip for now", 0, () -> {
+    if (welcome) row.addView(
+      ghost("Skip for now", 0, () -> {
         set(a.prefs, "started", true);
         a.book.save("onboarding_skipped");
         a.go("Today");
-      });
-      b.setBackgroundColor(Color.TRANSPARENT);
-      b.setTextColor(DARK);
-      row.addView(b);
-    } else {
-      Button lens = mini("Lens", R.drawable.ic_lens, () -> a.go("Lens"));
-      if (!"Projects".equals(a.book.route)) row.addView(lens);
-      Button settings = mini("", R.drawable.ic_settings, () ->
-        a.go("Preferences")
-      );
-      settings.setContentDescription("Preferences");
-      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+      })
+    );
+    else {
+      Button lens = ghost("Lens", R.drawable.ic_lens, () -> a.go("Lens"));
+      row.addView(lens);
+      row.addView(
+        tool("Preferences", R.drawable.ic_settings, () -> a.go("Preferences")),
         d(48),
         d(48)
       );
-      lp.setMarginStart(d(9));
-      settings.setPadding(d(12), 0, d(12), 0);
-      row.addView(settings, lp);
     }
     a.add(row, 0);
   }
 
-  void welcome() {
-    mast(true);
-    FrameLayout hero = new FrameLayout(a);
-    hero.setBackground(surface(a, 38, 0xffffebd1, 0xffffbd91));
-    lift(hero, 9);
-    a.add(hero, 26);
-    int height = Math.min(
-      335,
-      Math.max(
-        192,
-        (a.getResources().getConfiguration().screenHeightDp * 35) / 100
-      )
-    );
-    hero.getLayoutParams().height = d(height);
-    Pip pip = new Pip(a, Pip.Mood.WAVE);
-    hero.addView(pip, -1, -1);
-    hero.setClipToOutline(true);
-    for (int i = 0; i < 3; i++) {
-      int[] icons = {
-        R.drawable.ic_code,
-        R.drawable.ic_lab,
-        R.drawable.ic_parts,
-      };
-      ImageView v = new ImageView(a);
-      v.setImageResource(icons[i]);
-      v.setColorFilter(i == 1 ? 0xffa04112 : LAGOON);
-      inset(v, 10);
-      v.setRotation(i == 0 ? -18 : i == 1 ? 12 : 19);
-      v.setBackground(surface(a, 14, 0xfffffcf3, 0xffffecda));
-      lift(v, 4);
-      FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-        d(42),
-        d(42),
-        (i == 1 ? Gravity.END : Gravity.START) | Gravity.TOP
-      );
-      lp.setMargins(
-        d(i == 2 ? 12 : 29),
-        d(i == 2 ? (height * 57) / 100 : i == 1 ? 20 : 43),
-        d(31),
-        0
-      );
-      hero.addView(v, lp);
-    }
-    TextView badge = micro("ON DEVICE   /   OFFLINE");
-    badge.setBackground(surface(a, 17, PAPER, 0xfff4fffd));
-    badge.setPadding(d(14), d(10), d(14), d(10));
-    lift(badge, 12);
-    LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(-2, -2);
-    b.topMargin = -d(19);
-    b.setMarginStart(d(15));
-    a.page.addView(badge, b);
-    head("Make something\nreal.", 42);
-    a.body(
-      "Find a project, plan with parts you own and build one step at a time."
-    );
+  GradientDrawable deep(int radius) {
+    GradientDrawable bg = surface(a, radius, 0xff237f7f, 0xff0a3035);
+    bg.setStroke(d(1), 0x6734b0a3);
+    return bg;
   }
 
-  FrameLayout stage(String id, boolean character, int height) {
+  LinearLayout panel(int gap, int pad, boolean dark) {
+    LinearLayout v = a.column();
+    inset(v, pad);
+    v.setBackground(dark ? deep(30) : surface(a, 28, 0xffffffff, 0xfff8fcf9));
+    a.add(v, gap);
+    lift(v, 5);
+    return v;
+  }
+
+  void place(
+    FrameLayout parent,
+    View v,
+    int width,
+    int height,
+    int gravity,
+    int x,
+    int y
+  ) {
+    FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+      width < 0 ? width : d(width),
+      height < 0 ? height : d(height),
+      gravity
+    );
+    lp.setMargins(
+      d(Math.max(0, x)),
+      d(Math.max(0, y)),
+      d(Math.max(0, -x)),
+      d(Math.max(0, -y))
+    );
+    parent.addView(v, lp);
+  }
+
+  FrameLayout art(BenchArt.Mode mode, int height, int gap) {
     FrameLayout stage = new FrameLayout(a);
-    stage.setTag("technicalStage");
-    stage.setBackground(surface(a, 26, 0xfff7fffa, 0xffa9ded7));
-    stage.setClipToOutline(true);
-    lift(stage, 5);
-    ObjectStage art = new ObjectStage(a, id, height);
-    stage.addView(art, -1, -1);
-    if (character) {
-      art.setBackground(null);
-      art.setTranslationX(d(57));
-      art.setScaleX(.82f);
-      art.setScaleY(.82f);
-      Pip pip = new Pip(a, Pip.Mood.CURIOUS);
-      int side = Math.min(
-        height + 4,
-        (a.getResources().getConfiguration().screenWidthDp * 42) / 100
-      );
-      FrameLayout.LayoutParams pose = new FrameLayout.LayoutParams(
-        d(side),
-        d(side),
-        Gravity.START | Gravity.BOTTOM
-      );
-      stage.addView(pip, pose);
-    }
-    a.add(stage, 14);
+    stage.addView(new BenchArt(a, mode), -1, -1);
+    a.add(stage, gap);
     stage.getLayoutParams().height = d(height);
     return stage;
+  }
+
+  ImageView object(String id, int size) {
+    ImageView im = new ImageView(a);
+    im.setScaleType(ImageView.ScaleType.FIT_CENTER);
+    im.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    a.scene.photo(a.asset(id), size, im::setImageBitmap);
+    return im;
+  }
+
+  void divider() {
+    View edge = new View(a);
+    edge.setBackgroundColor(0x24103f43);
+    a.add(edge, 0);
+    edge.getLayoutParams().height = Math.max(1, d(1) / 2);
+  }
+
+  TextView centered(String text, int size, int color, int gap) {
+    TextView v = type(text, size, color);
+    v.setGravity(Gravity.CENTER);
+    a.add(v, gap);
+    return v;
+  }
+
+  private LinearLayout opening;
+
+  void beginLaunch() {
+    if (opening != null) return;
+    LinearLayout splash = a.column();
+    splash.setGravity(Gravity.CENTER);
+    splash.setBackground(
+      new GradientDrawable(
+        GradientDrawable.Orientation.TL_BR,
+        new int[] { 0xfffff3e6, 0xffffdbb8, 0xfffcfdfb }
+      )
+    );
+    int h = vh(33, 145, 255);
+    FrameLayout center = new FrameLayout(a);
+    center.addView(new BenchArt(a, BenchArt.Mode.ORBIT), -1, -1);
+    Pip pip = new Pip(a, Pip.Mood.WELCOME);
+    place(center, pip, (h * 3) / 4, (h * 3) / 4, Gravity.CENTER, 0, -h / 13);
+    splash.addView(center, -1, d(h));
+    TextView word = type("kitsue", 43, DARK);
+    word.setGravity(Gravity.CENTER);
+    splash.addView(word);
+    a.root.addView(splash, -1, -1);
+    opening = splash;
+    a.scene.setVisibility(View.INVISIBLE);
+    splash.setImportantForAccessibility(
+      View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+    );
+    if (!a.animate()) return;
+    center.setScaleX(.82f);
+    center.setScaleY(.82f);
+    center
+      .animate()
+      .scaleX(1)
+      .scaleY(1)
+      .setDuration(360)
+      .setInterpolator(new android.view.animation.OvershootInterpolator(.9f))
+      .start();
+    word.setTranslationY(d(16));
+    word.animate().translationY(0).setDuration(280).start();
+  }
+
+  // Keep the launch scene mounted while the notebook resolves. Recovery never waits.
+  void finishLaunch(boolean motion) {
+    LinearLayout splash = opening;
+    if (splash == null) return;
+    opening = null;
+    Runnable clear = () -> {
+      if (splash.getParent() != a.root) return;
+      a.scene.setVisibility(View.VISIBLE);
+      a.scroll.setVisibility(View.VISIBLE);
+      a.root.removeView(splash);
+    };
+    if (!motion) {
+      clear.run();
+      return;
+    }
+    // Avoid compositing a second full screen behind the animated launch surface.
+    a.scroll.setVisibility(View.INVISIBLE);
+    splash.setOnClickListener(v -> clear.run());
+    splash.postOnAnimation(() -> splash.postDelayed(clear, 400));
+  }
+
+  void welcome() {
+    mast(true);
+    int height = vh(47, 238, 405);
+    FrameLayout hero = art(BenchArt.Mode.ORBIT, height, vh(3, 6, 30));
+    int w = Math.min(
+      a.getResources().getConfiguration().screenWidthDp - 44,
+      height
+    );
+    Pip pip = new Pip(a, Pip.Mood.WAVE, true);
+    place(
+      hero,
+      pip,
+      (w * 85) / 100,
+      (w * 85) / 100,
+      Gravity.CENTER,
+      0,
+      -w / 11
+    );
+    ImageView gears = object("gears", 94);
+    gears.setRotation(16);
+    place(
+      hero,
+      gears,
+      w / 4,
+      w / 4,
+      Gravity.START | Gravity.TOP,
+      1,
+      height / 7
+    );
+    ImageView chip = object("esp", 102);
+    chip.setRotation(35);
+    place(
+      hero,
+      chip,
+      w / 4,
+      w / 4,
+      Gravity.BOTTOM | Gravity.END,
+      0,
+      -height / 6
+    );
+    if (a.animate()) {
+      pip.setTranslationY(-d(12));
+      pip
+        .animate()
+        .translationY(0)
+        .setDuration(360)
+        .setInterpolator(
+          new android.view.animation.OvershootInterpolator(1.25f)
+        )
+        .start();
+      chip.animate().rotation(17).setDuration(500).start();
+    }
+    hero.setOnClickListener(v -> {
+      pip.react(Pip.Mood.HAPPY);
+      pip.postDelayed(() -> {
+        if (pip.isAttachedToWindow()) pip.react(Pip.Mood.WAVE);
+      }, 1650);
+    });
+    hero.setContentDescription("Say hello to Pip");
+    hero.setFocusable(true);
+    TextView title = centered("Small parts.\nBig ideas.", 43, INK, 7);
+    ViewCompat.setAccessibilityHeading(title, true);
+    centered("Build your first project with Pip.", 17, SUB, 12);
+  }
+
+  void stageToday(String key, boolean fresh) {
+    boolean shortScreen =
+      a.getResources().getConfiguration().screenHeightDp < 500;
+    int h = shortScreen ? 100 : vh(fresh ? 26 : narrow() ? 20 : 25, 132, 232);
+    FrameLayout stage = art(BenchArt.Mode.BENCH, h, 2);
+    int width = Math.min(
+      550,
+      a.getResources().getConfiguration().screenWidthDp - 48
+    );
+    int obj = Math.min((int) (width * .7f), (h * 5) / 4);
+    ImageView board = object(key, obj);
+    place(
+      stage,
+      board,
+      obj,
+      h,
+      Gravity.CENTER_VERTICAL | Gravity.END,
+      shortScreen ? -width / 2 + obj : -width / 33,
+      0
+    );
+    int side = Math.min((h * 7) / 10, (width * 43) / 100);
+    Pip pip = new Pip(a, fresh ? Pip.Mood.WAVE : Pip.Mood.CURIOUS);
+    place(
+      stage,
+      pip,
+      side,
+      side,
+      Gravity.BOTTOM | Gravity.START,
+      shortScreen ? width / 2 - side - 13 : 0,
+      -h / 19
+    );
   }
 
   int recent() {
@@ -266,7 +445,7 @@ final class Spark {
     int count = p.optJSONArray("steps").length();
     int done = x.optInt("done");
     LinearLayout row = a.row();
-    a.add(row, 12);
+    a.add(row, 4);
     for (int i = 0; i < count; i++) {
       View seg = new View(a);
       seg.setBackground(
@@ -281,7 +460,7 @@ final class Spark {
       lp.height = d(7);
       if (i > 0) lp.setMarginStart(d(4));
       row.addView(seg, lp);
-      if (i < done && a.animate()) {
+      if (i == done - 1 && a.animate()) {
         seg.setScaleX(.1f);
         seg.setPivotX(0);
         seg.animate().scaleX(1).setDuration(220);
@@ -289,14 +468,76 @@ final class Spark {
     }
   }
 
+  void sheet(String title, String[] entries) {
+    android.app.Dialog dialog = new android.app.Dialog(a);
+    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+    LinearLayout body = a.column();
+    body.setPadding(d(23), d(12), d(23), d(32));
+    body.setBackground(surface(a, 32, PAPER, 0xffecf6f2));
+    LinearLayout header = a.row();
+    TextView name = type(title, 23, INK);
+    ViewCompat.setAccessibilityHeading(name, true);
+    header.addView(name, weight());
+    header.addView(
+      tool("Close details", R.drawable.ic_close, dialog::dismiss),
+      d(48),
+      d(48)
+    );
+    body.addView(header);
+    ScrollView sc = new ScrollView(a);
+    LinearLayout lines = a.column();
+    sc.addView(lines);
+    body.addView(sc, new LinearLayout.LayoutParams(-1, -2));
+    for (String item : entries) {
+      TextView text = type(item, 16, INK);
+      text.setPadding(0, d(14), 0, d(14));
+      lines.addView(text, -1, -2);
+      View rule = new View(a);
+      rule.setBackgroundColor(TRACK);
+      lines.addView(rule, -1, d(1));
+    }
+    dialog.setContentView(body);
+    dialog.setCanceledOnTouchOutside(true);
+    Window window = dialog.getWindow();
+    window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+    window.setGravity(Gravity.BOTTOM);
+    window.setDimAmount(.32f);
+    window.setWindowAnimations(0);
+    dialog.show();
+    window.setLayout(
+      Math.min(a.getResources().getDisplayMetrics().widthPixels, d(580)),
+      -2
+    );
+    if (a.animate()) {
+      body.setTranslationY(d(64));
+      body.animate().translationY(0).setDuration(230).start();
+    }
+  }
+
+  void routeMap(JSONObject x, JSONObject p) {
+    JSONArray steps = p.optJSONArray("steps");
+    int done = x.optInt("done");
+    String[] entries = new String[steps.length()];
+    for (int i = 0; i < entries.length; i++) entries[i] =
+      (i < done ? "✓  " : i == done ? "Next   " : "") +
+      (i + 1) +
+      ".  " +
+      steps.optString(i);
+    sheet("Build steps · rev " + x.optInt("rev"), entries);
+  }
+
+  String name(JSONObject x, JSONObject p) {
+    return p.has("bom") ? p.optString("title") : x.optString("goal");
+  }
+
   void today() {
     mast(false);
     if (a.projects.length() == 0) {
-      stage("uno", true, 211);
-      head("What will you build?", 34);
-      a.body("Choose a guided project or start with an idea of your own.");
-      a.chooseIdea();
-      a.sub("Selected for you");
+      head("What will you build?", 36);
+      stageToday("uno", true);
+      a.primary("Find an idea", () -> a.go("Explore"));
+      a.add(ghost("I have an idea", R.drawable.ic_idea, () -> a.go("Idea")), 6);
+      a.sub("Try a starter project");
       var matches = a.e.rank(a.prefs, a.kit);
       for (int i = 0; i < Math.min(2, matches.size()); i++) result(
         matches.get(i)
@@ -309,245 +550,80 @@ final class Spark {
     int count = p.optJSONArray("steps").length(),
       done = x.optInt("done");
     boolean complete = done >= count;
-    stage(p.optString("id"), true, 180);
-    a.add(micro(complete ? "STEPS COMPLETE" : "ACTIVE PROJECT"), 19);
-    head(p.has("bom") ? p.optString("title") : x.optString("goal"), 31);
-    steps(x, p);
+    if (
+      !narrow() && a.getResources().getConfiguration().screenHeightDp >= 640
+    ) a.add(micro("TODAY"), 19);
+    head(name(x, p), 35);
+    stageToday(p.optString("id"), false);
+    LinearLayout parent = a.page;
+    a.page = panel(0, 18, false);
     LinearLayout line = a.row();
-    line.addView(type(a.progress(x, p), 14, SUB), weight());
-    Button open = mini("Open workspace", 0, () -> a.open(n));
-    open.setBackgroundColor(Color.TRANSPARENT);
-    open.setTextColor(LAGOON);
-    line.addView(open);
-    a.add(line, 1);
-    LinearLayout parent = a.page,
-      box = a.column();
-    box.setBackground(surface(a, 23, 0xfffff8ed, 0xffffddbf));
-    inset(box, 16);
-    lift(box, 5);
-    a.add(box, 0);
-    a.page = box;
-    a.add(
+    line.addView(
       micro(
-        complete
-          ? "FINAL REVIEW"
-          : "NEXT STEP   /   " + (done + 1) + " OF " + count
+        complete ? "ALL STEPS COMPLETE" : "STEP " + (done + 1) + " OF " + count
       ),
-      0
+      weight()
     );
-    head(a.next(x, p), 19);
+    Button map = ghost("All steps", R.drawable.ic_menu, () -> routeMap(x, p));
+    line.addView(map);
+    a.add(line, 0);
+    steps(x, p);
+    head(a.next(x, p), 20);
     a.primary(complete ? "Review showcase" : "Continue build", () ->
       direct(n, complete ? "Showcase" : "Build")
     );
     a.page = parent;
-    a.sub("Workshop shortcuts");
-    LinearLayout shortcuts = a.row();
-    a.add(shortcuts, 9);
-    if (p.has("bom")) slot(shortcuts, "Parts", R.drawable.ic_parts, () ->
+    Button open = ghost("Open workspace", R.drawable.ic_projects, () ->
+      a.open(n)
+    );
+    a.add(open, 8);
+    LinearLayout list = a.page;
+    a.page = a.fold("Quick tools", R.drawable.ic_kit, false);
+    if (p.has("bom")) a.action("Parts", R.drawable.ic_parts, () ->
       direct(n, "Parts")
     );
-    slot(shortcuts, "My Kit", R.drawable.ic_kit, () -> a.go("Kit"));
-    slot(shortcuts, "Lab", R.drawable.ic_lab, () -> direct(n, "Lab"));
+    a.link("My Kit", R.drawable.ic_kit, "Kit");
+    a.action("Lab", R.drawable.ic_lab, () -> direct(n, "Lab"));
     a.chooseIdea();
-    if (a.e.plans.containsKey(a.book.state.optString("last"))) {
-      String id = a.book.state.optString("last");
-      a.action(
-        "Last opened · " + a.e.plans.get(id).optString("title"),
-        R.drawable.ic_blueprint,
-        () -> a.show(id)
-      );
-    }
+    String last = a.book.state.optString("last");
+    if (a.e.plans.containsKey(last)) a.action(
+      "Last opened · " + a.e.plans.get(last).optString("title"),
+      R.drawable.ic_blueprint,
+      () -> a.show(last)
+    );
+    a.page = list;
   }
 
   void slot(LinearLayout line, String name, int icon, Runnable go) {
-    LinearLayout.LayoutParams lp = weight();
-    if (line.getChildCount() > 0) lp.setMarginStart(d(7));
-    line.addView(mini(name, icon, go), lp);
+    line.addView(ghost(name, icon, go), weight());
   }
 
-  void result(Engine.Match m) {
-    var p = m.plan();
-    String id = p.optString("id");
+  void rowLink(String title, String meta, String key, Runnable open) {
     LinearLayout line = a.row();
-    line.setBackground(surface(a, 22, 0xffffffff, 0xfff9fcfa));
-    inset(line, 12);
-    lift(line, 2);
-    a.add(line, 11);
-    ObjectStage image = new ObjectStage(a, id, 82);
-    line.addView(image, d(79), d(84));
-    image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    LinearLayout content = a.column();
-    content.setPadding(d(12), 0, 0, 0);
-    line.addView(content, weight());
-    TextView category = micro(
-      p.optString("domain").toUpperCase(java.util.Locale.ROOT)
-    );
-    content.addView(category);
-    Runnable open = () -> {
-      int[] xy = new int[2];
-      image.getLocationInWindow(xy);
-      a.originY = xy[1];
-      a.show(id);
-    };
-    Button title = mini(p.optString("title"), 0, open);
-    title.setBackgroundColor(Color.TRANSPARENT);
-    title.setPadding(0, 0, 0, 0);
-    title.setGravity(Gravity.CENTER_VERTICAL);
-    title.setTextSize(18);
-    a.setWeight(title, 700);
-    content.addView(title, -1, -2);
-    content.addView(type(a.studio.details(m), 14, SUB));
-    line.setOnClickListener(v -> open.run());
-    line.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    Button more = mini("", R.drawable.ic_idea, () ->
-      new android.app.AlertDialog.Builder(a)
-        .setTitle("Why this project?")
-        .setMessage(m.why())
-        .setPositiveButton("Close", null)
-        .show()
-    );
-    more.setContentDescription("Why " + p.optString("title") + "?");
-    more.setBackgroundColor(Color.TRANSPARENT);
-    more.setPadding(d(12), 0, d(12), 0);
-    line.addView(more, d(48), d(48));
+    line.setPadding(0, d(10), 0, d(10));
+    ImageView img = object(key, 75);
+    line.addView(img, d(71), d(62));
+    LinearLayout copy = a.column();
+    copy.setPadding(d(12), 0, d(4), 0);
+    line.addView(copy, weight());
+    TextView label = type(title, 18, INK);
+    copy.addView(label);
+    if (!meta.isEmpty()) copy.addView(type(meta, 14, SUB));
+    ImageView end = new ImageView(a);
+    end.setImageResource(R.drawable.ic_arrow);
+    end.setColorFilter(LAGOON);
+    line.addView(end, d(21), d(21));
+    clickable(line, title + ", " + meta, open);
+    a.add(line, 0);
+    divider();
   }
 
-  void workshop() {
-    mast(false);
-    head("Workshop", 34);
-    int n = recent();
-    if (a.projects.length() > 0) {
-      JSONObject x = a.projects.optJSONObject(n),
-        p = a.pattern(x);
-      LinearLayout parent = a.page,
-        box = a.column();
-      box.setBackground(surface(a, 24, 0xfff6fffc, 0xffcce8e4));
-      inset(box, 16);
-      a.add(box, 14);
-      lift(box, 6);
-      a.page = box;
-      a.add(micro(a.progress(x, p).toUpperCase(java.util.Locale.ROOT)), 0);
-      LinearLayout row = a.row();
-      a.add(row, 6);
-      row.addView(
-        type(
-          p.has("bom") ? p.optString("title") : x.optString("goal"),
-          24,
-          INK
-        ),
-        weight()
-      );
-      row.addView(new ObjectStage(a, p.optString("id"), 84), d(93), d(84));
-      steps(x, p);
-      if (p.has("bom")) {
-        var q = a.e.quote(p, a.kit);
-        a.action("To gather · " + q.summary(), R.drawable.ic_parts, () ->
-          direct(n, "Parts")
-        );
-      }
-      a.primary("Resume project", () -> a.open(n));
-      a.page = parent;
-    } else {
-      stage("uno", true, 155);
-      a.body("Start a project to unlock build and lab tools.");
-    }
-    LinearLayout row = a.row();
-    a.add(row, 16);
-    LinearLayout saved = a.column();
-    tile(
-      row,
-      "My projects",
-      a.projects.length() + " saved",
-      R.drawable.ic_projects,
-      () -> {
-        boolean show = saved.getVisibility() == View.GONE;
-        saved.setVisibility(show ? View.VISIBLE : View.GONE);
-        if (show) a.scroll.post(() ->
-          a.scroll.smoothScrollTo(0, saved.getTop() - d(50))
-        );
-      },
-      0xffe9f6f2
-    );
-    tile(
-      row,
-      "My Kit",
-      a.kit.length() + " items",
-      R.drawable.ic_kit,
-      () -> a.go("Kit"),
-      0xffffebd8
-    );
-    a.add(saved, 3);
-    LinearLayout parent = a.page;
-    a.page = saved;
-    if (a.projects.length() == 0) a.body(
-      "No projects saved. Start with an idea below."
-    );
-    for (int i = a.projects.length() - 1; i >= 0; i--) {
-      int j = i;
-      JSONObject x = a.projects.optJSONObject(i);
-      a.action(
-        x.optString("goal") + "\n" + a.progress(x, a.pattern(x)),
-        R.drawable.ic_projects,
-        () -> a.open(j)
-      );
-    }
-    a.page = parent;
-    saved.setVisibility(View.GONE);
-    row = a.row();
-    a.add(row, 11);
-    tile(
-      row,
-      "Lab",
-      "7 simulations",
-      R.drawable.ic_lab,
-      () -> {
-        if (a.projects.length() > 0) direct(n, "Lab");
-        else a.toast("Create a project to save lab observations.");
-      },
-      0xffe2f1f6
-    );
-    tile(
-      row,
-      "Lens",
-      "Scan a part",
-      R.drawable.ic_lens,
-      () -> a.go("Lens"),
-      0xffffedd9
-    );
-    a.chooseIdea();
-  }
-
-  void tile(
-    LinearLayout row,
-    String name,
-    String detail,
-    int icon,
-    Runnable go,
-    int color
-  ) {
-    LinearLayout.LayoutParams lp = weight();
-    if (row.getChildCount() > 0) lp.setMarginStart(d(11));
-    LinearLayout col = a.column();
-    inset(col, 14);
-    col.setBackground(surface(a, 21, 0xffffffff, color));
-    lift(col, 3);
-    row.addView(col, lp);
-    ImageView im = new ImageView(a);
-    im.setImageResource(icon);
-    im.setColorFilter(LAGOON);
-    col.addView(im, d(27), d(27));
-    TextView t = type(name, 19, INK);
-    t.setPadding(0, d(7), 0, 0);
-    col.addView(t);
-    col.addView(type(detail, 14, SUB));
-    col.setFocusable(true);
-    col.setContentDescription(name + ", " + detail);
-    col.setOnClickListener(v -> go.run());
-    Pulse.press(col);
-    col.setForeground(
-      a.getDrawable(android.R.drawable.list_selector_background)
-    );
-    col.setAccessibilityDelegate(
+  void clickable(LinearLayout line, String label, Runnable action) {
+    line.setContentDescription(label);
+    line.setFocusable(true);
+    line.setOnClickListener(v -> action.run());
+    line.setBackgroundResource(android.R.drawable.list_selector_background);
+    line.setAccessibilityDelegate(
       new View.AccessibilityDelegate() {
         @Override
         public void onInitializeAccessibilityNodeInfo(
@@ -561,6 +637,175 @@ final class Spark {
     );
   }
 
+  void result(Engine.Match m) {
+    JSONObject p = m.plan();
+    String name = p.optString("title"),
+      id = p.optString("id");
+    boolean first =
+      a.book.route.equals("Explore") && a.page.getChildCount() == 0;
+    LinearLayout line = a.row();
+    a.add(line, first ? 7 : 0);
+    int size = first ? 128 : 80;
+    ImageView img = object(id, size);
+    Runnable open = () -> {
+      int[] xy = new int[2];
+      img.getLocationInWindow(xy);
+      a.originY = xy[1];
+      a.show(id);
+    };
+    LinearLayout copy = a.column();
+    int fg = first ? PAPER : INK;
+    if (first) {
+      line.setBackground(deep(28));
+      lift(line, 5);
+      line.setPadding(d(19), d(24), d(8), d(22));
+      line.setMinimumHeight(d(178));
+      TextView tag = micro(
+        p.optString("domain").toUpperCase(java.util.Locale.ROOT)
+      );
+      tag.setTextColor(0xffaaeade);
+      copy.addView(tag);
+    } else {
+      line.setPadding(0, d(14), 0, d(14));
+      line.addView(img, d(76), d(70));
+      copy.setPadding(d(10), 0, 0, 0);
+    }
+    line.addView(copy, weight());
+    TextView title = type(name, first ? 26 : 18, fg);
+    title.setPadding(0, d(3), 0, d(4));
+    copy.addView(title);
+    copy.addView(
+      type(
+        MainActivity.LEVELS[p.optInt("level")] +
+          "  ·  " +
+          p.optInt("hours") +
+          " h",
+        14,
+        first ? MINT : SUB
+      )
+    );
+    String details = a.studio.details(m);
+    if (first) {
+      TextView cta = type("View project  →", 16, 0xffffc290);
+      a.setWeight(cta, 675);
+      cta.setPadding(0, d(14), 0, 0);
+      copy.addView(cta);
+      line.addView(img, d(narrow() ? 95 : 128), d(124));
+    } else {
+      Button why = ghost("", R.drawable.ic_idea, () ->
+        sheet("Why this project?", new String[] { m.why(), details })
+      );
+      why.setContentDescription("Why " + name + "?");
+      why.setPadding(d(12), 0, d(12), 0);
+      line.addView(why, d(48), d(48));
+    }
+    line.setFocusable(true);
+    line.setOnClickListener(v -> open.run());
+    line.setOnLongClickListener(v -> {
+      sheet(name, new String[] { m.why(), details });
+      return true;
+    });
+    if (first) {
+      Button why = ghost("Why this pick?", R.drawable.ic_idea, () ->
+        sheet(name, new String[] { m.why(), details })
+      );
+      a.add(why, 1);
+    } else divider();
+  }
+
+  void workshop() {
+    LinearLayout bar = a.row();
+    TextView heading = type("My workshop", 33, INK);
+    ViewCompat.setAccessibilityHeading(heading, true);
+    bar.addView(heading, weight());
+    bar.addView(
+      tool("Preferences", R.drawable.ic_settings, () -> a.go("Preferences")),
+      d(48),
+      d(48)
+    );
+    a.add(bar, 5);
+    int n = recent();
+    boolean has = a.projects.length() > 0;
+    if (has) {
+      JSONObject x = a.projects.optJSONObject(n),
+        p = a.pattern(x);
+      int done = x.optInt("done"),
+        count = p.optJSONArray("steps").length();
+      LinearLayout parent = a.page;
+      a.page = panel(19, 20, true);
+      LinearLayout line = a.row();
+      LinearLayout copy = a.column();
+      TextView top = micro("IN PROGRESS");
+      top.setTextColor(MINT);
+      if (done >= count) top.setText("STEPS COMPLETE");
+      copy.addView(top);
+      TextView title = type(name(x, p), 26, PAPER);
+      title.setPadding(0, d(8), 0, 0);
+      copy.addView(title);
+      line.addView(copy, weight());
+      FrameLayout dial = new FrameLayout(a);
+      dial.addView(
+        new BenchArt(a, BenchArt.Mode.SCALE, done / (float) Math.max(1, count)),
+        -1,
+        -1
+      );
+      TextView value = type(done + "/" + count, 21, PAPER);
+      value.setGravity(Gravity.CENTER);
+      dial.addView(value, -1, -1);
+      dial.setContentDescription(a.progress(x, p));
+      int side = d(narrow() ? 87 : 108);
+      line.addView(dial, side, side);
+      a.add(line, 0);
+      a.primary("Resume project", () -> a.open(n));
+      a.page = parent;
+      if (p.has("bom")) a.add(
+        ghost(
+          "Parts · " + a.e.quote(p, a.kit).summary(),
+          R.drawable.ic_parts,
+          () -> direct(n, "Parts")
+        ),
+        7
+      );
+    } else {
+      stageToday("tray", true);
+      a.primary("Find an idea", () -> a.go("Explore"));
+    }
+    LinearLayout saved = a.column();
+    rowLink("My projects", a.projects.length() + " saved", "notes", () -> {
+      boolean show = saved.getVisibility() == View.GONE;
+      saved.setVisibility(show ? View.VISIBLE : View.GONE);
+      if (show) a.scroll.post(() ->
+        a.scroll.smoothScrollTo(0, saved.getTop() - d(65))
+      );
+    });
+    a.add(saved, 0);
+    LinearLayout parent = a.page;
+    a.page = saved;
+    if (!has) a.body("No projects saved.");
+    for (int i = a.projects.length() - 1; i >= 0; i--) {
+      int j = i;
+      JSONObject x = a.projects.optJSONObject(i);
+      a.action(
+        x.optString("goal") + "\n" + a.progress(x, a.pattern(x)),
+        R.drawable.ic_projects,
+        () -> a.open(j)
+      );
+    }
+    a.page = parent;
+    saved.setVisibility(View.GONE);
+    rowLink("My Kit", a.kit.length() + " items", "tray", () -> a.go("Kit"));
+    rowLink("Lab", "7 simulations", "pulse", () -> {
+      if (has) direct(n, "Lab");
+      else a.toast("Create a project to save lab observations.");
+    });
+    rowLink("Lens", "Scan a part", "optic", () -> a.go("Lens"));
+    if (has) a.add(
+      ghost("Find an idea", R.drawable.ic_explore, () -> a.go("Explore")),
+      7
+    );
+    a.add(ghost("I have an idea", R.drawable.ic_idea, () -> a.go("Idea")), 3);
+  }
+
   void guidance(String s, Pip.Mood mood) {
     LinearLayout line = a.row();
     line.setBackground(surface(a, 20, 0xffeaf8f2, 0xffd7eee9));
@@ -572,36 +817,151 @@ final class Spark {
     a.add(line, 13);
   }
 
-  void saved(LinearLayout destination) {
+  void saved(LinearLayout destination, boolean finished) {
     FrameLayout stage = destination.findViewWithTag("technicalStage");
     if (stage == null) return;
-    Pip badge = new Pip(a, Pip.Mood.CELEBRATION);
+    Pip badge = new Pip(a, finished ? Pip.Mood.CELEBRATION : Pip.Mood.SUCCESS);
     stage.addView(
       badge,
       new FrameLayout.LayoutParams(d(88), d(88), Gravity.BOTTOM | Gravity.END)
     );
     stage.announceForAccessibility("Step saved");
-    stage.postDelayed(() -> stage.removeView(badge), 1800);
+    stage.postDelayed(() -> stage.removeView(badge), 2450);
+  }
+
+  void comparison(
+    JSONObject current,
+    JSONObject other,
+    int delta,
+    boolean unpriced
+  ) {
+    LinearLayout pair = a.row();
+    a.add(pair, 12);
+    pair.setBackground(surface(a, 29, 0xffebf7f4, 0xffc3e9df));
+    pair.setPadding(d(6), d(9), d(6), d(12));
+    Button[] options = new Button[2];
+    ImageView[] boards = new ImageView[2];
+    TextView detail = type("", 15, SUB);
+    Pip pip = new Pip(a, Pip.Mood.THINKING);
+    for (int i = 0; i < 2; i++) {
+      int ix = i;
+      JSONObject p = i == 0 ? current : other;
+      String key = p.optString("id");
+      LinearLayout col = a.column();
+      col.setGravity(Gravity.CENTER);
+      inset(col, 5);
+      pair.addView(col, weight());
+      col.addView(micro(i == 0 ? "CURRENT" : "ALTERNATIVE"));
+      boards[i] = object(key, 166);
+      col.addView(boards[i], -1, d(111));
+      Button button = mini(key.equals("uno") ? "Uno R3" : "ESP32", 0, () -> {
+        for (int k = 0; k < 2; k++) {
+          boolean on = ix == k;
+          options[k].setSelected(on);
+          options[k].setBackground(on ? deep(16) : surface(a, 16, PAPER, MIST));
+          options[k].setTextColor(on ? PAPER : DARK);
+          if (a.animate()) boards[k]
+            .animate()
+            .scaleX(on ? 1.05f : .88f)
+            .scaleY(on ? 1.05f : .88f)
+            .setDuration(210)
+            .start();
+        }
+        detail.setText(
+          (owned(a.kit, key) > 0 ? "Owned" : "Needed") +
+            "  ·  " +
+            a.e.parts.optJSONObject(key).optString("spec") +
+            "\n" +
+            Advisor.join(p.optJSONArray("pins"))
+        );
+        pip.react(ix == 0 ? Pip.Mood.THINKING : Pip.Mood.CURIOUS);
+      });
+      options[i] = button;
+      col.addView(button, -1, d(49));
+      boards[i].setOnClickListener(v -> button.performClick());
+      TextView price = type(money(a.e.quote(p, a.kit).due), 22, DARK);
+      price.setPadding(0, d(7), 0, 0);
+      col.addView(price);
+    }
+    options[0].callOnClick();
+    LinearLayout line = a.row();
+    line.addView(pip, d(68), d(68));
+    line.addView(detail, weight());
+    a.add(line, 9);
+    divider();
+    LinearLayout summary = a.row();
+    summary.addView(type("Known cost change", 16, SUB), weight());
+    summary.addView(
+      type(
+        (delta > 0 ? "+" : "") + money(delta),
+        24,
+        delta > 0 ? EMBER : LAGOON
+      )
+    );
+    a.add(summary, 14);
+    if (unpriced) a.body("Some items are unpriced. Compare before buying.");
+    a.body("Switching changes the wiring, cable and firmware.");
   }
 
   void build(JSONObject x, JSONObject p) {
     int step = x.optInt("done"),
       count = p.optJSONArray("steps").length();
-    a.add(
-      micro(
-        (step < count ? "STEP " + (step + 1) + " OF " + count : "REVIEW") +
-          "    /    REV " +
-          x.optInt("rev")
-      ),
-      13
+    LinearLayout info = a.row();
+    TextView title = type(p.optString("title"), 18, INK);
+    info.addView(title, weight());
+    info.addView(
+      ghost(
+        step < count ? "Step " + (step + 1) + " / " + count : "Review",
+        R.drawable.ic_menu,
+        () -> routeMap(x, p)
+      )
     );
+    a.add(info, 6);
     steps(x, p);
-    stage(p.optString("id"), false, 167);
-    a.add(type(p.optString("title"), 15, LAGOON), 17);
-    head(a.next(x, p), 25);
+    int h = vh(27, 181, 248);
+    FrameLayout stage = art(BenchArt.Mode.PRINT, h, 19);
+    stage.setTag("technicalStage");
+    stage.setBackground(deep(26));
+    stage.setClipToOutline(true);
+    String key = p.optString("id");
+    String subject =
+      step == 2 && (key.equals("uno") || key.equals("esp")) ? "code" : key;
+    ImageView project = object(subject, 318);
+    place(
+      stage,
+      project,
+      Math.min(325, a.getResources().getConfiguration().screenWidthDp - 94),
+      h - 30,
+      Gravity.CENTER,
+      0,
+      0
+    );
+    if ((key.equals("uno") || key.equals("esp")) && step == 0) {
+      TextView tag = micro(key.equals("uno") ? "UNO R3" : "ESP32");
+      tag.setTextColor(MINT);
+      place(stage, tag, -2, -2, Gravity.BOTTOM | Gravity.START, 14, -12);
+    }
+    TextView task = head(a.next(x, p), 24);
+    ((LinearLayout.LayoutParams) task.getLayoutParams()).topMargin = d(21);
     if (step == count) guidance(
-      "All steps marked. Review the evidence you recorded.",
+      "Review your evidence before sharing.",
       Pip.Mood.ENCOURAGEMENT
     );
+  }
+
+  void risk(String message) {
+    TextView caution = type(message, 15, 0xff66371c);
+    caution.setPadding(d(13), d(11), d(14), d(11));
+    caution.setBackground(surface(a, 16, 0xfffff4dc, 0xffffe9d5));
+    Drawable icon = a.getDrawable(R.drawable.ic_warning).mutate();
+    icon.setTint(EMBER);
+    caution.setCompoundDrawablePadding(d(10));
+    caution.setCompoundDrawablesRelativeWithIntrinsicBounds(
+      icon,
+      null,
+      null,
+      null
+    );
+    a.add(caution, 14);
   }
 }

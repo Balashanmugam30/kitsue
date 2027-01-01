@@ -5,7 +5,7 @@ import android.graphics.*;
 import android.view.View;
 
 /** A loose, unlabelled part illustrates framing before the camera is opened. */
-final class Probe extends View {
+final class Probe extends android.widget.FrameLayout {
 
   private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Shader shell = new LinearGradient(
@@ -24,26 +24,20 @@ final class Probe extends View {
 
   Probe(Context c) {
     super(c);
+    addView(new BenchArt(c, BenchArt.Mode.SCANNER), -1, -1);
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
   }
 
   @Override
-  protected void onDraw(Canvas c) {
-    super.onDraw(c);
-    float s = Math.min(getWidth() / 300f, getHeight() / 72f);
+  protected void dispatchDraw(Canvas c) {
+    super.dispatchDraw(c);
+    c.save();
+    float s = Math.min(getWidth() / 440f, getHeight() / 390f);
     c.translate(getWidth() / 2f - 150 * s, getHeight() / 2f - 36 * s);
     c.scale(s, s);
-    p.setColor(Spark.LAGOON);
-    p.setStrokeWidth(3);
-    p.setStrokeCap(Paint.Cap.ROUND);
-    for (int i = 0; i < 4; i++) {
-      int x = i % 2 == 0 ? 4 : 296,
-        y = i < 2 ? 4 : 68;
-      c.drawLine(x, y, x + (x == 4 ? 16 : -16), y, p);
-      c.drawLine(x, y, x, y + (y == 4 ? 16 : -16), p);
-    }
+    c.rotate(-17, 150, 36);
     p.setStrokeWidth(5);
-    p.setColor(Spark.DARK);
+    p.setColor(0xffccf9ed);
     c.drawLine(52, 36, 248, 36, p);
     p.setColor(0x59051a1b);
     c.drawOval(85, 49, 215, 63, p);
@@ -58,5 +52,6 @@ final class Probe extends View {
     }
     p.setColor(0x5affffff);
     c.drawRoundRect(98, 20, 201, 26, 3, 3, p);
+    c.restore();
   }
 }

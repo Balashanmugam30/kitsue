@@ -14,15 +14,20 @@ import java.util.function.Consumer;
 /** One continuous edge-to-edge light field. No camera or window capture. */
 final class Workbench extends View {
 
-  private final LruCache<Integer, Bitmap> photos = new LruCache<>(8);
+  private final LruCache<Integer, Bitmap> photos = new LruCache<>(6144) {
+    @Override
+    protected int sizeOf(Integer key, Bitmap value) {
+      return Math.max(1, value.getAllocationByteCount() / 1024);
+    }
+  };
   private final ExecutorService decoder = Executors.newSingleThreadExecutor();
   private volatile int generation;
-  private final Paint base = new Paint(),
-    glow = new Paint();
+  private final Paint base = new Paint();
+  private final Paint filter = new Paint(Paint.FILTER_BITMAP_FLAG);
+  private final Rect bounds = new Rect();
+  private Bitmap field;
   private int accent = Spark.PEACH;
-  private float bias = .96f,
-    strength = 1;
-  private ValueAnimator light;
+  private final float bias = .54f;
   private View floating;
 
   Workbench(Context c) {
@@ -31,7 +36,14 @@ final class Workbench extends View {
   }
 
   void photo(int id, Consumer<Bitmap> apply) {
-    Bitmap cached = photos.get(id);
+    photo(id, 280, apply);
+  }
+
+  void photo(int id, int dp, Consumer<Bitmap> apply) {
+    int target = Pulse.d(getContext(), dp);
+    int sample = target <= 160 ? 4 : target <= 360 ? 2 : 1;
+    int key = id * 8 + sample;
+    Bitmap cached = photos.get(key);
     if (cached != null) {
       apply.accept(cached);
       return;
@@ -40,13 +52,15 @@ final class Workbench extends View {
     if (decoder.isShutdown()) return;
     decoder.execute(() -> {
       if (token != generation) return;
-      Bitmap b = photos.get(id);
+      Bitmap b = photos.get(key);
       if (b == null) {
         // Illustration dimensions are bounded at export.
-        b = BitmapFactory.decodeResource(getResources(), id);
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = sample;
+        b = BitmapFactory.decodeResource(getResources(), id, opts);
         if (b == null) return;
         b.prepareToDraw();
-        photos.put(id, b);
+        photos.put(key, b);
       }
       Bitmap ready = b;
       post(() -> {
@@ -56,7 +70,6 @@ final class Workbench extends View {
   }
 
   void stop() {
-    if (light != null) light.cancel();
     floating = null;
   }
 
@@ -87,64 +100,59 @@ final class Workbench extends View {
     generation++;
     // Even pages without a dedicated reference inherit the Spark White surface.
     int color = switch (route) {
-      case "Welcome", "Idea", "Journal", "Showcase" -> 0xffffd2b0;
-      case "Today", "Workspace", "Lab", "Kit" -> 0xffbdeae1;
+      case "Welcome" -> 0xffffcc95;
+      case "Idea", "Journal", "Showcase" -> 0xffffead3;
+      case "Today" -> 0xff93dcd0;
+      case "Workspace", "Lab", "Kit" -> 0xffcdf0e4;
       default -> 0xffd3ede9;
     };
     illuminate(color, false, dock);
   }
 
   void illuminate(int color, boolean motion, OrbitDock dock) {
-    if (light != null) light.cancel();
+    if (!motion && color == accent && base.getShader() != null) {
+      dock.tint(color);
+      return;
+    }
     accent = color;
-    bias = .08f;
-    strength = 1;
+
     if (getWidth() > 0) shaders(getWidth(), getHeight());
     dock.tint(color);
     invalidate();
-    if (motion && !Pulse.still(getContext())) {
-      light = ValueAnimator.ofFloat(.3f, 1);
-      light.setDuration(385);
-      light.addUpdateListener(a -> {
-        strength = (float) a.getAnimatedValue();
-        invalidate();
-      });
-      light.start();
-    }
   }
 
   private void shaders(int w, int h) {
+    // One opaque draw covers the window. No overlaid full-height glow surface.
+    int width = Math.max(1, w / 8),
+      height = Math.max(1, h / 8);
+    bounds.set(0, 0, w, h);
+    if (
+      field == null || field.getWidth() != width || field.getHeight() != height
+    ) {
+      field = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+      field.setHasAlpha(false);
+    }
+    int mid = androidx.core.graphics.ColorUtils.blendARGB(
+      accent,
+      Spark.PAPER,
+      .50f
+    );
     base.setShader(
-      new LinearGradient(
-        0,
-        0,
-        0,
-        h,
-        new int[] { Spark.PAPER, 0xffffffff, 0xfff4f9f5 },
-        new float[] { 0, .48f, 1 },
-        Shader.TileMode.CLAMP
-      )
-    );
-    glow.setShader(
       new RadialGradient(
-        w * bias,
-        h * .21f,
-        Math.max(w * .9f, h * .39f),
-        new int[] {
-          accent,
-          androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 105),
-          accent & 0xffffff,
-        },
-        new float[] { 0, .5f, 1 },
+        width * bias,
+        height * .27f,
+        Math.max(width * .78f, height * .55f),
+        new int[] { accent, mid, Spark.PAPER },
+        new float[] { 0, .54f, 1 },
         Shader.TileMode.CLAMP
       )
     );
+    // Reuse a low-frequency color field. Only size and tint changes evaluate the gradient.
+    new Canvas(field).drawPaint(base);
   }
 
   @Override
   protected void onDraw(Canvas c) {
-    c.drawPaint(base);
-    glow.setAlpha((int) (207 * strength));
-    c.drawPaint(glow);
+    if (field != null) c.drawBitmap(field, null, bounds, filter);
   }
 }

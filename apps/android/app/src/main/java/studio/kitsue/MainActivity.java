@@ -143,7 +143,7 @@ public final class MainActivity extends ComponentActivity {
     book = new ViewModelProvider(this).get(Notebook.class);
     WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
     root = new FrameLayout(this);
-    root.setBackgroundColor(Spark.PAPER);
+
     scene = new Workbench(this);
     root.addView(scene);
     ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
@@ -179,24 +179,10 @@ public final class MainActivity extends ComponentActivity {
       reserveDock()
     );
     root.addView(nav, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
-    for (int i = 0; i < TABS.length; i++) {
-      String tab = TABS[i];
-      Button b = button(
-        tab.equals("Projects") ? "Workshop" : tab,
-        0,
-        false,
-        () -> go(tab)
-      );
-      b.setTextSize(12);
-      b.setPadding(0, dp(5), 0, dp(5));
-      b.setGravity(Gravity.CENTER);
-      b.setCompoundDrawablePadding(dp(3));
-      b.setBackgroundResource(android.R.color.transparent);
-      b.setMinHeight(dp(56));
-      nav.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
-    }
     nav.setVisibility(View.GONE);
     setContentView(root);
+    // Workbench and the launch scene are opaque. Avoid filling the window twice.
+    getWindow().setBackgroundDrawable(null);
     WindowCompat.getInsetsController(
       getWindow(),
       root
@@ -238,53 +224,45 @@ public final class MainActivity extends ComponentActivity {
       );
     });
     book.status.observe(this, state -> {
+      if (state.equals("loading")) {
+        spark.beginLaunch();
+        return;
+      }
       if (!state.equals("ready")) {
+        spark.finishLaunch(false);
         scroll.removeAllViews();
         LinearLayout stack = column();
         stack.setGravity(Gravity.CENTER);
         stack.setPadding(dp(28), dp(30), dp(28), dp(30));
         scroll.addView(stack);
-        stack.addView(
-          new Pip(
-            this,
-            state.equals("loading") ? Pip.Mood.WELCOME : Pip.Mood.RECOVERY
-          ),
-          dp(160),
-          dp(160)
-        );
+        stack.addView(new Pip(this, Pip.Mood.RECOVERY), dp(160), dp(160));
         boolean recover = state.equals("recover");
         TextView headline = text(
-          recover
-            ? "Restore your notebook?"
-            : state.equals("loading")
-              ? "kitsue"
-              : "Couldn’t open your notebook",
+          recover ? "Restore your notebook?" : "Couldn’t open your notebook",
           26,
           INK
         );
         headline.setGravity(Gravity.CENTER);
         stack.addView(headline);
-        if (!state.equals("loading")) {
-          TextView help = text(
-            recover
-              ? "The latest save is unreadable. The previous local copy may be missing recent edits."
-              : "Reopen Kitsue to try again. Your saved files are unchanged.",
-            16,
-            MUTED
-          );
-          help.setPadding(0, dp(12), 0, dp(24));
-          stack.addView(help);
-          if (recover) stack.addView(
-            button("Review recovery", R.drawable.ic_recovery, true, () ->
-              confirm(
-                "Restore the previous local copy? Cancel to leave both files untouched.",
-                book::recover
-              )
-            ),
-            -1,
-            -2
-          );
-        }
+        TextView help = text(
+          recover
+            ? "The latest save is unreadable. The previous local copy may be missing recent edits."
+            : "Reopen Kitsue to try again. Your saved files are unchanged.",
+          16,
+          MUTED
+        );
+        help.setPadding(0, dp(12), 0, dp(24));
+        stack.addView(help);
+        if (recover) stack.addView(
+          button("Review recovery", R.drawable.ic_recovery, true, () ->
+            confirm(
+              "Restore the previous local copy? Cancel to leave both files untouched.",
+              book::recover
+            )
+          ),
+          -1,
+          -2
+        );
         return;
       }
       e = book.engine;
@@ -304,6 +282,7 @@ public final class MainActivity extends ComponentActivity {
         book.route = "Projects";
         book.index = -1;
       }
+      boolean showIntro = saved == null && firstFrame && deferred == null;
       go(
         book.route.isEmpty()
           ? prefs.has("started")
@@ -311,6 +290,7 @@ public final class MainActivity extends ComponentActivity {
             : "Welcome"
           : book.route
       );
+      spark.finishLaunch(showIntro && animate());
       if (deferred != null) {
         tools.inspection(deferred);
         deferred = null;
@@ -456,6 +436,15 @@ public final class MainActivity extends ComponentActivity {
   }
 
   LinearLayout fold(String name, int icon, boolean open) {
+    return fold(name, icon, open, null);
+  }
+
+  LinearLayout fold(
+    String name,
+    int icon,
+    boolean open,
+    java.util.function.Consumer<LinearLayout> populate
+  ) {
     LinearLayout inside = column();
     inside.setTag("fold:" + ++sectionId);
     if (restore != null) open = restore.getBoolean(
@@ -467,7 +456,11 @@ public final class MainActivity extends ComponentActivity {
     add(toggle, 8);
     add(inside, 0);
     inside.setVisibility(open ? View.VISIBLE : View.GONE);
+    if (open && populate != null) populate.accept(inside);
     toggle.setOnClickListener(v -> {
+      if (populate != null && inside.getChildCount() == 0) populate.accept(
+        inside
+      );
       boolean reveal = inside.getVisibility() != View.VISIBLE;
       inside.setVisibility(reveal ? View.VISIBLE : View.GONE);
       studio.toggle(toggle, name, reveal);
@@ -678,6 +671,25 @@ public final class MainActivity extends ComponentActivity {
       .show();
   }
 
+  private void populateDock() {
+    for (int i = 0; i < TABS.length; i++) {
+      String tab = TABS[i];
+      Button b = button(
+        tab.equals("Projects") ? "Workshop" : tab,
+        0,
+        false,
+        () -> go(tab)
+      );
+      b.setTextSize(12);
+      b.setPadding(0, dp(5), 0, dp(5));
+      b.setGravity(Gravity.CENTER);
+      b.setCompoundDrawablePadding(dp(3));
+      b.setBackgroundResource(android.R.color.transparent);
+      b.setMinHeight(dp(56));
+      nav.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+  }
+
   void reserveDock() {
     FrameLayout.LayoutParams bounds =
       (FrameLayout.LayoutParams) scroll.getLayoutParams();
@@ -747,12 +759,15 @@ public final class MainActivity extends ComponentActivity {
     var bars = WindowCompat.getInsetsController(getWindow(), root);
     bars.setAppearanceLightStatusBars(true);
     bars.setAppearanceLightNavigationBars(true);
+    if (nav.getChildCount() == 0) populateDock();
     scene.show(route, nav);
     reserveDock();
     if (tabIndex != group || firstFrame) {
       nav.select(group, animate() && tabIndex >= 0 && !quiet);
+      int previous = tabIndex;
       tabIndex = group;
       for (int i = 0; i < TABS.length; i++) {
+        if (previous >= 0 && i != previous && i != group) continue;
         boolean active = i == group;
         Button b = (Button) nav.getChildAt(i);
         b.setSelected(active);
@@ -766,13 +781,10 @@ public final class MainActivity extends ComponentActivity {
           active && animate() && icon instanceof Animatable moving
         ) moving.start();
         b.setCompoundDrawablesWithIntrinsicBounds(null, icon, null, null);
-        b.animate().cancel();
-        b.setTranslationY(active && animate() ? dp(5) : 0);
-        if (active && animate()) b.animate().translationY(0).setDuration(270);
       }
     }
     if (!Arrays.asList(TABS).contains(route) && !first) {
-      Button back = button("Back", R.drawable.ic_back, false, () ->
+      Button back = spark.ghost("Back", R.drawable.ic_back, () ->
         getOnBackPressedDispatcher().onBackPressed()
       );
       back.setMinHeight(dp(48));
@@ -815,7 +827,12 @@ public final class MainActivity extends ComponentActivity {
       default -> studio.missing();
     }
     // Fading a whole scroll document requires a potentially very tall offscreen layer.
-    if (restore == null && !firstFrame && animate()) {
+    if (
+      restore == null &&
+      !firstFrame &&
+      animate() &&
+      !Arrays.asList(TABS).contains(route)
+    ) {
       page.setTranslationY(dp(9));
       page
         .animate()
@@ -930,7 +947,7 @@ public final class MainActivity extends ComponentActivity {
       start.setTextColor(Spark.INK);
       start.setCompoundDrawables(null, null, null, null);
       start.setMinHeight(dp(61));
-      ((LinearLayout.LayoutParams) start.getLayoutParams()).topMargin = dp(28);
+      ((LinearLayout.LayoutParams) start.getLayoutParams()).topMargin = dp(24);
       spark.lift(start, 4);
       start.setOnClickListener(v -> {
         boolean show = pageFor(start).getVisibility() != View.VISIBLE;
@@ -1102,12 +1119,28 @@ public final class MainActivity extends ComponentActivity {
   }
 
   void explore() {
-    spark.mast(false);
-    spark.head("Explore projects", 32);
-    body("Guided builds matched to your tools and budget.");
+    LinearLayout bar = row();
+    TextView title = text("Find a project", 34, INK);
+    ViewCompat.setAccessibilityHeading(title, true);
+    bar.addView(title, spark.weight());
+    bar.addView(spark.ghost("Lens", R.drawable.ic_lens, () -> go("Lens")));
+    add(bar, 4);
     var matches = e.rank(prefs, kit);
     EditText input = field("Search by subject or skill", "", false);
+    TextView inputLabel = (TextView) page.getChildAt(page.getChildCount() - 2);
+    inputLabel.setVisibility(View.GONE);
     input.setHint("Try Arduino or logic");
+    input.setContentDescription("Search by subject or skill");
+    Drawable magnifier = getDrawable(R.drawable.ic_search).mutate();
+    magnifier.setTint(Spark.LAGOON);
+    input.setCompoundDrawablesRelativeWithIntrinsicBounds(
+      magnifier,
+      null,
+      null,
+      null
+    );
+    input.setCompoundDrawablePadding(dp(10));
+    input.setMinimumHeight(dp(56));
     input.setHintTextColor(Spark.SUB);
     LinearLayout filters = column();
     add(filters, 6);
@@ -1149,11 +1182,7 @@ public final class MainActivity extends ComponentActivity {
       solo = check("Solo projects", false);
     page = outer;
     filters.setVisibility(View.GONE);
-    Button filter = button("Filters", R.drawable.ic_settings, false, () ->
-      filters.setVisibility(
-        filters.getVisibility() == View.GONE ? View.VISIBLE : View.GONE
-      )
-    );
+    Button filter = spark.ghost("Filters", R.drawable.ic_settings, () -> {});
     LinearLayout actions = row();
     add(actions, 7);
     filter.setPadding(dp(9), 0, dp(9), 0);
@@ -1223,10 +1252,7 @@ public final class MainActivity extends ComponentActivity {
       if (results.getChildCount() == 0) body(
         "No match. Try a shorter search or widen your filters."
       );
-      if (animate()) {
-        results.setAlpha(.3f);
-        results.animate().alpha(1).setDuration(200).start();
-      }
+
       page = outer;
       book.log("recommendation_evaluated");
     };
@@ -1234,11 +1260,24 @@ public final class MainActivity extends ComponentActivity {
     Button apply = button("Show projects", R.drawable.ic_arrow, true, () -> {
       limit[0] = 6;
       filters.setVisibility(View.GONE);
+      filter.setSelected(false);
+      getSystemService(
+        android.view.inputmethod.InputMethodManager.class
+      ).hideSoftInputFromWindow(input.getWindowToken(), 0);
       update.run();
     });
     apply.setTextSize(14);
     apply.setMinHeight(dp(50));
     add(apply, 8);
+    apply.setVisibility(View.GONE);
+    filter.setOnClickListener(v -> {
+      boolean open = filters.getVisibility() == View.GONE;
+      filters.setVisibility(open ? View.VISIBLE : View.GONE);
+      filter.setSelected(open);
+      apply.setVisibility(
+        open || input.length() > 0 ? View.VISIBLE : View.GONE
+      );
+    });
     input.setSingleLine(true);
     input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
     input.setOnEditorActionListener((v, action, event) -> {
@@ -1279,6 +1318,11 @@ public final class MainActivity extends ComponentActivity {
           int before,
           int count
         ) {
+          apply.setVisibility(
+            s.length() > 0 || filters.getVisibility() == View.VISIBLE
+              ? View.VISIBLE
+              : View.GONE
+          );
           reset.setVisibility(
             s.length() > 0 || active.length() > 0 ? View.VISIBLE : View.GONE
           );
@@ -1287,13 +1331,18 @@ public final class MainActivity extends ComponentActivity {
         public void afterTextChanged(Editable e) {}
       }
     );
-    spark.head("Recommended for you", 20);
+
     add(results, 6);
     link("I have an idea", R.drawable.ic_idea, "Idea");
-    LinearLayout list = page;
-    page = fold("Project spotlight", R.drawable.ic_explore, false);
-    studio.featured(matches);
-    page = list;
+    fold("Project spotlight", R.drawable.ic_explore, false, slot -> {
+      LinearLayout list = page;
+      try {
+        page = slot;
+        studio.featured(matches);
+      } finally {
+        page = list;
+      }
+    });
     update.run();
   }
 
@@ -1888,84 +1937,15 @@ public final class MainActivity extends ComponentActivity {
           link("Keep my component", R.drawable.ic_confirm, "Workspace");
           break;
         }
-        spark.guidance(
-          "Compare tally builds. Wiring and firmware change with the board.",
-          Pip.Mood.THINKING
-        );
         String to = id.equals("uno") ? "esp" : "uno";
         JSONObject other = e.plans.get(to);
-        LinearLayout pair = row();
-        add(pair, 14);
         LinearLayout surface = page;
-        TextView comparison = text("", 16, INK);
-        List<Button> choices = new ArrayList<>();
-        for (JSONObject option : new JSONObject[] { p, other }) {
-          String key = option.optString("id");
-          JSONObject part = e.parts.optJSONObject(key);
-          var price = e.quote(option, kit);
-          page = column();
-          page.setBackground(Spark.surface(this, 22, 0xffffffff, 0xffeaf5f1));
-          spark.inset(page, 11);
-          LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(
-            0,
-            -2,
-            1
-          );
-          size.setMarginEnd(dp(7));
-          pair.addView(page, size);
-          ImageView item = art(key, 108);
-          Button select = button(
-            key.equals("uno") ? "Uno R3" : "ESP32",
-            0,
-            false,
-            () -> {
-              for (Button btn : choices) {
-                boolean chosen = choices.indexOf(btn) == (option == p ? 0 : 1);
-                btn.setSelected(chosen);
-                btn.setBackground(Spark.control(this, chosen));
-                btn.setTextColor(Spark.INK);
-              }
-              comparison.setText(
-                option.optString("path") +
-                  "\n" +
-                  Advisor.join(option.optJSONArray("pins"))
-              );
-              Pulse.enter(item, 10, 240);
-              Pulse.enter(comparison, 5, 180);
-            }
-          );
-          select.setGravity(Gravity.CENTER);
-          choices.add(select);
-          add(select, 6);
-          item.setOnClickListener(v -> select.performClick());
-          body(
-            (option == p ? "Current" : "Alternative") +
-              " · " +
-              (owned(kit, key) > 0 ? "Owned" : "Needed")
-          );
-          add(text(price.summary(), 18, ACTION), 8);
-          body(part.optString("spec"));
-          body(key.equals("esp") ? "Wi-Fi scan" : "USB only");
-        }
-        page = surface;
-        comparison.setBackground(
-          Spark.surface(this, 13, 0xffeef7f4, Spark.ICE)
-        );
-        spark.inset(comparison, 12);
-        add(comparison, 14);
-        choices.get(0).callOnClick();
         var candidate = e.quote(other, kit);
-        int delta = candidate.due - q.due;
-        body(
-          "Known cost change · " +
-            money(delta) +
-            (q.unknown || candidate.unknown
-              ? " · Some items unpriced. Compare before buying."
-              : delta < 0
-                ? " · Lower purchase cost with the alternative"
-                : delta > 0
-                  ? " · Current build costs less"
-                  : " · Equal estimates")
+        spark.comparison(
+          p,
+          other,
+          candidate.due - q.due,
+          q.unknown || candidate.unknown
         );
         boolean requiresWifi =
           id.equals("esp") &&
@@ -2084,7 +2064,7 @@ public final class MainActivity extends ComponentActivity {
       }
       case "Build" -> {
         spark.build(x, p);
-        if (!manual) body(p.optString("risk"));
+        if (!manual) spark.risk(p.optString("risk"));
         if (x.optInt("done") < p.optJSONArray("steps").length()) primary(
           "Mark step complete",
           () -> {
@@ -2098,7 +2078,10 @@ public final class MainActivity extends ComponentActivity {
                 !isFinishing() &&
                 page == destination &&
                 destination.isAttachedToWindow()
-              ) spark.saved(destination);
+              ) spark.saved(
+                destination,
+                x.optInt("done") == p.optJSONArray("steps").length()
+              );
             });
           }
         );

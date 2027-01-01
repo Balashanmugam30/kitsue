@@ -67,14 +67,14 @@ abstract class InspectionActivity extends ComponentActivity {
       getWindow(),
       getWindow().getDecorView()
     );
-    bars.setAppearanceLightStatusBars(true);
+    bars.setAppearanceLightStatusBars(!(this instanceof LensActivity));
     bars.setAppearanceLightNavigationBars(true);
     FrameLayout root = new FrameLayout(this);
     root.setBackground(
       new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {
-        Spark.PAPER,
-        Spark.MIST,
-        0xfffafffd,
+        this instanceof LensActivity ? 0xff071f23 : Spark.PAPER,
+        this instanceof LensActivity ? 0xff186766 : Spark.MIST,
+        this instanceof LensActivity ? 0xff092b31 : 0xfffafffd,
       })
     );
     stage = new FrameLayout(this);
@@ -86,7 +86,10 @@ abstract class InspectionActivity extends ComponentActivity {
         new int[] { 0xf2fcfdfb, 0x00fcfdfb, 0x00fcfdfb, 0x00fcfdfb, 0xeefcfdfb }
       )
     );
-    root.addView(veil, new FrameLayout.LayoutParams(FILL, FILL));
+    if (!(this instanceof LensActivity)) root.addView(
+      veil,
+      new FrameLayout.LayoutParams(FILL, FILL)
+    );
 
     FrameLayout controls = new FrameLayout(this);
     ViewCompat.setOnApplyWindowInsetsListener(controls, (v, insets) -> {
