@@ -31,7 +31,7 @@ final class OpticsAim extends View {
       -.4f,
       -.45f,
       1.95f,
-      new int[] { 0xfff74468, 0xbcb31d3b, 0x00b31d3b },
+      new int[] { 0xffff7838, 0xbcc74c12, 0x00c74c12 },
       null,
       Shader.TileMode.CLAMP
     );
@@ -39,7 +39,7 @@ final class OpticsAim extends View {
       -.28f,
       -.41f,
       1.28f,
-      new int[] { 0xff55789d, 0xff14273b, 0xff050f18, 0xff223e5c },
+      new int[] { 0xff59aaa4, 0xff103f43, 0xff0c2426, 0xff155859 },
       null,
       Shader.TileMode.CLAMP
     );
@@ -48,7 +48,7 @@ final class OpticsAim extends View {
       0,
       1,
       new int[] {
-        0xff091724, 0xff233e59, 0xff080f18, 0xff53657b, 0xff14273b, 0xff091724,
+        0xff0b2628, 0xff206560, 0xff081f20, 0xff517a75, 0xff103f43, 0xff0b2628,
       },
       new float[] { 0, .64f, .82f, .83f, .91f, 1 },
       Shader.TileMode.CLAMP
@@ -87,7 +87,7 @@ final class OpticsAim extends View {
       ink.setStrokeCap(Paint.Cap.ROUND);
       for (int pass = 0; pass < 2; pass++) {
         ink.setStrokeWidth(pass == 0 ? 5f : 2.5f);
-        ink.setColor(pass == 0 ? 0x78091724 : match ? 0xffff6685 : 0xfff6f5f1);
+        ink.setColor(pass == 0 ? 0x780b2628 : match ? 0xffffa15b : 0xfffcfdfb);
         for (int i = 0; i < 4; i++) {
           c.drawLine(-half, 28 - half, -half, 12 - half, ink);
           arc.set(-half, -half, 24 - half, 24 - half);
@@ -96,7 +96,7 @@ final class OpticsAim extends View {
           c.rotate(90);
         }
       }
-      ink.setColor(0xddf6f5f1);
+      ink.setColor(0xddfcfdfb);
       ink.setStrokeWidth(1.5f);
       c.drawLine(-6, 0, 6, 0, ink);
       c.drawLine(0, -6, 0, 6, ink);
@@ -119,26 +119,26 @@ final class OpticsAim extends View {
       ink.setShader(null);
       ink.setStyle(Paint.Style.STROKE);
       ink.setStrokeWidth(.011f);
-      ink.setColor(0xfff74468);
+      ink.setColor(0xffff7838);
       c.drawCircle(0, 0, .70f, ink);
-      ink.setColor(0x88b5c8d9);
+      ink.setColor(0x88b7e4df);
       c.drawCircle(0, 0, .785f, ink);
       for (int i = 0; i < 120; i++) {
         ink.setStrokeWidth(i % 10 == 0 ? .015f : .008f);
-        ink.setColor(i % 10 == 0 ? 0xfff6f5f1 : 0x7395aec3);
+        ink.setColor(i % 10 == 0 ? 0xfffcfdfb : 0x7391c6bc);
         c.drawLine(0, -.98f, 0, i % 10 == 0 ? -.87f : -.93f, ink);
         c.rotate(3);
       }
       ink.setStyle(Paint.Style.FILL);
       if (family < 0) {
         for (int i = 0; i < 6; i++) {
-          ink.setColor(i == 0 ? 0xfff74468 : i == 1 ? 0xff79152a : 0xa43f627d);
+          ink.setColor(i == 0 ? 0xffff7838 : i == 1 ? 0xffa63d0d : 0xa43c766e);
           c.drawPath(blade, ink);
           c.rotate(60);
         }
-        ink.setColor(0xff06121f);
+        ink.setColor(0xff0a2324);
         c.drawCircle(0, 0, .245f, ink);
-        ink.setColor(0xb5ff6685);
+        ink.setColor(0xb5ffa15b);
         c.drawCircle(-.07f, -.08f, .057f, ink);
         ink.setColor(Color.WHITE);
         c.drawCircle(-.13f, -.015f, .021f, ink);
@@ -154,7 +154,7 @@ final class OpticsAim extends View {
   private void drawFamily(Canvas c) {
     ink.setStrokeWidth(.026f);
     ink.setStyle(Paint.Style.STROKE);
-    ink.setColor(0xfff6f5f1);
+    ink.setColor(0xfffcfdfb);
     c.drawRoundRect(-.44f, -.31f, .44f, .31f, .052f, .052f, ink);
     switch (family) {
       case 0, 3 -> {

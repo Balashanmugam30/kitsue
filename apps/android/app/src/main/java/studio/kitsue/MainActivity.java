@@ -22,10 +22,9 @@ import org.json.*;
 
 public final class MainActivity extends ComponentActivity {
 
-  static final int INK = Pulse.PAPER,
-    MUTED = Pulse.SECOND,
-    ACTION = Pulse.HOT;
-  boolean light = true;
+  static final int INK = Spark.INK,
+    MUTED = Spark.SUB,
+    ACTION = Spark.LAGOON;
   final Spark spark = new Spark(this);
   String caller = "You",
     projectParent = "Workspace";
@@ -363,7 +362,7 @@ public final class MainActivity extends ComponentActivity {
     GradientDrawable g = new GradientDrawable();
     g.setColor(color);
     g.setCornerRadius(dp(radius));
-    g.setStroke(Math.max(1, dp(1) / 2), 0x4dc4def4);
+    g.setStroke(Math.max(1, dp(1) / 2), 0x26285956);
     return g;
   }
 
@@ -399,17 +398,7 @@ public final class MainActivity extends ComponentActivity {
     TextView t = new TextView(this);
     t.setText(s);
     t.setTextSize(size);
-    t.setTextColor(
-      light
-        ? color == INK
-          ? Spark.INK
-          : color == MUTED
-            ? Spark.SUB
-            : color == ACTION
-              ? Spark.LAGOON
-              : color
-        : color
-    );
+    t.setTextColor(color);
     t.setLineSpacing(0, 1.12f);
     setWeight(t, size >= 18 ? 705 : 470);
     if (size >= 24) {
@@ -428,7 +417,7 @@ public final class MainActivity extends ComponentActivity {
       ImageView logo = new ImageView(this);
       if (book.route.equals("Swap")) {
         logo.setImageResource(R.drawable.pulse_swap);
-        logo.setColorFilter(Pulse.HOT);
+        logo.setColorFilter(Spark.LAGOON);
         if (
           animate() && logo.getDrawable() instanceof Animatable icon
         ) icon.start();
@@ -444,7 +433,7 @@ public final class MainActivity extends ComponentActivity {
     LinearLayout segments = row();
     for (int i = 0; i < count; i++) {
       View tick = new View(this);
-      tick.setBackground(surface(i < done ? Pulse.HOT : 0xff375675, 4));
+      tick.setBackground(surface(i < done ? Spark.LAGOON : Spark.TRACK, 4));
       LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(
         0,
         dp(6),
@@ -502,11 +491,7 @@ public final class MainActivity extends ComponentActivity {
 
   void sheet(String s) {
     TextView v = text(s, 15, INK);
-    v.setBackground(
-      light
-        ? Spark.surface(this, 17, Spark.PAPER, Spark.ICE)
-        : Pulse.panel(this, 17, 0xff203a54, 0xff10263c)
-    );
+    v.setBackground(Spark.surface(this, 17, Spark.PAPER, Spark.ICE));
     v.setPadding(dp(16), dp(15), dp(16), dp(15));
     add(v, 10);
   }
@@ -526,17 +511,15 @@ public final class MainActivity extends ComponentActivity {
     b.setTextSize(15);
     setWeight(b, 655);
     b.setStateListAnimator(null);
-    int color = light ? Spark.INK : solid ? Pulse.DARK : INK;
+    int color = INK;
     b.setTextColor(color);
     b.setMinHeight(dp(54));
     b.setMinimumWidth(0);
     b.setMinWidth(0);
     b.setPadding(dp(16), dp(10), dp(16), dp(10));
-    b.setGravity(light && solid ? Gravity.CENTER : Gravity.CENTER_VERTICAL);
-    b.setBackground(
-      light ? Spark.control(this, solid) : Pulse.controls(this, solid)
-    );
-    if (light && solid) {
+    b.setGravity(solid ? Gravity.CENTER : Gravity.CENTER_VERTICAL);
+    b.setBackground(Spark.control(this, solid));
+    if (solid) {
       spark.lift(b, 4);
       b.setTextSize(16);
       b.setMinHeight(dp(58));
@@ -544,7 +527,7 @@ public final class MainActivity extends ComponentActivity {
     Pulse.press(b);
     if (icon != 0) {
       Drawable d = getDrawable(icon).mutate();
-      d.setTint(solid ? color : light ? Spark.LAGOON : Pulse.HOT);
+      d.setTint(solid ? color : Spark.LAGOON);
       if (animate() && d instanceof Animatable moving) moving.start();
       b.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
       b.setCompoundDrawablePadding(dp(13));
@@ -598,7 +581,7 @@ public final class MainActivity extends ComponentActivity {
     t.setId(++viewId);
     t.setSaveEnabled(false);
     label.setLabelFor(viewId);
-    t.setTextColor(light ? Spark.INK : INK);
+    t.setTextColor(INK);
     t.setTextSize(16);
     t.setFilters(new InputFilter[] {
       new InputFilter.LengthFilter(numeric ? 6 : 2000),
@@ -610,17 +593,11 @@ public final class MainActivity extends ComponentActivity {
     );
     t.setText(restore == null ? value : restore.getString("f" + viewId, value));
     t.setMinHeight(dp(50));
-    t.setTypeface(getResources().getFont(R.font.geist));
-    t.setBackground(
-      light
-        ? Spark.surface(this, 14, 0xffedf4f0, 0xffffffff)
-        : surface(Pulse.NIGHT, 13)
-    );
+    setWeight(t, 470);
+    t.setBackground(Spark.surface(this, 14, 0xffedf4f0, 0xffffffff));
     t.setOnFocusChangeListener((v, on) -> {
-      GradientDrawable bg = light
-        ? Spark.surface(this, 14, 0xffedf4f0, 0xffffffff)
-        : surface(Pulse.NIGHT, 13);
-      if (on) bg.setStroke(dp(2), light ? Spark.LAGOON : Pulse.HOT);
+      GradientDrawable bg = Spark.surface(this, 14, 0xffedf4f0, 0xffffffff);
+      if (on) bg.setStroke(dp(2), Spark.LAGOON);
       v.setBackground(bg);
     });
     t.setPadding(dp(14), dp(10), dp(14), dp(10));
@@ -635,8 +612,9 @@ public final class MainActivity extends ComponentActivity {
       restore == null ? initial : restore.getBoolean("f" + viewId, initial)
     );
     c.setText(name);
-    c.setTextColor(light ? Spark.INK : INK);
-    if (light) c.setButtonTintList(
+    c.setTextColor(INK);
+    setWeight(c, 470);
+    c.setButtonTintList(
       android.content.res.ColorStateList.valueOf(Spark.LAGOON)
     );
     c.setMinHeight(dp(48));
@@ -652,9 +630,7 @@ public final class MainActivity extends ComponentActivity {
     add(t, 10);
     s.setAdapter(
       new ArrayAdapter<>(
-        light
-          ? new ContextThemeWrapper(this, android.R.style.Theme_Material_Light)
-          : this,
+        this,
         android.R.layout.simple_spinner_dropdown_item,
         opts
       )
@@ -665,12 +641,15 @@ public final class MainActivity extends ComponentActivity {
         : restore.getInt("f" + viewId, selected)
     );
     s.setMinimumHeight(dp(50));
-    s.setBackground(
-      light ? Spark.control(this, false) : Pulse.controls(this, false)
-    );
-    s.setPopupBackgroundDrawable(
-      surface(light ? Spark.PAPER : Pulse.PETROL, 12)
-    );
+    LayerDrawable picker = new LayerDrawable(new Drawable[] {
+      Spark.control(this, false),
+      getDrawable(R.drawable.spark_drop),
+    });
+    picker.setLayerGravity(1, Gravity.END | Gravity.CENTER_VERTICAL);
+    picker.setLayerInsetEnd(1, dp(12));
+    s.setBackground(picker);
+    s.setPaddingRelative(dp(4), 0, dp(36), dp(2));
+    s.setPopupBackgroundDrawable(surface(Spark.PAPER, 12));
     add(s, 4);
     return s;
   }
@@ -765,11 +744,10 @@ public final class MainActivity extends ComponentActivity {
           : 2;
       default -> 2;
     };
-    light = Spark.pilot(route);
     var bars = WindowCompat.getInsetsController(getWindow(), root);
-    bars.setAppearanceLightStatusBars(light);
-    bars.setAppearanceLightNavigationBars(light);
-    scene.show(route, animate(), nav);
+    bars.setAppearanceLightStatusBars(true);
+    bars.setAppearanceLightNavigationBars(true);
+    scene.show(route, nav);
     reserveDock();
     if (tabIndex != group || firstFrame) {
       nav.select(group, animate() && tabIndex >= 0 && !quiet);
@@ -871,35 +849,30 @@ public final class MainActivity extends ComponentActivity {
 
   int asset(String name) {
     return switch (name) {
-      case "uno", "board", "range", "heartbeat" -> R.drawable.uno_studio;
-      case "esp", "wifi" -> R.drawable.esp;
+      case "uno", "board", "heartbeat" -> R.drawable.spark_uno;
+      case "esp", "wifi" -> R.drawable.spark_esp;
+      case "range" -> R.drawable.spark_sensor;
+      case "divide" -> R.drawable.spark_resistor;
+      case "adder", "bits", "full", "fifo" -> R.drawable.spark_bits;
       case
-        "adder",
         "pwm",
-        "divide",
-        "full",
-        "debounce",
-        "adc",
         "hysteresis",
         "heartbeat-gap",
-        "pulse" -> R.drawable.pulse;
-      case "iris", "grow" -> R.drawable.grow;
-      case
-        "spectrum",
-        "threshold",
-        "histogram",
-        "overlap",
-        "optic" -> R.drawable.optic;
-      case "log", "code" -> R.drawable.code;
-      case "bridge" -> R.drawable.bridge;
-      case "sketch", "manual" -> R.drawable.sketch;
-      case "tray" -> R.drawable.tray;
-      case "rain", "rain-window" -> R.drawable.rain;
-      case "studio" -> R.drawable.studio;
-      case "motor-balance", "rover", "gears" -> R.drawable.gears;
-      default -> e != null && e.plans.containsKey(name)
-        ? R.drawable.code
-        : R.drawable.arm;
+        "debounce",
+        "adc",
+        "pulse" -> R.drawable.spark_logic;
+      case "iris", "grow" -> R.drawable.spark_plant;
+      case "threshold", "overlap", "optic" -> R.drawable.spark_optic;
+      case "spectrum" -> R.drawable.spark_sample;
+      case "drift" -> R.drawable.spark_temp;
+      case "outlier", "confusion", "histogram" -> R.drawable.spark_metrics;
+      case "log", "code", "csv-clean" -> R.drawable.spark_code;
+      case "bridge" -> R.drawable.spark_bridge;
+      case "sketch", "manual", "studio" -> R.drawable.spark_notes;
+      case "tray" -> R.drawable.spark_kit;
+      case "rain", "rain-window" -> R.drawable.spark_rain;
+      case "motor-balance", "rover", "gears" -> R.drawable.spark_gears;
+      default -> R.drawable.spark_notes;
     };
   }
 
@@ -1094,7 +1067,7 @@ public final class MainActivity extends ComponentActivity {
     action("Save again", R.drawable.ic_retry, () -> book.save("retry"));
     page = fold("Image credits", R.drawable.ic_journal, false);
     body(
-      "Cropped from Wikimedia Commons. Arduino Uno - R3 by SparkFun Electronics (CC BY 2.0). Steel truss arch 8095 by Chris Light (CC BY-SA 4.0, crop shares this licence). Laptop Programmcode by Negative Space and Waterfalls in forest - Bidar by Anonymous0006 (CC0). Robot arm and studio scenes are illustrations. Board diagram is illustrative."
+      "Kitsue created the Spark Studio component and project illustrations. These do not show exact pin locations. Legacy images cropped from Wikimedia Commons. Arduino Uno - R3 by SparkFun Electronics (CC BY 2.0). Steel truss arch 8095 by Chris Light (CC BY-SA 4.0, crop shares this licence). Laptop Programmcode by Negative Space and Waterfalls in forest - Bidar by Anonymous0006 (CC0). Robot arm and studio scenes are illustrations. Board diagram is illustrative."
     );
     body(
       "creativecommons.org/licenses/by/2.0/\ncreativecommons.org/licenses/by-sa/4.0/"
@@ -1117,8 +1090,7 @@ public final class MainActivity extends ComponentActivity {
   }
 
   void card(Engine.Match m) {
-    if (light) spark.result(m);
-    else studio.result(m);
+    spark.result(m);
   }
 
   void show(String id) {
@@ -2198,8 +2170,7 @@ public final class MainActivity extends ComponentActivity {
           x.optString("code", p.optString("code")),
           false
         );
-        code.setBackground(surface(0xff05121e, 16));
-        code.setTextColor(0xffbce8ff);
+        code.setTextColor(Spark.DARK);
         code.setMinLines(7);
         code.setGravity(Gravity.TOP);
         code.setTextSize(14);

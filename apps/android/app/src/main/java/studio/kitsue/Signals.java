@@ -56,14 +56,14 @@ final class Signals extends View {
   }
 
   void signal(boolean on) {
-    ink.setColor(on ? Pulse.HOT : Pulse.SECOND);
+    ink.setColor(on ? Spark.EMBER : Spark.LAGOON);
   }
 
   @Override
   protected void onDraw(Canvas c) {
     super.onDraw(c);
     c.scale(getWidth() / 320f, getHeight() / 170f);
-    ink.setColor(Pulse.PETROL);
+    ink.setColor(Spark.MIST);
     c.drawRoundRect(0, 0, 320, 170, 24, 24, ink);
     for (int i = 0; i < 2; i++) {
       boolean input = i == 0 ? a : b;
@@ -79,7 +79,7 @@ final class Signals extends View {
       c.drawRoundRect(156, y - 22, 223, y + 22, 16, 16, ink);
       c.drawLine(223, y, 223 + blend * 44, y, ink);
       c.drawText(output ? "1" : "0", 284, y + 5, ink);
-      ink.setColor(Pulse.NIGHT);
+      ink.setColor(Spark.PAPER);
       c.drawText(i == 0 ? "XOR" : "AND", 190, y + 5, ink);
     }
   }

@@ -18,7 +18,7 @@ final class OrbitDock extends LinearLayout {
     stretch;
   private ValueAnimator move;
   private Shader shell, glint;
-  private int accent = Pulse.PINK;
+  private int accent = Spark.MINT;
 
   OrbitDock(Context c) {
     super(c);
@@ -65,7 +65,7 @@ final class OrbitDock extends LinearLayout {
       0,
       w,
       h,
-      new int[] { 0xbbf8fbff, 0x27aecbde, 0x66ffe1eb, 0x258db4dd, 0x7ab5c8d9 },
+      new int[] { 0xbbf8fbff, 0x27b7e4df, 0x66fff0e5, 0x25a7d5cf, 0x7ab5d9d1 },
       null,
       Shader.TileMode.CLAMP
     );

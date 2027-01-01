@@ -21,7 +21,7 @@ final class SignalScope extends View {
     super(a);
     lab = k;
     values = v;
-    setBackground(Pulse.panel(a, 20, 0xff162f48, Pulse.NIGHT));
+    setBackground(Spark.surface(a, 20, Spark.PAPER, Spark.MIST));
     ink.setStrokeCap(Paint.Cap.ROUND);
     setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
   }
@@ -31,7 +31,7 @@ final class SignalScope extends View {
     float w = getWidth(),
       h = getHeight(),
       step = w / 16;
-    ink.setColor(0x30437ca6);
+    ink.setColor(0x2912666a);
     ink.setStrokeWidth(1);
     for (int i = 1; i < 16; i++) c.drawLine(step * i, 0, step * i, h, ink);
     for (int i = 1; i < 8; i++) c.drawLine(0, (h * i) / 8, w, (h * i) / 8, ink);
@@ -39,7 +39,7 @@ final class SignalScope extends View {
       b = values[1],
       z = values.length == 3 ? values[2] : 0;
     ink.setStrokeWidth(6);
-    ink.setColor(Pulse.HOT);
+    ink.setColor(Spark.EMBER);
     ink.setStyle(Paint.Style.STROKE);
     wire.reset();
     if (lab <= 2) {
@@ -51,7 +51,7 @@ final class SignalScope extends View {
       for (int j = 0; j < rows.length; j++) {
         float x = (w * (j + .5f)) / 5,
           y = h * (rows[j] == 0 ? .71f : .28f);
-        ink.setColor(rows[j] == 1 ? Pulse.HOT : Pulse.SECOND);
+        ink.setColor(rows[j] == 1 ? Spark.EMBER : Spark.LAGOON);
         c.drawLine(x, h * .8f, x, y, ink);
         c.drawCircle(x, y, 9, ink);
       }
@@ -79,7 +79,7 @@ final class SignalScope extends View {
           : Experiments.labs[lab].max()[0];
       if (lab == 6) max /= Experiments.labs[lab].min()[2];
       for (int i = 0; i < 24; i++) {
-        ink.setColor(i < (value * 24) / max ? Pulse.HOT : 0xff31536e);
+        ink.setColor(i < (value * 24) / max ? Spark.EMBER : 0xff95bdb8);
         float x = (w * (i + 1)) / 25;
         c.drawLine(x, h * .27f, x, h * .73f, ink);
       }

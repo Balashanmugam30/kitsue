@@ -45,7 +45,7 @@ final class OpticsPrint extends View {
     c.save();
     c.translate(x, y);
     image.set(-half, -half, half, half);
-    ink.setColor(0x64091724);
+    ink.setColor(0x640b2628);
     c.drawRoundRect(
       -half - density * 6,
       -half + density * 4,
@@ -55,7 +55,7 @@ final class OpticsPrint extends View {
       10 * density,
       ink
     );
-    ink.setColor(0xfff6f5f1);
+    ink.setColor(0xfffcfdfb);
     float d = density * 6;
     c.drawRoundRect(-half - d, -half - d, half + d, half + d, d, d, ink);
     c.drawBitmap(tray, null, image, ink);
@@ -63,13 +63,13 @@ final class OpticsPrint extends View {
     float r = ink.measureText("120 mm") * .5f + density * 8;
     ink.setStrokeWidth(1.35f * density);
     if (half - r > 8 * density) {
-      ink.setColor(0xffff91a5);
+      ink.setColor(Spark.EMBER);
       c.drawLine(-half, baseline, -r, baseline, ink);
       c.drawLine(r, baseline, half, baseline, ink);
       c.drawLine(-half, baseline - d, -half, baseline + d, ink);
       c.drawLine(half, baseline - d, half, baseline + d, ink);
     }
-    ink.setColor(0xfff6f5f1);
+    ink.setColor(Spark.DARK);
     c.drawText("120 mm", 0, baseline - (ink.ascent() + ink.descent()) / 2, ink);
     c.restore();
   }

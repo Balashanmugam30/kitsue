@@ -32,6 +32,21 @@ public class PilotTest {
       sc.onActivity(a -> {
         assertNotNull(a.e);
         assertEquals(0, a.projects.length());
+        assertEquals(R.drawable.spark_notes, a.asset("manual"));
+        assertEquals(R.drawable.spark_notes, a.asset("future-unmapped"));
+        assertEquals(R.drawable.spark_kit, a.asset("tray"));
+        for (String key : a.e.plans.keySet()) {
+          int image = a.asset(key);
+          assertTrue(
+            key,
+            a.getResources().getResourceEntryName(image).startsWith("spark_")
+          );
+          assertNotEquals(
+            "Missing project illustration for " + key,
+            R.drawable.spark_notes,
+            image
+          );
+        }
       });
       shot("welcome");
       tap("Skip for now");

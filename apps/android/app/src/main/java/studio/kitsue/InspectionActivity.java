@@ -29,9 +29,9 @@ import androidx.core.view.WindowInsetsCompat;
 /** Immersive instruments share a full-bleed stage and a separately inset control layer. */
 abstract class InspectionActivity extends ComponentActivity {
 
-  static final int INK = 0xfff6f5f1,
-    MUTED = 0xffc1d3e3,
-    LIGHT = 0xffffa15b;
+  static final int INK = Spark.INK,
+    MUTED = Spark.SUB,
+    LIGHT = Spark.LAGOON;
   static final int FILL = ViewGroup.LayoutParams.MATCH_PARENT;
   static final int AUTO = ViewGroup.LayoutParams.WRAP_CONTENT;
   FrameLayout stage;
@@ -67,14 +67,15 @@ abstract class InspectionActivity extends ComponentActivity {
       getWindow(),
       getWindow().getDecorView()
     );
-    bars.setAppearanceLightStatusBars(false);
-    bars.setAppearanceLightNavigationBars(false);
+    bars.setAppearanceLightStatusBars(true);
+    bars.setAppearanceLightNavigationBars(true);
     FrameLayout root = new FrameLayout(this);
     root.setBackground(
-      new GradientDrawable(
-        GradientDrawable.Orientation.TL_BR,
-        new int[] { 0xff247c7a, 0xff103f43, 0xff0a2527 }
-      )
+      new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[] {
+        Spark.PAPER,
+        Spark.MIST,
+        0xfffafffd,
+      })
     );
     stage = new FrameLayout(this);
     root.addView(stage, new FrameLayout.LayoutParams(FILL, FILL));
@@ -82,7 +83,7 @@ abstract class InspectionActivity extends ComponentActivity {
     veil.setBackground(
       new GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
-        new int[] { 0xb8091724, 0x00091724, 0x00091724, 0x00091724, 0x9f091724 }
+        new int[] { 0xf2fcfdfb, 0x00fcfdfb, 0x00fcfdfb, 0x00fcfdfb, 0xeefcfdfb }
       )
     );
     root.addView(veil, new FrameLayout.LayoutParams(FILL, FILL));
@@ -111,7 +112,8 @@ abstract class InspectionActivity extends ComponentActivity {
     icon(R.drawable.ic_close, "Close", this::finish);
     var heading = label(22, INK, true);
     heading.setPadding(dp(12), 0, dp(8), 0);
-    heading.setShadowLayer(dp(5), 0, dp(1), Color.BLACK);
+    bar.setBackground(glass(26));
+    bar.setPadding(dp(2), dp(2), dp(2), dp(2));
     heading.setText(this instanceof LensActivity ? "Lens" : "Placement guide");
     ViewCompat.setAccessibilityHeading(heading, true);
     bar.addView(heading, new LinearLayout.LayoutParams(0, AUTO, 1));
@@ -255,11 +257,11 @@ abstract class InspectionActivity extends ComponentActivity {
     GradientDrawable lens = new GradientDrawable(
       GradientDrawable.Orientation.TL_BR,
       solid
-        ? new int[] { 0xff14273b, 0xff091724 }
-        : new int[] { 0xfa164b4d, 0xf0123539, 0xf00a2428, 0xf2193738 }
+        ? new int[] { Spark.PAPER, Spark.MIST }
+        : new int[] { 0xfaffffff, 0xf5fcfdfb, 0xf3f5faf7, 0xf2e6f5f0 }
     );
     lens.setCornerRadius(dp(radius));
-    lens.setStroke(dp(1), solid ? 0xffb5c8d9 : 0x5bb5c8d9);
+    lens.setStroke(dp(1), solid ? Spark.TRACK : 0x38285956);
     return lens;
   }
 
@@ -267,7 +269,7 @@ abstract class InspectionActivity extends ComponentActivity {
     ImageButton button = new ImageButton(this);
     button.setContentDescription(label);
     button.setBackground(
-      new RippleDrawable(ColorStateList.valueOf(0x48ffffff), glass(26), null)
+      new RippleDrawable(ColorStateList.valueOf(0x31103f43), glass(26), null)
     );
     button.setImageResource(resource);
     button.setImageTintList(ColorStateList.valueOf(INK));
@@ -289,10 +291,8 @@ abstract class InspectionActivity extends ComponentActivity {
     text.setTextSize(size);
     text.setIncludeFontPadding(false);
     text.setLineSpacing(0, 1.12f);
-    text.setTypeface(
-      getResources().getFont(R.font.geist),
-      bold ? Typeface.BOLD : Typeface.NORMAL
-    );
+    text.setTypeface(getResources().getFont(R.font.geist));
+    text.setFontVariationSettings(bold ? "'wght' 705" : "'wght' 470");
     return text;
   }
 
@@ -308,27 +308,11 @@ abstract class InspectionActivity extends ComponentActivity {
     button.setMinHeight(dp(48));
     button.setMinWidth(0);
     button.setTextSize(15);
-    button.setTypeface(getResources().getFont(R.font.geist), Typeface.BOLD);
+    button.setTypeface(getResources().getFont(R.font.geist));
+    button.setFontVariationSettings("'wght' 655");
     button.setPadding(dp(12), dp(8), dp(12), dp(8));
-    button.setTextColor(primary ? 0xff101820 : INK);
-    GradientDrawable shape = new GradientDrawable(
-      GradientDrawable.Orientation.TL_BR,
-      primary
-        ? new int[] { LIGHT, Spark.CORE }
-        : new int[] { 0x263e6589, 0x4a223e5c }
-    );
-    shape.setCornerRadius(dp(25));
-    shape.setStroke(
-      dp(1),
-      new ColorStateList(
-        new int[][] { { android.R.attr.state_focused }, {} },
-        new int[] { Color.WHITE, primary ? 0x68ffffff : 0x50b5c8d9 }
-      )
-    );
-    button.setBackground(
-      new RippleDrawable(ColorStateList.valueOf(0x38ffffff), shape, null)
-    );
-    if (primary) button.setBackground(Spark.control(this, true));
+    button.setTextColor(INK);
+    button.setBackground(Spark.control(this, primary));
     Pulse.press(button);
     button.setOnClickListener(v -> run.run());
   }

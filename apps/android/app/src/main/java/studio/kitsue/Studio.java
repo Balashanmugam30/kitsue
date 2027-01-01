@@ -25,7 +25,7 @@ final class Studio {
   }
 
   void label(String s) {
-    TextView tag = a.text(s, 12, 0xffffadc0);
+    TextView tag = a.text(s, 12, Spark.LAGOON);
     tag.setLetterSpacing(.09f);
     tag.setTypeface(a.getResources().getFont(R.font.plex_mono));
     a.add(tag, 16);
@@ -35,7 +35,7 @@ final class Studio {
     Drawable end = a
       .getDrawable(open ? R.drawable.ic_close : R.drawable.ic_add)
       .mutate();
-    end.setTint(a.light ? Spark.LAGOON : MUTED);
+    end.setTint(Spark.LAGOON);
     b.setCompoundDrawablesRelativeWithIntrinsicBounds(
       b.getCompoundDrawablesRelative()[0],
       null,
@@ -55,7 +55,7 @@ final class Studio {
   void instruction(String s) {
     TextView lead = a.text(s, 21, INK);
     lead.setPadding(d(16), d(15), d(16), d(15));
-    lead.setBackground(Pulse.panel(a, 18, 0xff253f59, 0xff142940));
+    lead.setBackground(Spark.surface(a, 18, Spark.MIST, Spark.ICE));
     a.add(lead, 8);
   }
 
@@ -75,7 +75,7 @@ final class Studio {
       TextView step = a.text(nodes[i].trim(), 16, INK);
       step.setPadding(d(14), d(11), d(14), d(11));
       step.setBackground(
-        a.surface(i == nodes.length - 1 ? Pulse.STEEL : Pulse.PETROL, 12)
+        a.surface(i == nodes.length - 1 ? Spark.MIST : Spark.SHELL, 12)
       );
       line.addView(step, new LinearLayout.LayoutParams(0, -2, 1));
     }
@@ -90,7 +90,7 @@ final class Studio {
     for (int value : new int[] { saved, due }) {
       View v = new View(a);
       v.setBackground(
-        a.surface(rail.getChildCount() == 0 ? 0xff79c7ed : Pulse.HOT, 5)
+        a.surface(rail.getChildCount() == 0 ? Spark.LAGOON : Spark.CORE, 5)
       );
       rail.addView(v, new LinearLayout.LayoutParams(0, d(9), value));
     }
@@ -126,40 +126,6 @@ final class Studio {
       }
       group.addView(b, lp);
     }
-  }
-
-  void result(Engine.Match m) {
-    JSONObject p = m.plan();
-    String id = p.optString("id");
-    LinearLayout row = a.row();
-    a.add(row, 19);
-    ImageView img = new ObjectStage(a, id, 84);
-    row.addView(img, d(92), d(84));
-    Runnable choose = () -> {
-      int[] xy = new int[2];
-      img.getLocationInWindow(xy);
-      a.originY = xy[1];
-      a.show(id);
-    };
-    img.setOnClickListener(v -> choose.run());
-    img.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-    LinearLayout parent = a.page;
-    a.page = a.column();
-    a.page.setPadding(d(14), 0, 0, 0);
-    row.addView(a.page, new LinearLayout.LayoutParams(0, -2, 1));
-    Button b = a.button(p.optString("title"), 0, false, choose);
-    b.setTextSize(19);
-    b.setTypeface(a.getResources().getFont(R.font.geist));
-    b.setFontVariationSettings("'wght' 740");
-    b.setPadding(0, 0, 0, 0);
-    b.setMinHeight(d(48));
-    b.setBackgroundColor(Color.TRANSPARENT);
-    a.add(b, 0);
-    a.add(a.text(details(m), 14, MUTED), 0);
-    a.page = parent;
-    a.page = a.fold("Why this project?", R.drawable.ic_idea, false);
-    a.body(m.why());
-    a.page = parent;
   }
 
   String details(Engine.Match m) {

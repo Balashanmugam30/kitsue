@@ -20,7 +20,6 @@ final class Workbench extends View {
   private final Paint base = new Paint(),
     glow = new Paint();
   private int accent = Spark.PEACH;
-  private boolean bright = true;
   private float bias = .96f,
     strength = 1;
   private ValueAnimator light;
@@ -43,16 +42,8 @@ final class Workbench extends View {
       if (token != generation) return;
       Bitmap b = photos.get(id);
       if (b == null) {
-        BitmapFactory.Options opts = new BitmapFactory.Options();
-        if (id == R.drawable.uno_studio) {
-          opts.inSampleSize = 1;
-          opts.inJustDecodeBounds = true;
-          BitmapFactory.decodeResource(getResources(), id, opts);
-          opts.inJustDecodeBounds = false;
-          while (opts.outWidth / opts.inSampleSize > 1700)
-            opts.inSampleSize *= 2;
-        }
-        b = BitmapFactory.decodeResource(getResources(), id, opts);
+        // Illustration dimensions are bounded at export.
+        b = BitmapFactory.decodeResource(getResources(), id);
         if (b == null) return;
         b.prepareToDraw();
         photos.put(id, b);
@@ -91,32 +82,22 @@ final class Workbench extends View {
     if (w > 0 && h > 0) shaders(w, h);
   }
 
-  void show(String route, boolean motion, OrbitDock dock) {
+  void show(String route, OrbitDock dock) {
     stop();
     generation++;
-    bright = Spark.pilot(route);
-    int color = bright
-      ? route.equals("Welcome")
-        ? 0xffffd2b0
-        : route.equals("Today")
-          ? 0xffbdeae1
-          : 0xffd3ede9
-      : switch (route) {
-          case "Today", "Welcome", "Idea" -> 0xffc32549;
-          case "Explore", "Swap", "Showcase" -> 0xff9e2447;
-          case "Kit", "Projects", "Build" -> 0xff31557a;
-          case "Lab", "Code", "Blueprint", "Sandbox" -> 0xff1d4267;
-          case "Journal", "You", "Preferences" -> 0xff633043;
-          default -> 0xff274358;
-        };
-    // On paper the dock and entering content carry the transition.
-    illuminate(color, motion && !bright, dock);
+    // Even pages without a dedicated reference inherit the Spark White surface.
+    int color = switch (route) {
+      case "Welcome", "Idea", "Journal", "Showcase" -> 0xffffd2b0;
+      case "Today", "Workspace", "Lab", "Kit" -> 0xffbdeae1;
+      default -> 0xffd3ede9;
+    };
+    illuminate(color, false, dock);
   }
 
   void illuminate(int color, boolean motion, OrbitDock dock) {
     if (light != null) light.cancel();
     accent = color;
-    bias = bright ? .08f : .97f;
+    bias = .08f;
     strength = 1;
     if (getWidth() > 0) shaders(getWidth(), getHeight());
     dock.tint(color);
@@ -139,9 +120,7 @@ final class Workbench extends View {
         0,
         0,
         h,
-        bright
-          ? new int[] { Spark.PAPER, 0xffffffff, 0xfff4f9f5 }
-          : new int[] { 0xff152c43, 0xff0e2032, Pulse.NIGHT },
+        new int[] { Spark.PAPER, 0xffffffff, 0xfff4f9f5 },
         new float[] { 0, .48f, 1 },
         Shader.TileMode.CLAMP
       )

@@ -91,10 +91,7 @@ public final class PlacementActivity extends InspectionActivity {
     install = action("Request AR service setup", false, this::requestService);
     install.setVisibility(View.GONE);
     confirm = action("I checked placement by hand", false, () -> {
-      new android.app.AlertDialog.Builder(
-        this,
-        android.R.style.Theme_Material_Dialog_Alert
-      )
+      new android.app.AlertDialog.Builder(this, R.style.SparkDialog)
         .setTitle(attached() ? "Record a manual check?" : "Finish practice?")
         .setMessage(
           attached()
@@ -120,7 +117,7 @@ public final class PlacementActivity extends InspectionActivity {
         Html.FROM_HTML_MODE_LEGACY
       )
     );
-    notice.setLinkTextColor(0xffffaabd);
+    notice.setLinkTextColor(Spark.LAGOON);
     notice.setMovementMethod(LinkMovementMethod.getInstance());
   }
 

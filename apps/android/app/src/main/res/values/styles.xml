@@ -1,8 +1,21 @@
-<resources><style name="BaseTheme" parent="android:style/Theme.Material.NoActionBar">
-<item name="android:fontFamily">@font/dm_sans</item>
-<item name="android:windowBackground">@color/midnight</item>
-<item name="android:colorAccent">@color/action</item>
-<item name="android:windowLightStatusBar">false</item>
-<item name="android:statusBarColor">@android:color/transparent</item>
-<item name="android:navigationBarColor">@android:color/transparent</item>
-</style><style name="AppTheme" parent="BaseTheme"/></resources>
+<resources>
+    <style name="BaseTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="android:windowBackground">@color/spark_paper</item>
+        <item name="android:colorAccent">@color/spark_lagoon</item>
+        <item name="android:textColorPrimary">@color/spark_ink</item>
+        <item name="android:textColorSecondary">@color/spark_sub</item>
+        <item name="android:alertDialogTheme">@style/SparkDialog</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="SparkDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="android:colorAccent">@color/spark_lagoon</item>
+        <item name="android:colorBackground">@color/spark_paper</item>
+        <item name="android:textColorPrimary">@color/spark_ink</item>
+        <item name="android:textColorSecondary">@color/spark_sub</item>
+    </style>
+    <style name="AppTheme" parent="BaseTheme"/>
+</resources>

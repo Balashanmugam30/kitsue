@@ -1,4 +1,6 @@
 <resources>
-    <color name="midnight">#091724</color>
-    <color name="action">#FF6685</color>
+    <color name="spark_paper">#FCFDFB</color>
+    <color name="spark_ink">#182522</color>
+    <color name="spark_sub">#435E59</color>
+    <color name="spark_lagoon">#12666A</color>
 </resources>

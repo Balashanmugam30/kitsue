@@ -33,7 +33,7 @@ final class Probe extends View {
     float s = Math.min(getWidth() / 300f, getHeight() / 72f);
     c.translate(getWidth() / 2f - 150 * s, getHeight() / 2f - 36 * s);
     c.scale(s, s);
-    p.setColor(0xff8acabf);
+    p.setColor(Spark.LAGOON);
     p.setStrokeWidth(3);
     p.setStrokeCap(Paint.Cap.ROUND);
     for (int i = 0; i < 4; i++) {
@@ -43,7 +43,7 @@ final class Probe extends View {
       c.drawLine(x, y, x, y + (y == 4 ? 16 : -16), p);
     }
     p.setStrokeWidth(5);
-    p.setColor(0xffd7e9e7);
+    p.setColor(Spark.DARK);
     c.drawLine(52, 36, 248, 36, p);
     p.setColor(0x59051a1b);
     c.drawOval(85, 49, 215, 63, p);

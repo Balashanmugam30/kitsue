@@ -10,7 +10,7 @@ import android.widget.*;
 import androidx.core.view.ViewCompat;
 import org.json.*;
 
-/** The pilot is limited to the eight owner-review destinations. */
+/** Shared Spark materials and pilot compositions. */
 final class Spark {
 
   static final int PAPER = 0xfffcfdfb,
@@ -21,14 +21,11 @@ final class Spark {
     ICE = 0xffdef3ed,
     MINT = 0xffb7e4df,
     PEACH = 0xffffd0a8,
-    CORE = 0xffff7838;
-
-  static boolean pilot(String route) {
-    return switch (route) {
-      case "Welcome", "Today", "Explore", "Projects", "Swap", "Build" -> true;
-      default -> false;
-    };
-  }
+    CORE = 0xffff7838,
+    MIST = 0xffe6f5f0,
+    TRACK = 0xffdce9e4,
+    SHELL = 0xffedf3f0,
+    EMBER = 0xffaf4015;
 
   static int d(Context c, int n) {
     return Pulse.d(c, n);
@@ -226,18 +223,13 @@ final class Spark {
     stage.setBackground(surface(a, 26, 0xfff7fffa, 0xffa9ded7));
     stage.setClipToOutline(true);
     lift(stage, 5);
-    boolean board =
-      a.asset(id) == R.drawable.uno_studio || a.asset(id) == R.drawable.esp;
     ObjectStage art = new ObjectStage(a, id, height);
     stage.addView(art, -1, -1);
     if (character) {
-      if (board) {
-        art.floating = true;
-        art.setBackground(null);
-        art.setTranslationX(d(57));
-        art.setScaleX(.82f);
-        art.setScaleY(.82f);
-      }
+      art.setBackground(null);
+      art.setTranslationX(d(57));
+      art.setScaleX(.82f);
+      art.setScaleY(.82f);
       Pip pip = new Pip(a, Pip.Mood.CURIOUS);
       int side = Math.min(
         height + 4,

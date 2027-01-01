@@ -70,7 +70,7 @@ public final class LensActivity extends InspectionActivity {
     });
     placement.setBackground(
       new android.graphics.drawable.RippleDrawable(
-        android.content.res.ColorStateList.valueOf(0x38ffffff),
+        android.content.res.ColorStateList.valueOf(0x25103f43),
         glass(25),
         null
       )
@@ -134,7 +134,7 @@ public final class LensActivity extends InspectionActivity {
     TextView text = label(15, MUTED, false);
     text.setPadding(dp(24), dp(16), dp(24), dp(16));
     text.setLinkTextColor(LIGHT);
-    text.setBackgroundColor(0xff14273b);
+    text.setBackgroundColor(Spark.PAPER);
     text.setText(
       Html.fromHtml(
         "Keep one loose item in the centre. Clutter, low light and unfamiliar objects can cause false matches. " +
@@ -148,10 +148,7 @@ public final class LensActivity extends InspectionActivity {
     text.setMovementMethod(LinkMovementMethod.getInstance());
     var scroll = new android.widget.ScrollView(this);
     scroll.addView(text);
-    new android.app.AlertDialog.Builder(
-      this,
-      android.R.style.Theme_Material_Dialog_Alert
-    )
+    new android.app.AlertDialog.Builder(this, R.style.SparkDialog)
       .setTitle("Experimental Lens")
       .setView(scroll)
       .setPositiveButton("Close", null)
